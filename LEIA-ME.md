@@ -35,7 +35,7 @@ Daqui em diante, este é o convite oficial. As pastas `estrelas/` e `folhagem/` 
    - **O nome é opcional.** Sem ele, o convite chega sem personalização, e no painel aparece o nome de quem respondeu.
    - **O WhatsApp é opcional e não aparece no convite.** Ele só serve para o botão "Enviar no WhatsApp" abrir direto a conversa com aquela pessoa. Sem o número, o WhatsApp abre e vocês escolhem o contato.
    - Para cadastrar muita gente de uma vez, use **Colar lista**, com uma linha por convite: `Família Silva; 4; 11999998888`.
-2. Cada convite ganha um **link próprio**, como `https://SEU-SITE/?c=K7M2QX9A`.
+2. Cada convite ganha um **link próprio**, como `https://convite-casamento-alvaro-e-priscila.vercel.app/?c=K7M2QX9A`.
    - **Copiar link** copia o link.
    - **Enviar no WhatsApp** abre o WhatsApp com uma mensagem pronta.
 3. O convidado abre o link e o convite já aparece com o nome dele.
@@ -116,6 +116,7 @@ Basta um dos três para a seção aparecer. Ela entra depois de "Presença", com
 **Limite do Vercel gratuito:** são 12 funções por projeto. O site usa **9**: 3 da confirmação, 5 dos presentes e 1 das fotos.
 
 ## Próximos passos
+- **Site no ar:** https://convite-casamento-alvaro-e-priscila.vercel.app (GitHub ZaparoliDev/Convite-A-P, Vercel publica sozinho a cada envio).
 - **Pendente:**
   - a URL final do site;
   - o QR code Pix (ou a chave) e o WhatsApp do noivo, preenchidos no painel de presentes;
