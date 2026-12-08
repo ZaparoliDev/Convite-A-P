@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#C7C19F">
+<meta name="robots" content="noindex, nofollow">   <!-- convite privado: não aparece em buscas -->
+<!-- ✏️ Edite também estas linhas: o WhatsApp lê a prévia daqui (não do CONVITE) -->
+<title>Convite de casamento — Alvaro & Priscila</title>
+<meta property="og:title" content="Alvaro & Priscila — Convite de casamento">
+<meta property="og:description" content="Sábado, 13 de fevereiro de 2027 · Algumas histórias estão escritas nas estrelas. Abra o seu convite.">
+<meta property="og:type" content="website">
+<!-- Depois de publicar, troque por o endereço completo (ex.: https://seu-site.vercel.app/previa.png).
+     O WhatsApp só mostra a imagem com o endereço completo. -->
+<meta property="og:image" content="previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Convite de casamento de Alvaro e Priscila sob um céu estrelado">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Ccircle r='20' fill='%2312170C'/%3E%3Cpath d='M0 -14L1.6 -1.6L14 0L1.6 1.6L0 14L-1.6 1.6L-14 0L-1.6 -1.6Z' fill='%23E9D4A3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Convite "Estrelas" — versão 1.8 (veja VERSOES.md) -->
+<script>
+  /* tema claro/escuro — v1.7: o CLARO é o padrão ao abrir; se o convidado escolher o escuro, a escolha fica guardada no aparelho */
+  (function () {
+    var escolha = null;
+    try { escolha = localStorage.getItem("estrelas-tema"); } catch (e) {}
+    if (escolha !== "escuro") document.documentElement.dataset.tema = "claro";
+    /* v1.8: quem já viu a entrada não a vê de novo (para rever: ?entrada=1 no fim do link) */
+    try { if (localStorage.getItem("estrelas-visto") && !/[?&]entrada=1/.test(location.search)) document.documentElement.classList.add("revisita"); } catch (e) {}
+  })();
+</script>
+<style>
+:root {
+  --ceu-alto: #12170C;
+  --ceu-meio: #26301A;
+  --ceu-baixo: #4D5A2E;
+  --folha: #7E8A4A;
+  --azeitona: #5E6B2E;
+  --ouro: #E6D29E;
+  --ouro-vivo: #F2E3B4;
+  --prata: #EEF0DA;
+  --texto: #F6F3E4;
+  --suave: #C9CDAF;
+  --brilho: 233,212,163;      /* brilhos, bordas e sombras douradas */
+  --luz: 255,236,190;
+  --suave-rgb: 201,205,175;
+  --destaque: #FFF4D6;
+  --noite: #060803;
+  --painel: rgba(18,23,12,.45);
+  --botao-fundo: rgba(18,23,12,.25);
+  --campo-fundo: rgba(10,13,6,.45);
+  --aviso-fundo: rgba(30,38,20,.95);
+  --veu: rgba(8,10,5,.78);
+  --caixa: linear-gradient(180deg, #222B16, #343F22);
+  --sombra: rgba(0,0,0,.45);
+  --erro: #F2C4B8;
+}
+/* ===== v1.5: tema claro (amanhecer no olival) ===== */
+html[data-tema="claro"] {
+  --ceu-alto: #C7C19F;
+  --ceu-meio: #AEAF87;
+  --ceu-baixo: #8C9762;
+  --ouro: #6B501C;
+  --ouro-vivo: #9C7B3C;
+  --prata: #5E6B2E;
+  --texto: #1F2712;
+  --suave: #3E4729;
+  --brilho: 120,92,34;
+  --luz: 201,168,92;
+  --suave-rgb: 92,104,68;
+  --destaque: #5E4618;
+  --noite: #C7C19F;
+  --painel: rgba(232,227,200,.6);
+  --botao-fundo: rgba(232,227,200,.38);
+  --campo-fundo: rgba(240,236,214,.75);
+  --aviso-fundo: rgba(222,217,190,.97);
+  --veu: rgba(60,66,40,.45);
+  --caixa: linear-gradient(180deg, #DDD8BC, #C3BF9C);
+  --sombra: rgba(60,66,40,.22);
+  --erro: #A0442C;
+}
+html[data-tema="claro"] .botao.principal { color: #FCFAF0; }
+html[data-tema="claro"] .divisor svg { filter: none; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { background: var(--ceu-alto); }
+body {
+  min-height: 100vh;
+  color: var(--texto);
+  font-family: "Manrope", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: linear-gradient(180deg, var(--ceu-alto) 0%, var(--ceu-meio) 50%, var(--ceu-baixo) 100%) fixed;
+}
+body.travado, body.entrando { overflow: hidden; }
+#ceu { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* ================= Cena de entrada ================= */
+.noite {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--noite);
+  transition: opacity 1.8s ease;
+}
+body.ceu-aberto .noite { opacity: 0; }
+
+.prologo {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  pointer-events: none;
+  text-align: center;
+  transition: opacity .9s ease, transform .9s ease;
+}
+.prologo p {
+  max-width: 320px;
+  font: italic 400 clamp(1.45rem, 6.4vw, 1.9rem)/1.4 "Cormorant Garamond", serif;
+  color: var(--ouro);
+}
+.prologo .palavra {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 1s ease, transform 1s ease;
+  transition-delay: calc(var(--i) * 140ms);
+}
+body.prologo-visivel .prologo .palavra { opacity: 1; filter: none; transform: none; }
+body.prologo-saiu .prologo { opacity: 0; transform: translateY(-10px); }
+
+.pular-dica {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  font: 400 .64rem/1 "Manrope", sans-serif;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: rgba(var(--suave-rgb),.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .8s ease;
+}
+body.entrando.prologo-visivel .pular-dica { opacity: 1; transition-delay: 1.4s; }
+
+/* ================= Capa ================= */
+.capa {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 22px 110px;
+  text-align: center;
+}
+/* monograma: as iniciais em letras normais, com a estrela do encontro entre elas */
+.monograma {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 4vw, 22px);
+  font: 400 clamp(4.6rem, 22vw, 6.6rem)/1 "Cormorant Garamond", Georgia, serif;
+  color: var(--ouro);
+}
+.mono-letra {
+  display: inline-block;
+  min-width: .55em;
+  text-align: center;
+  text-shadow: 0 0 16px rgba(var(--brilho),.35);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 1.5s ease, transform 1.8s cubic-bezier(.2,.8,.2,1);
+}
+.mono-letra:first-child { transform: translateX(55%) scale(.8); }
+.mono-letra:last-child { transform: translateX(-55%) scale(.8); }
+body.encontrou .mono-letra { opacity: 1; transform: none; animation: acenderLetra 2.6s ease forwards; }
+/* v1.6: só a cor muda; o brilho é um halo atrás do monograma que só varia a opacidade (barato) */
+@keyframes acenderLetra { 0% { color: var(--destaque); } 100% { color: var(--ouro); } }
+.monograma { position: relative; }
+.monograma::before { content: ""; position: absolute; left: 50%; top: 50%; width: 120%; height: 160%; translate: -50% -50%; pointer-events: none;
+  background: radial-gradient(ellipse, rgba(var(--luz),.55), rgba(var(--brilho),.18) 40%, transparent 70%); opacity: 0; }
+body.encontrou .monograma::before { animation: haloMono 2.8s ease forwards; }
+@keyframes haloMono { 0% { opacity: 0; transform: scale(.6); } 25% { opacity: 1; } 100% { opacity: .25; transform: scale(1); } }
+.mono-estrela { position: relative; display: block; width: 34px; height: 34px; }
+.mono-estrela svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cruz { fill: var(--destaque); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mono-estrela::before { content: ""; position: absolute; inset: -60%; border-radius: 50%; background: radial-gradient(circle, rgba(var(--luz),.7), transparent 60%); opacity: 0; pointer-events: none; }
+body.encontrou .mono-estrela::before { animation: haloMono 2.4s ease forwards; }
+body.encontrou .cruz { animation: cruz 1.6s ease forwards, girar 24s linear 1.6s infinite; }
+@keyframes cruz { 0% { opacity: 0; transform: scale(0) rotate(0); } 35% { opacity: 1; transform: scale(2.2) rotate(30deg); } 100% { opacity: .95; transform: scale(.85) rotate(45deg); } }
+@keyframes girar { from { opacity: .95; transform: scale(.85) rotate(45deg); } to { opacity: .95; transform: scale(.85) rotate(405deg); } }
+
+.sobre {
+  margin-bottom: 18px;
+  font: 500 .66rem/1 "Manrope", sans-serif;
+  letter-spacing: .36em;
+  text-transform: uppercase;
+  color: var(--ouro);
+}
+.sobre .letra {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .6s ease, transform .6s ease;
+  transition-delay: calc(var(--i) * 40ms);
+}
+body.nomes-escritos .sobre .letra { opacity: 1; filter: none; transform: none; }
+
+.nomes {
+  width: 100%;
+  margin-top: 10px;
+  font: 400 clamp(4.2rem, 20vw, 6.4rem)/.95 "Italianno", cursive;
+  color: var(--texto);
+  white-space: nowrap;
+  text-shadow: 0 0 14px rgba(var(--brilho),.28);
+  will-change: mask-position;
+  -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+          mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+  -webkit-mask-size: 260% 100%;
+          mask-size: 260% 100%;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+          mask-position: 100% 0;
+}
+body.nomes-escritos .nomes { animation: escrever 2.2s cubic-bezier(.45,.1,.3,1) forwards, dourar 3.4s ease forwards; }
+@keyframes escrever { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@keyframes dourar {
+  0% { color: var(--destaque); }
+  100% { color: var(--texto); }
+}
+.nomes .e { font: italic 400 .38em "Cormorant Garamond", serif; color: var(--ouro); margin: 0 .34em; vertical-align: .32em; }
+
+.chamada {
+  max-width: 320px;
+  margin-top: 16px;
+  font: italic 400 1.18rem/1.45 "Cormorant Garamond", serif;
+  color: var(--suave);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.1s ease 1.1s, filter 1.1s ease 1.1s, transform 1.1s ease 1.1s;
+}
+body.nomes-escritos .chamada { opacity: 1; filter: none; transform: none; }
+
+.rolar {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: rgba(var(--brilho),.8);
+  text-decoration: none;
+  font: 400 .62rem/1 "Manrope", sans-serif;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+body.pronto .rolar { opacity: 1; }
+.rolar i { position: relative; width: 1px; height: 34px; background: linear-gradient(rgba(var(--brilho),.5), transparent); overflow: hidden; }
+.rolar i::after { content: ""; position: absolute; left: -1px; top: -10px; width: 3px; height: 10px; border-radius: 2px; background: var(--ouro-vivo); box-shadow: 0 0 6px var(--ouro); }
+@media (prefers-reduced-motion: no-preference) {
+  .rolar i::after { animation: cairLuz 2s ease-in infinite; }
+  @keyframes cairLuz { 0% { top: -10px; opacity: 0; } 20% { opacity: 1; } 100% { top: 36px; opacity: 0; } }
+}
+
+/* ================= Seções ================= */
+.conteudo { position: relative; z-index: 1; width: min(100%, 480px); margin: 0 auto; padding: 0 26px 30px; text-align: center; }
+.secao { padding: 44px 0; }
+.revelar > * {
+  opacity: 0;
+  transform: translateY(30px) scale(.97);
+  transition: opacity 1s ease, transform 1.2s cubic-bezier(.2,.7,.2,1);
+}
+.revelar > :nth-child(2) { transition-delay: .12s; }
+.revelar > :nth-child(3) { transition-delay: .24s; }
+.revelar > :nth-child(4) { transition-delay: .36s; }
+.revelar > :nth-child(5) { transition-delay: .48s; }
+.revelar > :nth-child(6) { transition-delay: .6s; }
+.revelar.visivel > * { opacity: 1; transform: none; filter: none; }
+
+/* ===== Nossa história + galeria ===== */
+.historia-texto { max-width: 340px; margin: 18px auto 0; font: italic 400 1.18rem/1.6 "Cormorant Garamond", serif; color: var(--texto); }
+.marcos { position: relative; max-width: 330px; margin: 30px auto 0; padding: 0; list-style: none; text-align: left; }
+.marcos::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(rgba(var(--brilho),.6), rgba(var(--brilho),.08)); }
+.marco { position: relative; padding: 0 0 24px 34px; }
+.marco:last-child { padding-bottom: 0; }
+.marco svg { position: absolute; left: 0; top: 2px; width: 15px; height: 15px; fill: var(--ouro); }
+.marco-quando { font: 600 .6rem/1 "Manrope", sans-serif; letter-spacing: .26em; text-transform: uppercase; color: var(--ouro); }
+.marco-titulo { margin-top: 6px; font: 500 1.3rem/1.2 "Cormorant Garamond", serif; color: var(--texto); }
+.marco-texto { margin-top: 4px; font: italic 400 1.05rem/1.45 "Cormorant Garamond", serif; color: var(--suave); }
+.galeria { display: flex; gap: 12px; margin: 30px -26px 0; padding: 4px 26px 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.galeria::-webkit-scrollbar { display: none; }
+.galeria.poucas { justify-content: center; }
+.foto { flex: 0 0 62%; max-width: 250px; margin: 0; padding: 0; scroll-snap-align: center; background: none; border: 0; cursor: zoom-in; color: inherit; text-align: center; }
+.foto-moldura { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px 14px 14px; border: 1px solid rgba(var(--brilho),.45); background: var(--painel); }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.foto small { display: block; margin-top: 8px; font: italic 400 .98rem/1.3 "Cormorant Garamond", serif; color: var(--suave); }
+.galeria-tela { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 56px 14px 40px; background: rgba(8,10,5,.92); }
+.galeria-tela[hidden] { display: none; }
+.galeria-tela figure { margin: 0; max-width: min(100%, 560px); text-align: center; }
+.galeria-tela img { display: block; max-width: 100%; max-height: calc(100dvh - 150px); margin: 0 auto; border-radius: 12px; object-fit: contain; }
+.galeria-tela figcaption { margin-top: 12px; font: italic 400 1.1rem/1.3 "Cormorant Garamond", serif; color: #E9D4A3; }
+.galeria-fechar, .galeria-seta { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; font: 300 2rem/1 "Cormorant Garamond", serif; color: #E9D4A3; background: rgba(233,212,163,.1); border: 1px solid rgba(233,212,163,.3); border-radius: 50%; cursor: pointer; }
+.galeria-fechar { top: max(12px, env(safe-area-inset-top)); right: 12px; }
+.galeria-seta { top: 50%; transform: translateY(-50%); }
+.galeria-seta.ant { left: 8px; } .galeria-seta.prox { right: 8px; }
+.galeria-conta { position: absolute; bottom: 14px; left: 0; right: 0; font: 500 .6rem/1 "Manrope", sans-serif; letter-spacing: .24em; color: rgba(233,212,163,.7); text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .galeria-tela:not([hidden]) img { animation: fotoEntra .45s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes fotoEntra { from { opacity: 0; transform: scale(.94); } }
+}
+
+.divisor { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--ouro); }
+.divisor i { width: 64px; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--brilho),.6)); }
+.divisor i:last-child { background: linear-gradient(90deg, rgba(var(--brilho),.6), transparent); }
+.divisor svg { width: 14px; height: 14px; fill: currentColor; filter: drop-shadow(0 0 4px rgba(var(--brilho),.7)); }
+@media (prefers-reduced-motion: no-preference) {
+  .visivel .divisor svg, .divisor.visivel svg { animation: piscarDivisor 3.5s ease-in-out infinite; }
+  @keyframes piscarDivisor { 50% { transform: scale(.7) rotate(45deg); opacity: .6; } }
+}
+
+.rotulo { font: 500 .64rem/1 "Manrope", sans-serif; letter-spacing: .34em; text-transform: uppercase; color: var(--ouro); }
+.frase { max-width: 340px; margin: 0 auto; font: italic 400 1.15rem/1.6 "Cormorant Garamond", serif; color: var(--suave); }
+
+.dia-semana { margin-top: 22px; font: 400 .78rem/1 "Manrope", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--suave); }
+.data-linha { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 8px; }
+.data-linha i { flex: 0 1 70px; height: 1px; background: rgba(var(--brilho),.45); }
+.dia { font: 400 5.2rem/1 "Cormorant Garamond", serif; color: var(--ouro); text-shadow: 0 0 30px rgba(var(--brilho),.25); }
+.mes-ano { margin-top: 4px; font: 500 1.35rem/1.2 "Cormorant Garamond", serif; letter-spacing: .04em; }
+.hora { margin-top: 10px; font: 300 .95rem/1.2 "Manrope", sans-serif; color: var(--suave); }
+.faltam { margin-top: 16px; font: italic 400 1.1rem/1 "Cormorant Garamond", serif; color: var(--ouro); }
+.local { margin-top: 18px; font: 500 1.45rem/1.3 "Cormorant Garamond", serif; }
+.observacao { margin-top: 8px; font: 300 .92rem/1.6 "Manrope", sans-serif; color: var(--suave); }
+.texto { max-width: 320px; margin: 16px auto 0; font: italic 400 1.15rem/1.5 "Cormorant Garamond", serif; color: var(--suave); }
+
+.botao {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 320px);
+  min-height: 54px;
+  margin: 24px auto 0;
+  padding: 12px 20px;
+  color: var(--ouro);
+  background: var(--botao-fundo);
+  border: 1px solid rgba(var(--brilho),.5);
+  border-radius: 999px;
+  font: 500 .78rem/1 "Manrope", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .3s ease, box-shadow .3s ease, transform .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.botao + .botao { margin-top: 12px; }
+.botao svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.botao:hover { background: rgba(var(--brilho),.08); box-shadow: 0 0 26px rgba(var(--brilho),.18); }
+.botao:active { transform: scale(.98); }
+.botao.principal { color: var(--ceu-alto); background: linear-gradient(180deg, var(--ouro-vivo), var(--ouro)); border-color: var(--ouro); box-shadow: 0 8px 30px rgba(var(--brilho),.25); }
+.botao.principal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visivel .botao.principal::after { animation: reflexo 5s ease 1.2s infinite; }
+  @keyframes reflexo { 0% { transform: translateX(-120%); } 30%, 100% { transform: translateX(120%); } }
+}
+.botao:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+
+.rodape { padding: 30px 0 60px; }
+.rodape p:first-child { font: italic 400 1.1rem/1 "Cormorant Garamond", serif; color: var(--suave); }
+.assinatura { margin-top: 6px; font: 400 2.8rem/1 "Italianno", cursive; color: var(--ouro); text-shadow: 0 0 20px rgba(var(--brilho),.3); }
+
+/* ================= Animações das seções ================= */
+/* estes elementos animam por partes, não como um bloco */
+.revelar > :is(.divisor, .rotulo, .frase, .local, .assinatura, .data-linha) { opacity: 1; transform: none; filter: none; }
+
+.rotulo .letra, .frase .palavra {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.rotulo .letra { transition-delay: calc(var(--i) * 35ms + .1s); }
+.frase .palavra { transition-duration: .9s; transition-delay: calc(var(--i) * 90ms + .35s); }
+.visivel .rotulo .letra, .visivel .frase .palavra { opacity: 1; transform: none; filter: none; }
+
+.divisor i { transform: scaleX(0); transform-origin: right; transition: transform 1.3s cubic-bezier(.2,.7,.2,1) .25s; }
+.divisor i:last-child { transform-origin: left; }
+.divisor svg { transform: scale(0) rotate(-120deg); transition: transform 1s cubic-bezier(.3,1.6,.5,1); }
+.visivel .divisor i, .visivel .divisor svg { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .visivel .divisor svg { animation: piscarDivisor 3.5s ease-in-out 1.4s infinite; }
+}
+
+.data-linha i { transform: scaleX(0); transform-origin: right; transition: transform 1.2s cubic-bezier(.2,.7,.2,1) .55s; }
+.data-linha i:last-child { transform-origin: left; }
+.visivel .data-linha i { transform: none; }
+.dia { opacity: 0; }
+.visivel .dia { animation: diaSurge 1.7s cubic-bezier(.2,.8,.2,1) .3s both; }
+@keyframes diaSurge {
+  0% { opacity: 0; transform: scale(.55); }
+  60% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: none; text-shadow: 0 0 30px rgba(var(--brilho),.25); }
+}
+.revelar > .mes-ano {
+  letter-spacing: .5em;
+  transition: opacity 1s ease .5s, transform 1.1s ease .5s, filter 1s ease .5s, letter-spacing 1.8s cubic-bezier(.2,.7,.2,1) .5s;
+}
+.revelar.visivel > .mes-ano { letter-spacing: .04em; }
+
+/* textos "escritos à mão" */
+.escrita {
+  -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+          mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+  -webkit-mask-size: 260% 100%;
+          mask-size: 260% 100%;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+          mask-position: 100% 0;
+}
+.visivel .escrita { animation: escrever 1.8s cubic-bezier(.45,.1,.3,1) .4s forwards; }
+.visivel .assinatura.escrita { animation: escrever 2.2s cubic-bezier(.45,.1,.3,1) .5s forwards, dourar 3.4s ease .5s both; }
+
+/* botões: onda dourada ao aparecer e ícones que se mexem */
+.visivel .botao { animation: ondaBotao 1.6s ease-out .9s; }
+.visivel .botao.principal { animation: ondaBotao 1.6s ease-out .9s; }
+/* respirar: só a opacidade de um halo (barato), em vez de animar a sombra */
+.botao.principal::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.45), transparent 72%); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .visivel .botao.principal::before { animation: respirarHalo 3.4s ease-in-out 2.6s infinite; } }
+@keyframes respirarHalo { 50% { opacity: 1; } }
+@keyframes ondaBotao { 0% { box-shadow: 0 0 0 0 rgba(var(--brilho),.6); } 100% { box-shadow: 0 0 0 18px rgba(var(--brilho),0); } }
+@keyframes respirarBotao { 0%, 100% { box-shadow: 0 8px 30px rgba(var(--brilho),.25); } 50% { box-shadow: 0 8px 44px rgba(var(--brilho),.5); } }
+.botao svg { transform-box: fill-box; }
+.ic-pino { transform-origin: 50% 100%; }
+.visivel .ic-pino { animation: pularPino 1s ease 1.1s; }
+.botao:hover .ic-pino { animation: pularPino2 .9s ease; }
+@keyframes pularPino { 0%, 100% { transform: none; } 30% { transform: translateY(-5px); } 50% { transform: scaleY(.88); } 70% { transform: translateY(-2px); } }
+@keyframes pularPino2 { 0%, 100% { transform: none; } 30% { transform: translateY(-5px); } 50% { transform: scaleY(.88); } 70% { transform: translateY(-2px); } }
+.ic-check path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.visivel .ic-check path { transition: stroke-dashoffset .8s ease 1.2s; stroke-dashoffset: 0; }
+.ic-presente { transform-origin: 50% 90%; }
+.visivel .ic-presente { animation: balancar 1s ease 1.3s; }
+.botao:hover .ic-presente { animation: balancar2 .9s ease; }
+@keyframes balancar { 0%, 100% { transform: none; } 20% { transform: rotate(-14deg); } 40% { transform: rotate(11deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } }
+@keyframes balancar2 { 0%, 100% { transform: none; } 20% { transform: rotate(-14deg); } 40% { transform: rotate(11deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } }
+
+/* janelas: entrada, anel de contagem e número que pulsa */
+.camada { animation: camadaEntra .35s ease both; }
+.caixa { animation: caixaEntra .6s cubic-bezier(.2,1.25,.3,1) both; }
+@keyframes camadaEntra { from { opacity: 0; } }
+@keyframes caixaEntra { from { opacity: 0; transform: translateY(28px) scale(.9); } }
+.anel { position: relative; display: grid; place-items: center; width: 112px; height: 112px; margin: 18px auto 8px; }
+.anel svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.anel circle { fill: none; stroke-width: 2; }
+.anel-fundo { stroke: rgba(var(--brilho),.18); }
+.anel-progresso { stroke: var(--ouro); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; filter: drop-shadow(0 0 4px rgba(var(--brilho),.7)); }
+.anel .caixa-numero { margin: 0; }
+.caixa-numero.pulsa { animation: numeroPulsa .55s cubic-bezier(.3,1.6,.5,1); }
+@keyframes numeroPulsa { from { transform: scale(1.6); opacity: .2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rotulo .letra, .frase .palavra, .divisor i, .divisor svg, .data-linha i, .revelar > .mes-ano { transition: none; opacity: 1; transform: none; filter: none; letter-spacing: .04em; }
+  .dia { opacity: 1; }
+  .visivel .dia, .visivel .botao, .visivel .ic-pino, .visivel .ic-presente, .camada, .caixa, .caixa-numero.pulsa { animation: none; }
+  .escrita { -webkit-mask-image: none; mask-image: none; }
+  .visivel .escrita, .visivel .assinatura.escrita { animation: none; }
+  .ic-check path { stroke-dashoffset: 0; }
+}
+
+/* ================= v1.2: abertura "toque para abrir" ================= */
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 26px;
+  padding: 32px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 48%, rgba(var(--brilho),.08), transparent 45%);
+  transition: opacity 1s ease, visibility 0s linear 1s;
+}
+.abertura.abrindo { opacity: 0; visibility: hidden; }
+.abertura-topo { font: 500 .66rem/1 "Manrope", sans-serif; letter-spacing: .36em; text-transform: uppercase; color: var(--ouro); }
+.abertura-dica { font: italic 400 1.12rem/1.3 "Cormorant Garamond", serif; color: var(--suave); }
+.abertura-som { display: flex; align-items: center; gap: 8px; font: 400 .62rem/1 "Manrope", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: rgba(var(--suave-rgb),.6); }
+.abertura-som svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.selo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  padding: 0;
+  color: var(--destaque);
+  background: radial-gradient(circle, rgba(var(--brilho),.16), rgba(var(--brilho),.03) 70%);
+  border: 1px solid rgba(var(--brilho),.55);
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .3s ease;
+}
+.selo:hover { transform: scale(1.04); }
+.selo:focus-visible { outline: 1px solid var(--ouro); outline-offset: 8px; }
+.selo svg { width: 46px; height: 46px; fill: currentColor; filter: drop-shadow(0 0 8px rgba(var(--luz),.9)); transition: transform .9s cubic-bezier(.3,1.4,.5,1), opacity .9s ease; }
+.selo-onda { position: absolute; inset: -1px; border: 1px solid rgba(var(--brilho),.5); border-radius: 50%; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .selo svg { animation: seloGira 14s linear infinite; }
+  .selo-onda { animation: onda 3s ease-out infinite; }
+  .selo-onda:nth-child(2) { animation-delay: 1.5s; }
+  .abertura-dica { animation: respirar 2.8s ease-in-out infinite; }
+  @keyframes seloGira { to { rotate: 360deg; } }
+  @keyframes seloBrilha { 50% { filter: drop-shadow(0 0 18px rgba(var(--luz),1)); } }
+  @keyframes onda { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+  @keyframes respirar { 50% { opacity: .55; } }
+}
+.abertura.abrindo .selo svg { transform: scale(3.2); opacity: 0; }
+.abertura.abrindo .selo-onda { animation: explodir .9s ease-out forwards; }
+@keyframes explodir { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+
+/* botão de música */
+.botao-musica {
+  position: fixed;
+  z-index: 30;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: var(--painel);
+  border: 1px solid rgba(var(--brilho),.35);
+  border-radius: 50%;
+  cursor: pointer;
+  animation: aparecerBotao 1s ease both;
+}
+/* botão de tema (sol/lua), no canto oposto ao da música */
+.botao-tema {
+  position: fixed; z-index: 90; top: max(14px, env(safe-area-inset-top)); left: 14px;
+  display: grid; place-items: center; width: 42px; height: 42px; padding: 0;
+  color: var(--ouro); background: var(--painel); border: 1px solid rgba(var(--brilho),.35); border-radius: 50%;
+  cursor: pointer; animation: aparecerBotao 1s ease both; -webkit-tap-highlight-color: transparent;
+}
+.botao-tema svg { grid-area: 1/1; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  transition: opacity .5s ease, transform .6s cubic-bezier(.3,1.4,.5,1); }
+.botao-tema .ico-lua { opacity: 0; transform: rotate(-90deg) scale(.4); }
+html[data-tema="claro"] .botao-tema .ico-sol { opacity: 0; transform: rotate(90deg) scale(.4); }
+html[data-tema="claro"] .botao-tema .ico-lua { opacity: 1; transform: none; }
+.botao-tema:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+body.entrando:not(.fechado) .botao-tema { opacity: 0; pointer-events: none; }
+/* troca suave de tema */
+html.trocando-tema body, html.trocando-tema .caixa, html.trocando-tema .botao, html.trocando-tema .noite { transition: background .6s ease, color .6s ease, border-color .6s ease !important; }
+@keyframes aparecerBotao { from { opacity: 0; transform: scale(.7); } }
+.botao-musica:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+.barras { display: flex; align-items: flex-end; gap: 2.5px; height: 14px; }
+.barras i { width: 2.5px; height: 4px; border-radius: 2px; background: var(--ouro); transition: height .3s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .botao-musica.tocando .barras i { animation: equalizador 1s ease-in-out infinite; }
+  .botao-musica.tocando .barras i:nth-child(2) { animation-delay: -.4s; }
+  .botao-musica.tocando .barras i:nth-child(3) { animation-delay: -.2s; }
+  .botao-musica.tocando .barras i:nth-child(4) { animation-delay: -.7s; }
+  @keyframes equalizador { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+}
+.botao-musica.tocando .barras i { height: 10px; }
+
+/* contagem regressiva ao vivo */
+.contagem { width: min(100%, 340px); margin: 26px auto 0; }
+.contagem-titulo { margin: 0 0 6px; font: 400 2.3rem/1 "Italianno", cursive; color: var(--ouro); opacity: 0; transform: translateY(8px); transition: opacity .8s ease, transform .8s ease; }
+.visivel .contagem-titulo { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .contagem-titulo { opacity: 1; transform: none; transition: none; } }
+.unidades { display: grid; grid-template-columns: repeat(4, 1fr); }
+.unidade { position: relative; padding: 4px 0; }
+.unidade + .unidade::before { content: ""; position: absolute; left: 0; top: 14px; width: 3px; height: 3px; border-radius: 50%; background: rgba(var(--brilho),.55); translate: -50% 0; }
+.num { display: block; font: 400 2.5rem/1 "Cormorant Garamond", serif; color: var(--ouro); font-variant-numeric: lining-nums tabular-nums; text-shadow: 0 0 18px rgba(var(--brilho),.25); }
+.num.muda { animation: virarNumero .55s cubic-bezier(.2,.8,.2,1); }
+@keyframes virarNumero { from { opacity: 0; transform: translateY(-45%); } }
+.nome-u { display: block; margin-top: 7px; font: 500 .54rem/1 "Manrope", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--suave); }
+.unidade { opacity: 0; transform: translateY(10px); transition: opacity .8s ease, transform .8s ease; }
+.visivel .unidade { opacity: 1; transform: none; }
+.visivel .unidade:nth-child(2) { transition-delay: .1s; }
+.visivel .unidade:nth-child(3) { transition-delay: .2s; }
+.visivel .unidade:nth-child(4) { transition-delay: .3s; }
+
+/* ícone da agenda */
+.ic-agenda .ic-agenda-ok { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.visivel .ic-agenda .ic-agenda-ok { transition: stroke-dashoffset .8s ease 1.2s; stroke-dashoffset: 0; }
+#agenda .botao { margin-top: 14px; }
+#agenda .botao:first-of-type { margin-top: 22px; }
+
+/* ajustes finos de texto */
+.chamada, .frase, .texto, .observacao, .abertura-dica { text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+  .unidade { opacity: 1; transform: none; transition: none; }
+  .num.muda { animation: none; }
+  .ic-agenda .ic-agenda-ok { stroke-dashoffset: 0; }
+  .abertura { transition: none; }
+}
+
+/* ================= v1.3 ================= */
+.abertura-nome { margin-bottom: -10px; font: 400 clamp(2.6rem, 13vw, 3.6rem)/1 "Italianno", cursive; color: var(--texto); text-shadow: 0 0 24px rgba(var(--brilho),.35); }
+@media (prefers-reduced-motion: no-preference) {
+  .abertura-nome { animation: nomeSurge 1.6s cubic-bezier(.2,.8,.2,1) both; }
+  .abertura-nome + .abertura-topo { animation: nomeSurge 1.4s ease .5s both; }
+  @keyframes nomeSurge { from { opacity: 0; transform: translateY(8px); } }
+}
+.confirmar-ate { margin-top: 8px; font: 500 .66rem/1.4 "Manrope", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--ouro); opacity: .85; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* janela de confirmação */
+#rsvp { overflow-y: auto; place-items: start center; }
+.caixa-rsvp { margin: auto; text-align: left; }
+.caixa-rsvp .caixa-rotulo, .caixa-rsvp h2 { text-align: center; }
+.caixa-rsvp h2 { margin-bottom: 18px; }
+.campo { display: block; margin-top: 14px; }
+.campo > span { display: block; margin-bottom: 7px; font: 500 .62rem/1.3 "Manrope", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--suave); }
+.campo em { font-style: normal; text-transform: none; letter-spacing: .04em; opacity: .7; }
+.campo input, .campo textarea {
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--texto);
+  background: var(--campo-fundo);
+  border: 1px solid rgba(var(--brilho),.25);
+  border-radius: 12px;
+  font: 400 1.08rem/1.35 "Cormorant Garamond", serif;
+  resize: none;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+.campo input::placeholder { color: rgba(var(--suave-rgb),.45); font-style: italic; }
+.campo input:focus, .campo textarea:focus { outline: none; border-color: var(--ouro); box-shadow: 0 0 0 3px rgba(var(--brilho),.14), 0 0 22px rgba(var(--brilho),.12); }
+.escolha { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; border: 0; }
+.escolha label { position: relative; cursor: pointer; }
+.escolha input { position: absolute; opacity: 0; }
+.escolha span {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 8px;
+  text-align: center;
+  color: var(--suave);
+  border: 1px solid rgba(var(--brilho),.25);
+  border-radius: 14px;
+  font: italic 500 1rem/1.15 "Cormorant Garamond", serif;
+  transition: color .3s ease, background-color .3s ease, border-color .3s ease, box-shadow .3s ease, transform .3s cubic-bezier(.3,1.5,.5,1);
+}
+.escolha input:checked + span { color: var(--ceu-alto); background: linear-gradient(180deg, var(--ouro-vivo), var(--ouro)); border-color: var(--ouro); box-shadow: 0 6px 22px rgba(var(--brilho),.22); transform: scale(1.03); }
+.escolha input:focus-visible + span { outline: 2px solid var(--texto); outline-offset: 2px; }
+.contador { display: flex; align-items: center; gap: 6px; }
+.contador button {
+  width: 44px; height: 44px;
+  color: var(--ouro);
+  background: transparent;
+  border: 1px solid rgba(var(--brilho),.4);
+  border-radius: 50%;
+  font: 400 1.3rem/1 "Manrope", sans-serif;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .15s ease;
+}
+.contador button:hover { background: rgba(var(--brilho),.1); }
+.contador button:active { transform: scale(.9); }
+.contador button:disabled { opacity: .3; cursor: default; }
+.contador button:focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
+.caixa h2 { text-wrap: balance; }
+.contador output, .caixa-numero, .dia { font-variant-numeric: lining-nums; }
+.contador output { min-width: 52px; text-align: center; font: 400 2rem/1 "Cormorant Garamond", serif; color: var(--ouro); }
+.contador output.muda { animation: virarNumero .45s cubic-bezier(.2,.8,.2,1); }
+#rsvp-pessoas-campo { overflow: hidden; max-height: 110px; transition: max-height .45s ease, opacity .35s ease, margin .45s ease; }
+#rsvp-pessoas-campo.fechado-campo { max-height: 0; opacity: 0; margin-top: 0; }
+.rsvp-erro { min-height: 1.2em; margin-top: 10px !important; text-align: center; color: var(--erro) !important; }
+.caixa-rsvp .botao { margin-top: 4px; }
+.rsvp-para { margin: -8px 0 6px; text-align: center; font: italic 400 1.08rem/1.4 "Cormorant Garamond", serif; color: var(--suave); }
+.rsvp-para b { font-style: normal; font-weight: 600; color: var(--texto); }
+.rsvp-nomes { display: grid; gap: 8px; }
+.rsvp-nomes input { animation: nomeEntra .45s cubic-bezier(.2,.8,.2,1) both; }
+.rsvp-nomes input.invalido { border-color: var(--erro); }
+@keyframes nomeEntra { from { opacity: 0; transform: translateY(-6px); } }
+.campo-isca { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+#rsvp-pessoas-campo.so-um { display: none; }
+@media (prefers-reduced-motion: reduce) { .rsvp-nomes input { animation: none; } }
+.caixa-rsvp .caixa-botao { display: block; margin: 14px auto 0; }
+.caixa-rsvp.tremer { animation: tremer .45s ease; }
+@keyframes tremer { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* estrela de agradecimento */
+.estrela-sobe { position: fixed; z-index: 70; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; color: var(--destaque); opacity: 0; pointer-events: none; }
+.estrela-sobe svg { width: 100%; height: 100%; fill: currentColor; filter: drop-shadow(0 0 10px rgba(var(--luz),1)); }
+.estrela-sobe.voa { animation: estrelaSobe 2.2s cubic-bezier(.45,0,.2,1) forwards; }
+@keyframes estrelaSobe {
+  0% { opacity: 0; transform: translate(var(--x0), var(--y0)) scale(.3); }
+  15% { opacity: 1; transform: translate(var(--x0), calc(var(--y0) - 30px)) scale(1.2) rotate(45deg); }
+  100% { opacity: 1; transform: translate(var(--x1), var(--y1)) scale(.5) rotate(360deg); }
+}
+.agradece {
+  position: fixed; z-index: 65; left: 50%; bottom: max(24px, env(safe-area-inset-bottom));
+  width: min(calc(100% - 32px), 360px);
+  padding: 16px 20px;
+  text-align: center;
+  color: var(--texto);
+  background: var(--aviso-fundo);
+  border: 1px solid rgba(var(--brilho),.35);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px var(--sombra);
+  font: italic 400 1.1rem/1.35 "Cormorant Garamond", serif;
+  opacity: 0;
+  transform: translate(-50%, 20px);
+  pointer-events: none;
+  transition: opacity .6s ease, transform .6s cubic-bezier(.2,1.2,.3,1);
+}
+.agradece.mostra { opacity: 1; transform: translate(-50%, 0); }
+.agradece:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .escolha span, #rsvp-pessoas-campo, .agradece { transition: none; }
+  .contador output.muda, .caixa-rsvp.tremer { animation: none; }
+}
+
+/* ================= v1.4: ramos de oliveira ================= */
+.monograma { position: relative; margin: 10px 0 22px; }
+.mono-letra, .mono-estrela { position: relative; z-index: 1; }
+.ramos {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: clamp(240px, 76vw, 310px);
+  height: auto;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.ramos .haste { fill: none; stroke: var(--ouro); stroke-width: 1.1; stroke-linecap: round; opacity: .7; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ramos .folha { fill: var(--folha); stroke: rgba(var(--brilho),.55); stroke-width: .6; opacity: 0; transform-box: fill-box; transform-origin: 0 50%; }
+.ramos .azeitona { fill: var(--azeitona); stroke: rgba(var(--brilho),.6); stroke-width: .6; opacity: 0; transform-box: fill-box; transform-origin: center; }
+body.encontrou .ramos .haste { transition: stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1) .1s; stroke-dashoffset: 0; }
+body.encontrou .ramos .folha { animation: folhaBrota .9s cubic-bezier(.3,1.4,.5,1) var(--d, 0s) forwards; }
+body.encontrou .ramos .azeitona { animation: azeitonaSurge .7s cubic-bezier(.3,1.6,.5,1) var(--d, 0s) forwards; }
+@keyframes folhaBrota { from { opacity: 0; scale: 0; } to { opacity: .85; scale: 1; } }
+@keyframes azeitonaSurge { from { opacity: 0; scale: 0; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  body.pronto .ramos { animation: ramosBrisa 7s ease-in-out infinite; }
+  @keyframes ramosBrisa { 0%, 100% { rotate: 0deg; } 50% { rotate: .8deg; } }
+}
+body.pulado .ramos .haste { transition-duration: .6s; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .ramos .haste { stroke-dashoffset: 0; }
+  .ramos .folha { opacity: .92; animation: none !important; }
+  .ramos .azeitona { opacity: 1; animation: none !important; }
+}
+
+/* pular a entrada */
+body.pulado .nomes { animation-duration: .6s, 1.2s; }
+body.pulado .chamada, body.pulado .sobre .letra { transition-delay: 0s; transition-duration: .5s; }
+body.pulado .mono-letra { transition-duration: .7s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .noite, .prologo, .pular-dica { display: none; }
+  .nomes { -webkit-mask-image: none; mask-image: none; }
+  body.nomes-escritos .nomes { animation: none; }
+  .chamada, .sobre .letra, .revelar > * { transition: none; filter: none; }
+  .mono-letra { transition: none; opacity: 1; filter: none; transform: none; }
+  body.encontrou .mono-letra { animation: none; }
+  body.encontrou .cruz { animation: none; opacity: .95; transform: scale(.85) rotate(45deg); }
+}
+
+/* ================= Contagem e aviso ================= */
+.camada {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--veu);
+}
+.caixa {
+  width: min(100%, 340px);
+  padding: 34px 26px 28px;
+  text-align: center;
+  background: var(--caixa);
+  border: 1px solid rgba(var(--brilho),.28);
+  border-radius: 24px;
+  box-shadow: 0 30px 70px var(--sombra);
+}
+.caixa-rotulo { font: 500 .64rem/1 "Manrope", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--ouro); }
+.caixa h2 { margin-top: 10px; font: 500 1.6rem/1.15 "Cormorant Garamond", serif; }
+.caixa-numero { display: block; margin: 14px 0 4px; font: 400 3.6rem/1 "Cormorant Garamond", serif; color: var(--ouro); text-shadow: 0 0 20px rgba(var(--brilho),.4); }
+.caixa p { margin-top: 6px; font: 300 .88rem/1.5 "Manrope", sans-serif; color: var(--suave); }
+.caixa-botao {
+  margin-top: 20px;
+  padding: 11px 24px;
+  color: var(--ouro);
+  background: transparent;
+  border: 1px solid rgba(var(--brilho),.45);
+  border-radius: 999px;
+  font: 500 .72rem/1 "Manrope", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+</style>
+<style>
+/* v1.8: revisita — sem a tela da estrela e sem a história; o convite aparece com um fade curto */
+html.revisita .abertura, html.revisita .noite, html.revisita .prologo { display: none; }
+html.revisita body { animation: revisitaSurge .7s ease both; }
+@keyframes revisitaSurge { from { opacity: 0; } }
+</style>
+<style>
+/* v1.8: mais movimento ao rolar — só transform/opacity (leve) */
+.vagalumes { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; transition: opacity 2.5s ease; }
+body.entrando .vagalumes { opacity: 0; }
+.vagalumes i { position: absolute; left: var(--x); bottom: -12px; width: var(--t); height: var(--t); border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--luz),.95), rgba(var(--brilho),.45) 45%, transparent 70%);
+  opacity: 0; will-change: transform, opacity; animation: vagalume var(--d) linear var(--a) infinite; }
+@keyframes vagalume {
+  0% { transform: translate3d(0,0,0); opacity: 0; }
+  12% { opacity: var(--o); }
+  50% { transform: translate3d(var(--s),-55vh,0); opacity: calc(var(--o) * .6); }
+  62% { opacity: var(--o); }
+  100% { transform: translate3d(calc(var(--s) * -.6),-112vh,0); opacity: 0; }
+}
+.capa, .conteudo > .secao, .rodape { will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .vagalumes { display: none; } }
+</style>
+</head>
+<body class="entrando fechado">
+<canvas id="ceu" aria-hidden="true"></canvas>
+<div class="noite" aria-hidden="true"></div>
+<div class="prologo" aria-hidden="true"><p id="prologo"></p></div>
+<p class="pular-dica" aria-hidden="true">Toque para pular</p>
+
+<div class="abertura" id="abertura">
+  <p class="abertura-nome" id="abertura-nome" hidden></p>
+  <p class="abertura-topo" id="abertura-topo">Você recebeu um convite</p>
+  <button class="selo" id="selo" type="button" aria-label="Abrir o convite">
+    <span class="selo-onda"></span><span class="selo-onda"></span>
+    <svg viewBox="-16 -16 32 32" aria-hidden="true"><path d="M0 -16L1.7 -1.7L16 0L1.7 1.7L0 16L-1.7 1.7L-16 0L-1.7 -1.7Z"/></svg>
+  </button>
+  <p class="abertura-dica">Toque na estrela para abrir</p>
+  <p class="abertura-som" id="abertura-som" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
+    Ative o som do celular
+  </p>
+</div>
+
+<button class="botao-tema" id="botao-tema" type="button" aria-label="Mudar para o tema claro">
+  <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+</button>
+<button class="botao-musica" id="botao-musica" type="button" hidden aria-label="Pausar a música">
+  <span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<header class="capa">
+  <p class="sobre" id="sobre" aria-label="Convite de casamento">Convite de casamento</p>
+  <div class="monograma" id="monograma" aria-hidden="true">
+    <svg class="ramos" id="ramos" viewBox="0 0 300 140" aria-hidden="true"></svg>
+    <span class="mono-letra" data-campo="inicial1"></span>
+    <span class="mono-estrela" id="ponto-encontro"><svg viewBox="-16 -16 32 32"><path class="cruz" d="M0 -16L1.7 -1.7L16 0L1.7 1.7L0 16L-1.7 1.7L-16 0L-1.7 -1.7Z"/></svg></span>
+    <span class="mono-letra" data-campo="inicial2"></span>
+  </div>
+  <h1 class="nomes" id="nomes"><span data-campo="noivo"></span><span class="e">&amp;</span><span data-campo="noiva"></span></h1>
+  <p class="chamada" data-campo="chamada"></p>
+  <a class="rolar" href="#detalhes">Ver o convite<i></i></a>
+</header>
+
+<main class="conteudo" id="detalhes">
+  <section class="secao revelar" data-campo-secao="frase">
+    <div class="divisor" aria-hidden="true"><i></i><svg viewBox="-10 -10 20 20"><path d="M0 -9L1.3 -1.3L9 0L1.3 1.3L0 9L-1.3 1.3L-9 0L-1.3 -1.3Z"/></svg><i></i></div>
+    <p class="frase" data-campo="frase" style="margin-top:26px"></p>
+  </section>
+
+  <section class="secao revelar">
+    <p class="rotulo">Quando</p>
+    <p class="dia-semana" data-campo="diaSemana"></p>
+    <div class="data-linha"><i></i><span class="dia" data-campo="dia"></span><i></i></div>
+    <p class="mes-ano"><span data-campo="mes"></span> de <span data-campo="ano"></span></p>
+    <p class="hora">às <span data-campo="horario"></span></p>
+    <div class="contagem" id="contagem" hidden>
+      <p class="contagem-titulo">Faltam:</p>
+      <div class="unidades">
+        <div class="unidade"><span class="num" data-u="dias">0</span><span class="nome-u" data-rotulo="dias">dias</span></div>
+        <div class="unidade"><span class="num" data-u="horas">00</span><span class="nome-u" data-rotulo="horas">horas</span></div>
+        <div class="unidade"><span class="num" data-u="minutos">00</span><span class="nome-u" data-rotulo="minutos">minutos</span></div>
+        <div class="unidade"><span class="num" data-u="segundos">00</span><span class="nome-u" data-rotulo="segundos">segundos</span></div>
+      </div>
+    </div>
+    <p class="faltam" id="faltam" hidden></p>
+    <button class="botao" type="button" id="botao-agenda">
+      <svg class="ic-agenda" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path class="ic-agenda-ok" pathLength="1" d="M9 15.5l2 2 4-4"/></svg>Salvar na agenda
+    </button>
+  </section>
+
+  <section class="secao revelar">
+    <div class="divisor" aria-hidden="true"><i></i><svg viewBox="-10 -10 20 20"><path d="M0 -9L1.3 -1.3L9 0L1.3 1.3L0 9L-1.3 1.3L-9 0L-1.3 -1.3Z"/></svg><i></i></div>
+    <p class="rotulo" style="margin-top:30px">Onde</p>
+    <p class="local escrita" data-campo="local"></p>
+    <p class="observacao" data-campo="observacao"></p>
+    <button class="botao" type="button" data-acao="comoChegar">
+      <svg class="ic-pino" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Como chegar
+    </button>
+  </section>
+
+  <section class="secao revelar">
+    <div class="divisor" aria-hidden="true"><i></i><svg viewBox="-10 -10 20 20"><path d="M0 -9L1.3 -1.3L9 0L1.3 1.3L0 9L-1.3 1.3L-9 0L-1.3 -1.3Z"/></svg><i></i></div>
+    <p class="rotulo" style="margin-top:30px">Presença</p>
+    <p class="texto">Sua presença vai tornar este dia ainda mais especial.</p>
+    <p class="confirmar-ate" data-campo="confirmarAte"></p>
+    <button class="botao principal" type="button" data-acao="confirmarPresenca">
+      <svg class="ic-check" viewBox="0 0 24 24"><path pathLength="1" d="M20 6L9 17l-5-5"/></svg><span id="rotulo-confirmar">Confirmar presença</span>
+    </button>
+    <button class="botao" type="button" data-acao="listaPresentes">
+      <svg class="ic-presente" viewBox="0 0 24 24"><path d="M4 9h16v12H4zM3 6h18v3H3zM12 6v15M7.5 6C5 6 4 4.8 4 3.8S5 2 6.2 2C8.5 2 10.2 4 12 6M16.5 6c2.5 0 3.5-1.2 3.5-2.2S19 2 17.8 2C15.5 2 13.8 4 12 6"/></svg>Lista de presentes
+    </button>
+  </section>
+
+  <section class="secao revelar historia" id="historia" hidden>
+    <div class="divisor" aria-hidden="true"><i></i><svg viewBox="-10 -10 20 20"><path d="M0 -9L1.3 -1.3L9 0L1.3 1.3L0 9L-1.3 1.3L-9 0L-1.3 -1.3Z"/></svg><i></i></div>
+    <p class="rotulo" style="margin-top:30px" id="historia-titulo">Nossa história</p>
+    <p class="historia-texto" id="historia-texto" hidden></p>
+    <ol class="marcos" id="historia-marcos" hidden></ol>
+    <div class="galeria" id="historia-galeria" hidden></div>
+  </section>
+
+  <footer class="rodape revelar">
+    <p>Com amor,</p>
+    <p class="assinatura escrita" data-campo="assinatura"></p>
+  </footer>
+</main>
+
+<div class="camada" id="espera" hidden role="dialog" aria-modal="true" aria-labelledby="espera-titulo">
+  <div class="caixa">
+    <p class="caixa-rotulo">Só um instante</p>
+    <h2 id="espera-titulo"></h2>
+    <div class="anel">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="anel-fundo" cx="50" cy="50" r="47"/><circle class="anel-progresso" id="anel" cx="50" cy="50" r="47" pathLength="1"/></svg>
+      <strong class="caixa-numero" id="espera-numero" aria-live="polite"></strong>
+    </div>
+    <p id="espera-aviso"></p>
+    <button type="button" class="caixa-botao" id="botao-cancelar">Cancelar</button>
+  </div>
+</div>
+<div class="galeria-tela" id="galeria-tela" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button type="button" class="galeria-fechar" id="galeria-fechar" aria-label="Fechar">×</button>
+  <button type="button" class="galeria-seta ant" id="galeria-ant" aria-label="Foto anterior">‹</button>
+  <figure><img id="galeria-img" alt=""><figcaption id="galeria-legenda"></figcaption></figure>
+  <button type="button" class="galeria-seta prox" id="galeria-prox" aria-label="Próxima foto">›</button>
+  <p class="galeria-conta" id="galeria-conta"></p>
+</div>
+<div class="camada" id="aviso" hidden role="dialog" aria-modal="true" aria-labelledby="aviso-titulo">
+  <div class="caixa">
+    <h2 id="aviso-titulo"></h2>
+    <p id="aviso-texto"></p>
+    <button type="button" class="caixa-botao" id="botao-fechar-aviso">Entendi</button>
+  </div>
+</div>
+
+<div class="camada" id="agenda" hidden role="dialog" aria-modal="true" aria-labelledby="agenda-titulo">
+  <div class="caixa">
+    <p class="caixa-rotulo">Salvar a data</p>
+    <h2 id="agenda-titulo">Em qual agenda?</h2>
+    <button class="botao principal" type="button" id="agenda-google">Google Agenda</button>
+    <button class="botao" type="button" id="agenda-arquivo">Apple, Outlook e outras</button>
+    <button class="caixa-botao" type="button" id="agenda-fechar">Cancelar</button>
+  </div>
+</div>
+
+<div class="camada" id="rsvp" hidden role="dialog" aria-modal="true" aria-labelledby="rsvp-titulo">
+  <form class="caixa caixa-rsvp" id="rsvp-form" novalidate>
+    <p class="caixa-rotulo">Confirmar presença</p>
+    <h2 id="rsvp-titulo">Você vem celebrar com a gente?</h2>
+    <p class="rsvp-para" id="rsvp-para"></p>
+    <fieldset class="escolha">
+      <legend class="sr">Você vai ao casamento?</legend>
+      <label><input type="radio" name="vai" value="sim" checked><span>Vou, com certeza!</span></label>
+      <label><input type="radio" name="vai" value="nao"><span>Não poderei ir</span></label>
+    </fieldset>
+    <div class="campo" id="rsvp-pessoas-campo">
+      <span id="rsvp-pessoas-rotulo">Quantas pessoas vão, contando você?</span>
+      <div class="contador" role="group" aria-labelledby="rsvp-pessoas-rotulo">
+        <button type="button" id="rsvp-menos" aria-label="Menos uma pessoa">−</button>
+        <output id="rsvp-pessoas" aria-live="polite">1</output>
+        <button type="button" id="rsvp-mais" aria-label="Mais uma pessoa">+</button>
+      </div>
+    </div>
+    <div class="campo">
+      <span id="rsvp-nomes-rotulo">Seu nome</span>
+      <div class="rsvp-nomes" id="rsvp-nomes"></div>
+    </div>
+    <label class="campo">
+      <span>Um recado para os noivos <em>(opcional)</em></span>
+      <textarea id="rsvp-recado" name="recado" rows="2" maxlength="400"></textarea>
+    </label>
+    <input class="campo-isca" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="rsvp-erro" id="rsvp-erro" aria-live="assertive"></p>
+    <button class="botao principal" type="submit" id="rsvp-enviar">Enviar confirmação</button>
+    <button class="caixa-botao" type="button" id="rsvp-fechar">Agora não</button>
+  </form>
+</div>
+
+<div class="agradece" id="agradece" role="status" aria-live="polite"></div>
+<span class="estrela-sobe" id="estrela-sobe" aria-hidden="true"><svg viewBox="-16 -16 32 32"><path d="M0 -16L1.7 -1.7L16 0L1.7 1.7L0 16L-1.7 1.7L-16 0L-1.7 -1.7Z"/></svg></span>
+
+<script>
+/* ================================================================
+   ✏️  EDITE AQUI — todos os dados do casal ficam neste bloco
+   - Textos entre [colchetes] são marcadores: troque pelos dados reais.
+   - Deixe um campo ou link vazio ("") para escondê-lo.
+   - data.iso ("AAAA-MM-DD") e data.hora ("HH:MM") ativam a contagem
+     regressiva ao vivo e o botão "Salvar na agenda".
+   - Coloque a música nesta pasta com o nome musica.mp3 (ou mude em "musica").
+   - confirmarPresenca aceita um link OU só o número de WhatsApp
+     com DDI+DDD (ex.: "5511999999999"). Com o número, o convidado
+     preenche a confirmação aqui mesmo e ela chega pronta no WhatsApp.
+   - Link personalizado: acrescente ?convidado=Nome ao endereço
+     (use a página gerar-links.html para gerar todos de uma vez).
+   - As iniciais do topo saem da primeira letra de cada nome.
+   ================================================================ */
+const CONVITE = {
+  noivo: "Alvaro",
+  noiva: "Priscila",
+  prologo: "Algumas histórias estão escritas nas estrelas.",
+  chamada: "convidam você para a celebração do seu casamento",
+  frase: "“E acima de tudo, tenham amor, pois o amor une perfeitamente todas as coisas.” — Colossenses 3:14",
+  data: { diaSemana: "Sábado", dia: "13", mes: "fevereiro", ano: "2027", iso: "2027-02-13", hora: "15:00" },   // hora: "HH:MM" quando souberem
+  horario: "15h",
+  local: "Chácara Sítio do Paiolzinho",
+  observacao: "Av. Helmut Hermes Hans Louis Baxmann, 1199, Ferraz de Vasconcelos – SP, CEP 08509-000",
+  links: {
+    comoChegar: "https://www.google.com/maps/search/?api=1&query=Avenida+Helmut+Hermes+Hans+Louis+Baxmann%2C+1199%2C+Ferraz+de+Vasconcelos+-+SP%2C+08509-000",
+    confirmarPresenca: "site",          // confirmação pelo próprio site (link pessoal ?c=CODIGO gerado no painel.html)
+    listaPresentes: "presentes.html"   // página própria do site (leva junto o código do convite)
+  },
+  confirmarAte: "Confirme sua presença até 5 de fevereiro de 2027",
+  maxPessoas: 6,             // limite do "quantas pessoas" na confirmação
+  segundosContagem: 3,
+  musica: "musica.mp3",      // arquivo de música nesta pasta (vazio "" = sem música)
+  volumeMusica: 0.55,
+  agenda: { duracaoHoras: 5, fuso: "America/Sao_Paulo" },
+
+  /* ---------- NOSSA HISTÓRIA + GALERIA (desligada enquanto estiver vazia) ----------
+     Para ligar, preencha pelo menos um dos três: texto, marcos ou fotos.
+     Fotos: coloque os arquivos na pasta "fotos" (JPG, de preferência com até 1600 px e 300 KB cada).
+     Exemplo:
+       texto: "Tudo começou com um café que virou conversa até o fim da tarde…",
+       marcos: [
+         { quando: "2018", titulo: "O primeiro encontro", texto: "Num café no centro de São Paulo." },
+         { quando: "2022", titulo: "O pedido", texto: "Sob um céu cheio de estrelas." },
+       ],
+       fotos: [
+         { arquivo: "fotos/01.jpg", legenda: "Nossa primeira viagem" },
+         { arquivo: "fotos/02.jpg", legenda: "" },
+       ],                                                                                  */
+  historia: {
+    titulo: "Nossa história",
+    texto: "",
+    marcos: [],
+    fotos: [],
+  },
+  tema: {
+    // "--ouro": "#E9D4A3",
+    // "--ceu-baixo": "#4D5A2E"
+  }
+};
+
+/* ================== Funcionamento (não precisa editar) ================== */
+const ROTULOS = { comoChegar: "Como chegar", confirmarPresenca: "Confirmar presença", listaPresentes: "Lista de presentes" };
+const vazio = v => !v || !String(v).trim();
+const ehMarcador = v => /^\[.*\]$/.test(String(v).trim());
+const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const corpo = document.body;
+let intervalo = null;
+let espera = null;
+
+function preencher(campo, valor) {
+  document.querySelectorAll(`[data-campo="${campo}"]`).forEach(el => {
+    el.textContent = valor || "";
+    el.hidden = vazio(valor);
+  });
+}
+
+function aplicarConvite() {
+  const c = CONVITE;
+  Object.entries(c.tema || {}).forEach(([variavel, cor]) => document.documentElement.style.setProperty(variavel, cor));
+  ["noivo", "noiva", "chamada", "frase", "horario", "local", "observacao", "confirmarAte"].forEach(k => preencher(k, c[k]));
+  ["diaSemana", "dia", "mes", "ano"].forEach(k => preencher(k, c.data[k]));
+  preencher("inicial1", c.noivo.trim().charAt(0).toUpperCase());
+  preencher("inicial2", c.noiva.trim().charAt(0).toUpperCase());
+  preencher("assinatura", `${c.noivo} & ${c.noiva}`);
+  document.title = `Convite de casamento — ${c.noivo} & ${c.noiva}`;
+  document.querySelectorAll("[data-campo-secao]").forEach(s => { s.hidden = vazio(c[s.dataset.campoSecao]); });
+  document.querySelectorAll("[data-acao]").forEach(botao => {
+    botao.hidden = vazio(c.links[botao.dataset.acao]);
+    botao.addEventListener("click", () => abrirAcao(botao.dataset.acao));
+  });
+  atualizarFaltam();
+}
+
+/* data e hora do casamento (a partir de data.iso e data.hora) */
+function dataDoCasamento() {
+  const iso = CONVITE.data.iso;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return null;
+  const [a, m, d] = iso.split("-").map(Number);
+  const [h, min] = /^\d{1,2}:\d{2}$/.test(CONVITE.data.hora || "") ? CONVITE.data.hora.split(":").map(Number) : [0, 0];
+  return new Date(a, m - 1, d, h, min);
+}
+
+/* contagem regressiva ao vivo */
+function atualizarFaltam() {
+  const alvo = dataDoCasamento();
+  const caixa = document.getElementById("contagem");
+  const aviso = document.getElementById("faltam");
+  if (!alvo || !caixa) return;
+  const nums = {}, rotulos = {};
+  caixa.querySelectorAll("[data-u]").forEach(el => { nums[el.dataset.u] = el; });
+  caixa.querySelectorAll("[data-rotulo]").forEach(el => { rotulos[el.dataset.rotulo] = el; });
+  const singular = { dias: "dia", horas: "hora", minutos: "minuto", segundos: "segundo" };
+  let relogio = null;
+  const tique = () => {
+    const resto = alvo - new Date();
+    if (resto <= 0) {
+      caixa.hidden = true;
+      const hoje = new Date().toDateString() === alvo.toDateString();
+      aviso.textContent = hoje ? "É hoje o grande dia!" : "";
+      aviso.hidden = !hoje;
+      if (relogio) clearInterval(relogio);
+      return;
+    }
+    caixa.hidden = false;
+    const s = Math.floor(resto / 1000);
+    const valores = { dias: Math.floor(s / 86400), horas: Math.floor(s % 86400 / 3600), minutos: Math.floor(s % 3600 / 60), segundos: s % 60 };
+    for (const [k, v] of Object.entries(valores)) {
+      const texto = k === "dias" ? String(v) : String(v).padStart(2, "0");
+      const el = nums[k];
+      if (el.textContent !== texto) {
+        el.textContent = texto;
+        el.classList.remove("muda");
+        void el.offsetWidth;
+        el.classList.add("muda");
+      }
+      rotulos[k].textContent = v === 1 ? singular[k] : k;
+    }
+  };
+  tique();
+  relogio = setInterval(tique, 1000);
+}
+
+function ajustarNomes() {
+  const el = document.getElementById("nomes");
+  el.style.fontSize = "";
+  let tamanho = parseFloat(getComputedStyle(el).fontSize);
+  let n = 0;
+  while (el.scrollWidth > el.clientWidth && tamanho > 24 && n++ < 60) {
+    tamanho -= 2;
+    el.style.fontSize = tamanho + "px";
+  }
+}
+
+function separarEmPartes(el, texto, porPalavra) {
+  el.textContent = "";
+  const partes = porPalavra ? texto.split(/(\s+)/) : [...texto];
+  let i = 0;
+  partes.forEach(parte => {
+    if (/^\s+$/.test(parte)) { el.appendChild(document.createTextNode(porPalavra ? " " : " ")); if (!porPalavra) i++; return; }
+    const s = document.createElement("span");
+    s.className = porPalavra ? "palavra" : "letra";
+    s.style.setProperty("--i", i++);
+    s.textContent = parte;
+    el.appendChild(s);
+  });
+}
+
+/* nome do convidado vindo do link (?convidado=Maria) */
+const CONVIDADO = (() => {
+  try {
+    const n = new URLSearchParams(location.search).get("convidado") || "";
+    return n.replace(/[\u0000-\u001F<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
+  } catch (e) { return ""; }
+})();
+
+const numeroWhatsApp = () => {
+  const valor = String(CONVITE.links.confirmarPresenca || "").trim();
+  return /^\+?[\d\s()-]{10,}$/.test(valor) ? valor.replace(/\D/g, "") : null;
+};
+
+function montarDestino(chave) {
+  const valor = String(CONVITE.links[chave]).trim();
+  if (/^[\w-]+\.html$/.test(valor)) {            // página do próprio site: mantém o link pessoal e o modo demonstração
+    const q = new URLSearchParams();
+    if (CODIGO && !MODO_DEMO) q.set("c", CODIGO);
+    if (PARAMS.has("demo")) q.set("demo", "1");
+    return valor + (q.toString() ? "?" + q : "");
+  }
+  return /^https?:\/\//i.test(valor) ? valor : null;
+}
+
+function abrirAcao(chave) {
+  const titulo = ROTULOS[chave];
+  if (chave === "confirmarPresenca") { abrirRsvp(); return; }
+  if (ehMarcador(CONVITE.links[chave])) {
+    mostrarAviso(titulo, "Os noivos ainda vão disponibilizar esta informação. Volte em breve.");
+    return;
+  }
+  if (chave === "confirmarPresenca" && numeroWhatsApp()) { abrirRsvp(); return; }
+  const destino = montarDestino(chave);
+  if (!destino) {
+    mostrarAviso(titulo, "Este link não está funcionando. Avise os noivos, por favor.");
+    return;
+  }
+  iniciarContagem(titulo, destino);
+}
+
+function textoRestante(n) { return `Você será direcionado em ${n} ${n === 1 ? "segundo" : "segundos"}.`; }
+
+function iniciarContagem(titulo, destino) {
+  cancelarContagem(false);
+  const camada = document.getElementById("espera");
+  const numero = document.getElementById("espera-numero");
+  const aviso = document.getElementById("espera-aviso");
+  let restante = Math.min(Math.max(1, CONVITE.segundosContagem | 0), 9);
+  const trocarNumero = valor => {
+    numero.textContent = valor;
+    numero.classList.remove("pulsa");
+    void numero.offsetWidth;          // reinicia a animação do número
+    numero.classList.add("pulsa");
+  };
+  document.getElementById("espera-titulo").textContent = titulo;
+  trocarNumero(restante);
+  aviso.textContent = textoRestante(restante);
+  camada.hidden = false;
+  corpo.classList.add("travado");
+  document.getElementById("botao-cancelar").focus();
+  const anel = document.getElementById("anel");
+  anel.style.transition = "none";
+  anel.style.strokeDashoffset = "0";
+  void anel.getBoundingClientRect();
+  anel.style.transition = `stroke-dashoffset ${restante}s linear`;
+  anel.style.strokeDashoffset = "1";
+  intervalo = setInterval(() => {
+    restante--;
+    if (restante > 0) { trocarNumero(restante); aviso.textContent = textoRestante(restante); return; }
+    clearInterval(intervalo);
+    intervalo = null;
+    trocarNumero("✓");
+    aviso.textContent = "Abrindo agora…";
+    espera = setTimeout(() => {
+      espera = null;
+      camada.hidden = true;
+      corpo.classList.remove("travado");
+      location.href = destino;
+    }, 250);
+  }, 1000);
+}
+
+function cancelarContagem(restaurar = true) {
+  if (intervalo) clearInterval(intervalo);
+  if (espera) clearTimeout(espera);
+  intervalo = espera = null;
+  document.getElementById("espera").hidden = true;
+  if (restaurar) corpo.classList.remove("travado");
+}
+
+function mostrarAviso(titulo, texto) {
+  document.getElementById("aviso-titulo").textContent = titulo;
+  document.getElementById("aviso-texto").textContent = texto;
+  document.getElementById("aviso").hidden = false;
+  corpo.classList.add("travado");
+  document.getElementById("botao-fechar-aviso").focus();
+}
+
+function fecharAviso() {
+  document.getElementById("aviso").hidden = true;
+  corpo.classList.remove("travado");
+}
+
+/* ================== Ramos de oliveira em volta do monograma ================== */
+function montarRamos(svg, comAtraso = true) {
+  const NS = "http://www.w3.org/2000/svg";
+  const folha = "M0 0C5 -4.6 15 -5.2 24 0C15 5.2 5 4.6 0 0Z";
+  // curva do ramo esquerdo (o direito é o espelho)
+  const p0 = { x: 150, y: 128 }, c = { x: 30, y: 130 }, p2 = { x: 16, y: 44 };
+  const naCurva = t => ({
+    x: (1 - t) ** 2 * p0.x + 2 * (1 - t) * t * c.x + t * t * p2.x,
+    y: (1 - t) ** 2 * p0.y + 2 * (1 - t) * t * c.y + t * t * p2.y
+  });
+  const tangente = t => Math.atan2(2 * (1 - t) * (c.y - p0.y) + 2 * t * (p2.y - c.y), 2 * (1 - t) * (c.x - p0.x) + 2 * t * (p2.x - c.x)) * 180 / Math.PI;
+  [1, -1].forEach(lado => {
+    const g = document.createElementNS(NS, "g");
+    if (lado === -1) g.setAttribute("transform", "translate(300 0) scale(-1 1)");
+    const haste = document.createElementNS(NS, "path");
+    haste.setAttribute("d", `M${p0.x} ${p0.y}Q${c.x} ${c.y} ${p2.x} ${p2.y}`);
+    haste.setAttribute("class", "haste");
+    haste.setAttribute("pathLength", "1");
+    g.appendChild(haste);
+    const total = 9;
+    for (let i = 0; i < total; i++) {
+      const t = .14 + i * (.84 / total);
+      const p = naCurva(t), ang = tangente(t);
+      [1, -1].forEach((dir, k) => {
+        if (i === total - 1 && k === 1) return;
+        const f = document.createElementNS(NS, "path");
+        const escala = .62 + .38 * Math.sin(Math.PI * (t * .85 + .1));
+        f.setAttribute("d", folha);
+        f.setAttribute("class", "folha");
+        f.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(ang + dir * 48).toFixed(1)}) scale(${escala.toFixed(2)})`);
+        if (comAtraso) f.style.setProperty("--d", (0.25 + i * .09 + k * .05).toFixed(2) + "s");
+        g.appendChild(f);
+      });
+      if (i === 3 || i === 6) {             // azeitonas
+        const o = document.createElementNS(NS, "ellipse");
+        const q = naCurva(t + .03);
+        const a = (ang - 90) * Math.PI / 180;
+        o.setAttribute("cx", (q.x + Math.cos(a) * 9).toFixed(1));
+        o.setAttribute("cy", (q.y + Math.sin(a) * 9).toFixed(1));
+        o.setAttribute("rx", "3.4"); o.setAttribute("ry", "4.4");
+        o.setAttribute("class", "azeitona");
+        if (comAtraso) o.style.setProperty("--d", (0.9 + i * .08).toFixed(2) + "s");
+        g.appendChild(o);
+      }
+    }
+    svg.appendChild(g);
+  });
+}
+montarRamos(document.getElementById("ramos"));
+
+/* ================== Confirmação de presença (link pessoal ?c=CODIGO) ================== */
+const PARAMS = new URLSearchParams(location.search);
+const MODO_DEMO = PARAMS.has("demo") || location.protocol === "file:";
+const CODIGO = (() => {
+  const c = (PARAMS.get("c") || "").toUpperCase();
+  return /^[A-Z2-9]{8}$/.test(c) ? c : (MODO_DEMO ? "DEMO2345" : "");
+})();
+const PRAZO_RSVP = new Date("2027-02-05T23:59:59-03:00");
+const prazoPassou = () => new Date() > PRAZO_RSVP;
+const meuConvite = { carregado: false, erro: "", nome: "", maxPessoas: 1, resposta: null };
+
+/* modo demonstração: simula o servidor guardando a resposta neste aparelho */
+function apiDemo(caminho, opcoes) {
+  const chave = "demo-resposta-" + CODIGO;
+  if (caminho.startsWith("/api/convite")) {
+    let resposta = null;
+    try { resposta = JSON.parse(localStorage.getItem(chave)); } catch (e) {}
+    return new Promise(ok => setTimeout(() => ok({ nome: PARAMS.get("nome") || "Família Silva", maxPessoas: 4, prazo: PRAZO_RSVP.toISOString(), resposta }), 250));
+  }
+  const corpo = JSON.parse(opcoes.body);
+  try { localStorage.setItem(chave, JSON.stringify(corpo)); } catch (e) {}
+  return new Promise(ok => setTimeout(() => ok({ ok: true }), 700));
+}
+async function api(caminho, opcoes = {}) {
+  if (MODO_DEMO) return apiDemo(caminho, opcoes);
+  const r = await fetch(caminho, { cache: "no-store", ...opcoes });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.erro || "Não foi possível conectar agora."), { status: r.status });
+  return j;
+}
+
+const rsvp = {
+  camada: document.getElementById("rsvp"),
+  form: document.getElementById("rsvp-form"),
+  para: document.getElementById("rsvp-para"),
+  pessoas: document.getElementById("rsvp-pessoas"),
+  campoPessoas: document.getElementById("rsvp-pessoas-campo"),
+  nomes: document.getElementById("rsvp-nomes"),
+  rotuloNomes: document.getElementById("rsvp-nomes-rotulo"),
+  recado: document.getElementById("rsvp-recado"),
+  erro: document.getElementById("rsvp-erro"),
+  enviar: document.getElementById("rsvp-enviar"),
+  menos: document.getElementById("rsvp-menos"),
+  mais: document.getElementById("rsvp-mais"),
+  n: 1,
+  memoria: []            // nomes digitados (não se perdem ao mudar a quantidade)
+};
+const vaiAoCasamento = () => rsvp.form.elements.vai.value === "sim";
+const limparNome = v => String(v || "").replace(/\s+/g, " ").trim();
+
+function guardarNomes() {
+  rsvp.nomes.querySelectorAll("input").forEach((el, i) => { rsvp.memoria[i] = el.value; });
+}
+function montarNomes() {
+  guardarNomes();
+  const qtd = vaiAoCasamento() ? rsvp.n : 1;
+  const atuais = rsvp.nomes.querySelectorAll("input");
+  rsvp.rotuloNomes.textContent = qtd > 1 ? "Nome e sobrenome de cada pessoa" : "Seu nome e sobrenome";
+  for (let i = atuais.length; i < qtd; i++) {
+    const el = document.createElement("input");
+    el.type = "text"; el.maxLength = 80; el.autocomplete = i === 0 ? "name" : "off";
+    el.placeholder = i === 0 ? "Seu nome" : `${i + 1}ª pessoa`;
+    el.setAttribute("aria-label", i === 0 ? "Seu nome" : `Nome da ${i + 1}ª pessoa`);
+    el.value = rsvp.memoria[i] || "";
+    el.addEventListener("input", () => { el.classList.remove("invalido"); rsvp.erro.textContent = ""; });
+    rsvp.nomes.appendChild(el);
+  }
+  for (let i = atuais.length - 1; i >= qtd; i--) atuais[i].remove();
+}
+
+function mudarPessoas(delta) {
+  const max = meuConvite.maxPessoas;
+  const novo = Math.min(max, Math.max(1, rsvp.n + delta));
+  rsvp.menos.disabled = novo <= 1;
+  rsvp.mais.disabled = novo >= max;
+  if (novo !== rsvp.n) {
+    rsvp.n = novo;
+    rsvp.pessoas.textContent = novo;
+    rsvp.pessoas.classList.remove("muda");
+    void rsvp.pessoas.offsetWidth;
+    rsvp.pessoas.classList.add("muda");
+  }
+  montarNomes();
+}
+
+function carregarMeuConvite() {
+  if (!CODIGO) { atualizarBotaoRsvp(); return Promise.resolve(); }
+  return api(`/api/convite?c=${CODIGO}`).then(j => {
+    Object.assign(meuConvite, j, { carregado: true, erro: "" });
+    if (!CONVIDADO) personalizar(j.nome);
+  }).catch(e => {
+    meuConvite.erro = e.status === 404 ? "nao-encontrado" : "rede";
+  }).finally(atualizarBotaoRsvp);
+}
+
+function atualizarBotaoRsvp() {
+  const rotulo = document.getElementById("rotulo-confirmar");
+  const r = meuConvite.resposta;
+  if (r) rotulo.textContent = r.vai === "sim" ? "Presença confirmada" : "Resposta enviada";
+  else rotulo.textContent = prazoPassou() ? "Confirmações encerradas" : "Confirmar presença";
+}
+
+async function abrirRsvp() {
+  const titulo = "Confirmar presença";
+  if (!CODIGO) {
+    mostrarAviso(titulo, "Para confirmar, use o link pessoal que você recebeu dos noivos. Cada convite tem o seu. ✦");
+    return;
+  }
+  if (!meuConvite.carregado) await carregarMeuConvite();
+  if (meuConvite.erro === "nao-encontrado") {
+    mostrarAviso(titulo, "Não encontramos este convite. Confira se o link está completo ou peça um novo aos noivos.");
+    return;
+  }
+  if (!meuConvite.carregado) {
+    mostrarAviso(titulo, "Não conseguimos carregar o seu convite agora. Verifique a internet e tente de novo.");
+    return;
+  }
+  const r = meuConvite.resposta;
+  if (prazoPassou()) {
+    mostrarAviso(titulo, r
+      ? (r.vai === "sim" ? `Sua presença está confirmada para ${r.pessoas} ${r.pessoas === 1 ? "pessoa" : "pessoas"}. Até lá! ✦` : "Recebemos sua resposta. Obrigado por avisar! ✦")
+      : "O prazo para confirmar terminou em 5 de fevereiro. Se precisar, fale com os noivos.");
+    return;
+  }
+  const max = meuConvite.maxPessoas;
+  rsvp.para.innerHTML = "";
+  if (meuConvite.nome) {
+    rsvp.para.append("Convite para ");
+    const b = document.createElement("b"); b.textContent = meuConvite.nome; rsvp.para.append(b);
+    rsvp.para.append(max > 1 ? ` · até ${max} pessoas` : " · 1 pessoa");
+  } else {
+    rsvp.para.append(max > 1 ? `Seu convite vale para até ${max} pessoas` : "Seu convite é individual");
+  }
+  rsvp.campoPessoas.classList.toggle("so-um", max === 1);
+  if (r) {
+    rsvp.form.elements.vai.value = r.vai;
+    rsvp.memoria = [...(r.nomes || [])];
+    rsvp.n = Math.min(max, Math.max(1, r.pessoas || 1));
+    rsvp.recado.value = r.recado || "";
+    document.getElementById("rsvp-titulo").textContent = "Quer mudar sua resposta?";
+  }
+  rsvp.pessoas.textContent = rsvp.n;
+  rsvp.campoPessoas.classList.toggle("fechado-campo", !vaiAoCasamento());
+  rsvp.nomes.textContent = "";
+  rsvp.erro.textContent = "";
+  mudarPessoas(0);
+  rsvp.camada.hidden = false;
+  corpo.classList.add("travado");
+  const primeiro = rsvp.nomes.querySelector("input");
+  (primeiro && !primeiro.value ? primeiro : rsvp.form.querySelector("input[name=vai]:checked")).focus({ preventScroll: true });
+}
+
+function fecharRsvp() {
+  rsvp.camada.hidden = true;
+  corpo.classList.remove("travado");
+}
+
+function erroRsvp(texto, campo) {
+  rsvp.erro.textContent = texto;
+  rsvp.form.classList.remove("tremer");
+  void rsvp.form.offsetWidth;
+  rsvp.form.classList.add("tremer");
+  if (campo) { campo.classList.add("invalido"); campo.focus(); }
+}
+
+async function enviarRsvp(e) {
+  e.preventDefault();
+  guardarNomes();
+  const vai = vaiAoCasamento();
+  const qtd = vai ? rsvp.n : 1;
+  const nomes = rsvp.memoria.slice(0, qtd).map(limparNome);
+  while (nomes.length < qtd) nomes.push("");
+  const faltando = nomes.findIndex(n => n.length < 2);
+  if (faltando >= 0) {
+    erroRsvp(faltando === 0 ? "Escreva o seu nome para os noivos saberem quem é." : `Escreva o nome da ${faltando + 1}ª pessoa.`,
+             rsvp.nomes.querySelectorAll("input")[faltando]);
+    return;
+  }
+  const dados = { c: CODIGO, vai: vai ? "sim" : "nao", pessoas: vai ? rsvp.n : 0, nomes, recado: rsvp.recado.value.trim(), site: rsvp.form.elements.site.value };
+  rsvp.enviar.disabled = true;
+  rsvp.enviar.textContent = "Enviando…";
+  try {
+    await api("/api/confirmar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) });
+    meuConvite.resposta = { vai: dados.vai, pessoas: dados.pessoas, nomes, recado: dados.recado };
+    fecharRsvp();
+    atualizarBotaoRsvp();
+    agradecer(vai);
+  } catch (err) {
+    erroRsvp(err.message === "Failed to fetch" ? "Sem conexão. Verifique a internet e tente de novo." : err.message);
+  } finally {
+    rsvp.enviar.disabled = false;
+    rsvp.enviar.textContent = "Enviar confirmação";
+  }
+}
+
+/* uma estrela sobe do botão e se acende no céu */
+function agradecer(vai) {
+  const aviso = document.getElementById("agradece");
+  aviso.textContent = vai
+    ? "Obrigado! Sua estrela já está brilhando no nosso céu. ✦"
+    : "Obrigado por avisar. Você estará no nosso coração. ✦";
+  requestAnimationFrame(() => aviso.classList.add("mostra"));
+  setTimeout(() => aviso.classList.remove("mostra"), 5200);
+  if (reduzMovimento) return;
+  const botao = document.querySelector('[data-acao="confirmarPresenca"]').getBoundingClientRect();
+  const estrela = document.getElementById("estrela-sobe");
+  const x0 = botao.left + botao.width / 2, y0 = botao.top + botao.height / 2;
+  const x1 = innerWidth * (.25 + Math.random() * .5), y1 = innerHeight * (.08 + Math.random() * .12);
+  estrela.style.setProperty("--x0", x0 + "px"); estrela.style.setProperty("--y0", y0 + "px");
+  estrela.style.setProperty("--x1", x1 + "px"); estrela.style.setProperty("--y1", y1 + "px");
+  estrela.classList.remove("voa");
+  void estrela.offsetWidth;
+  estrela.classList.add("voa");
+  setTimeout(() => {
+    soltarFaiscas(x1, y1, 26, 1.3);
+    estrelas.push({ x: x1, y: y1 + window.scrollY * .12 * .9, raio: 1.9, prof: .9, ritmo: 1.4, fase: 0, atraso: 0 });
+    estrela.classList.remove("voa");
+  }, 2150);
+}
+
+rsvp.form.addEventListener("submit", enviarRsvp);
+rsvp.menos.addEventListener("click", () => mudarPessoas(-1));
+rsvp.mais.addEventListener("click", () => mudarPessoas(1));
+rsvp.form.addEventListener("change", e => {
+  if (e.target.name === "vai") { rsvp.campoPessoas.classList.toggle("fechado-campo", !vaiAoCasamento()); montarNomes(); }
+});
+document.getElementById("rsvp-fechar").addEventListener("click", fecharRsvp);
+rsvp.camada.addEventListener("click", e => { if (e.target === rsvp.camada) fecharRsvp(); });
+
+/* convite personalizado com o nome de quem recebeu */
+const PROLOGO_BASE = CONVITE.prologo.trim();
+let prologoMontado = false;
+function personalizar(nome) {
+  nome = String(nome || "").replace(/[\u0000-\u001F<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
+  if (!nome) return;
+  document.title = `${nome}, você recebeu um convite — ${CONVITE.noivo} & ${CONVITE.noiva}`;
+  if (prologoMontado && !corpo.classList.contains("fechado")) return;     // a entrada já começou: não troca no meio
+  const nomeAbertura = document.getElementById("abertura-nome");
+  nomeAbertura.textContent = nome;
+  nomeAbertura.hidden = false;
+  document.getElementById("abertura-topo").textContent = "você recebeu um convite";
+  CONVITE.prologo = `${nome}, ${PROLOGO_BASE.charAt(0).toLocaleLowerCase("pt-BR")}${PROLOGO_BASE.slice(1)}`;
+  if (prologoMontado) separarEmPartes(document.getElementById("prologo"), CONVITE.prologo, true);
+}
+if (CONVIDADO) personalizar(CONVIDADO);
+
+aplicarConvite();
+if (CONVIDADO) document.title = `${CONVIDADO}, você recebeu um convite — ${CONVITE.noivo} & ${CONVITE.noiva}`;
+separarEmPartes(document.getElementById("prologo"), CONVITE.prologo, true);
+prologoMontado = true;
+carregarMeuConvite();
+const sobre = document.getElementById("sobre");
+separarEmPartes(sobre, sobre.textContent, false);
+document.querySelectorAll(".conteudo .rotulo").forEach(el => {
+  el.setAttribute("aria-label", el.textContent);
+  separarEmPartes(el, el.textContent, false);
+});
+const frase = document.querySelector(".frase[data-campo]");
+if (!vazio(CONVITE.frase)) separarEmPartes(frase, CONVITE.frase, true);
+ajustarNomes();
+document.getElementById("botao-cancelar").addEventListener("click", () => cancelarContagem());
+document.getElementById("botao-fechar-aviso").addEventListener("click", fecharAviso);
+document.getElementById("espera").addEventListener("click", e => { if (e.target.id === "espera") cancelarContagem(); });
+document.getElementById("aviso").addEventListener("click", e => { if (e.target.id === "aviso") fecharAviso(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { cancelarContagem(); fecharAviso(); fecharAgenda(); fecharRsvp(); } });
+window.addEventListener("resize", ajustarNomes);
+if (document.fonts) {
+  document.fonts.ready.then(ajustarNomes);
+  document.fonts.load('400 80px "Italianno"').then(ajustarNomes).catch(() => {});
+}
+
+/* números que contam até o valor (dia da festa e "faltam X dias") */
+function contar(el, alvo, formatar, duracao = 1500, atraso = 0) {
+  if (!el || !Number.isFinite(alvo)) return;
+  const final = formatar(alvo);
+  setTimeout(() => {
+    const inicio = performance.now();
+    let terminou = false;
+    const passo = agora => {
+      if (terminou) return;
+      const p = Math.min((agora - inicio) / duracao, 1);
+      el.textContent = formatar(Math.max(1, Math.round(alvo * (1 - Math.pow(1 - p, 3)))));
+      if (p < 1) requestAnimationFrame(passo); else terminou = true;
+    };
+    requestAnimationFrame(passo);
+    setTimeout(() => { terminou = true; el.textContent = final; }, duracao + 300);   // garante o valor final
+  }, atraso);
+}
+
+function animarSecao(secao) {
+  // faíscas saindo da estrela do divisor
+  const estrela = secao.querySelector(".divisor svg");
+  if (estrela && !reduzMovimento) setTimeout(() => {
+    const r = estrela.getBoundingClientRect();
+    soltarFaiscas(r.left + r.width / 2, r.top + r.height / 2, 12, .8);
+  }, 450);
+  // o dia conta até a data, se for um número
+  const dia = secao.querySelector(".dia");
+  if (dia && /^\d{1,2}$/.test(String(CONVITE.data.dia).trim())) {
+    const n = parseInt(CONVITE.data.dia, 10);
+    const largura = String(CONVITE.data.dia).trim().length;
+    contar(dia, n, v => String(v).padStart(largura, "0"), 1300, 300);
+  }
+}
+
+/* seções aparecem conforme a pessoa rola a página */
+if ("IntersectionObserver" in window && !reduzMovimento) {
+  const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("visivel");
+      animarSecao(e.target);
+      observador.unobserve(e.target);
+    });
+  }, { threshold: .2 });
+  document.querySelectorAll(".revelar").forEach(s => observador.observe(s));
+} else {
+  document.querySelectorAll(".revelar").forEach(s => s.classList.add("visivel"));
+}
+
+/* ================== v1.8: movimento ao rolar ================== */
+let ultimaRolagemCadente = 0;
+function chamarCadente() {
+  if (cadente || !cena.completa || reduzMovimento) return;
+  cadente = { x: Math.random() * innerWidth * .7 + innerWidth * .2, y: Math.random() * innerHeight * .3, vida: 0 };
+}
+if (!reduzMovimento) {
+  // vagalumes dourados subindo devagar
+  const vaga = document.createElement("div");
+  vaga.className = "vagalumes"; vaga.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 14; i++) {
+    const v = document.createElement("i");
+    v.style.cssText = `--x:${Math.random() * 100}%;--t:${3 + Math.random() * 5}px;--d:${14 + Math.random() * 12}s;--a:${-Math.random() * 26}s;--o:${.35 + Math.random() * .5};--s:${(Math.random() - .5) * 80}px`;
+    vaga.appendChild(v);
+  }
+  document.querySelector(".capa").before(vaga);
+
+  // capa sobe mais devagar e esmaece; seções flutuam com profundidade conforme passam pela tela
+  const capa = document.querySelector(".capa");
+  const blocos = [...document.querySelectorAll(".conteudo > .secao, .rodape")];
+  let pedido = false;
+  function moverComRolagem() {
+    pedido = false;
+    const A = innerHeight, y = scrollY;
+    const pc = Math.min(1, y / (A * .5));
+    capa.style.transform = `translate3d(0,${(y * .22).toFixed(1)}px,0) scale(${(1 - pc * .08).toFixed(3)})`;
+    capa.style.opacity = (1 - pc).toFixed(3);
+    blocos.forEach(b => {
+      const r = b.getBoundingClientRect();
+      const d = Math.max(-1, Math.min(1, (r.top + r.height / 2 - A / 2) / A));
+      b.style.transform = `translate3d(0,${(d * 22).toFixed(1)}px,0) scale(${(1 - Math.abs(d) * .04).toFixed(3)})`;
+    });
+    if (Math.abs(y - ultimaRolagemCadente) > A * .9) { ultimaRolagemCadente = y; chamarCadente(); }
+  }
+  addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(moverComRolagem); } }, { passive: true });
+  addEventListener("resize", () => { if (!pedido) { pedido = true; requestAnimationFrame(moverComRolagem); } });
+}
+
+/* ================== O céu (canvas) ================== */
+function aleatorio(semente) {
+  return () => {
+    semente = (semente + 0x6D2B79F5) | 0;
+    let t = Math.imul(semente ^ (semente >>> 15), 1 | semente);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const suave = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const limitar = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
+
+const tela = document.getElementById("ceu");
+const ctx = tela.getContext("2d");
+let L = innerWidth, A = innerHeight;
+let estrelas = [];
+let viaLactea = null;
+let faiscas = [];
+let cadente = null;
+let ultimoQuadro = performance.now();
+
+/* estado da cena, lido a cada quadro */
+const cena = {
+  completa: reduzMovimento,   // céu inteiro visível, sem a história de entrada
+  astros: null,               // instante em que as duas estrelas surgem
+  encontro: null,             // instante do encontro
+  mx: 0, my: 0,               // ponto do encontro na tela
+  faiscou: false
+};
+
+function prepararCeu() {
+  L = innerWidth; A = innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);   // v1.5: resolução limitada = bem menos trabalho por quadro
+  tela.width = L * dpr;
+  tela.height = A * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const r = aleatorio(21);
+  const leve = (navigator.hardwareConcurrency || 8) <= 4;   // celulares mais simples: menos estrelas
+  const total = Math.round(L * A / (leve ? 5200 : 3600));
+  estrelas = Array.from({ length: total }, () => ({
+    x: r() * L,
+    y: r() * A,
+    raio: r() < .9 ? .35 + r() * .8 : 1.2 + r() * .8,
+    fase: r() * Math.PI * 2,
+    ritmo: .4 + r() * 1.4,
+    atraso: r(),
+    prof: .15 + r() * .85
+  }));
+  viaLactea = desenharViaLactea(L, A, dpr);
+}
+
+/* faixa suave de nebulosa e poeira de estrelas atravessando o céu */
+function desenharViaLactea(l, a, dpr) {
+  const c = document.createElement("canvas");
+  c.width = l * dpr; c.height = a * dpr;
+  const g = c.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const r = aleatorio(77);
+  const x0 = -l * .1, y0 = a * .95, x1 = l * 1.1, y1 = a * .05;
+  const cores = temaClaro() ? ["170,150,90", "190,170,110", "201,168,92", "150,160,100"] : ["170,185,110", "200,195,130", "233,212,163", "140,160,95"];
+  for (let i = 0; i < 26; i++) {
+    const t = r();
+    const x = x0 + (x1 - x0) * t + (r() - .5) * l * .25;
+    const y = y0 + (y1 - y0) * t + (r() - .5) * a * .12;
+    const raio = (l + a) * (.06 + r() * .1);
+    const grad = g.createRadialGradient(x, y, 0, x, y, raio);
+    grad.addColorStop(0, `rgba(${cores[i % cores.length]},${(.05 + r() * .05) * (temaClaro() ? .45 : 1)})`);
+    grad.addColorStop(1, `rgba(${cores[i % cores.length]},0)`);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, l, a);
+  }
+  for (let i = 0; i < 700; i++) {
+    const t = r();
+    const desvio = (r() + r() + r() - 1.5) * a * .12;
+    const x = x0 + (x1 - x0) * t + desvio * .5;
+    const y = y0 + (y1 - y0) * t + desvio;
+    g.globalAlpha = .08 + r() * .3;
+    g.fillStyle = temaClaro() ? "#B8975A" : "#FFF8E6";
+    g.beginPath();
+    g.arc(x, y, .3 + r() * .5, 0, Math.PI * 2);
+    g.fill();
+  }
+  return c;
+}
+
+const temaClaro = () => document.documentElement.dataset.tema === "claro";
+let corEstrela = "#FFF8E6";
+function ponto(x, y, raio, alfa, cor = corEstrela) {
+  ctx.globalAlpha = alfa;
+  ctx.fillStyle = cor;
+  if (raio < .9) { ctx.fillRect(x - raio, y - raio, raio * 2, raio * 2); return; }   // estrela miúda: quadradinho, bem mais barato
+  ctx.beginPath();
+  ctx.arc(x, y, raio, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function brilho(x, y, raio, alfa, rgb) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, raio);
+  g.addColorStop(0, `rgba(${rgb},${alfa})`);
+  g.addColorStop(1, `rgba(${rgb},0)`);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = g;
+  ctx.fillRect(x - raio, y - raio, raio * 2, raio * 2);
+}
+
+/* as duas estrelas: uma dourada e uma prateada, vindas de lados opostos */
+const VIAGEM = 1700;      // ms em movimento
+const ESPERA_VIAGEM = 450; // ms brilhando paradas antes de partir
+function posicaoViajante(lado, p) {
+  const ini = lado === 0 ? { x: L * .1, y: A * .82 } : { x: L * .9, y: A * .14 };
+  const ctl = lado === 0 ? { x: L * .02, y: cena.my - A * .05 } : { x: L * .98, y: cena.my + A * .05 };
+  const fim = { x: cena.mx, y: cena.my };
+  const u = 1 - p;
+  return { x: u * u * ini.x + 2 * u * p * ctl.x + p * p * fim.x, y: u * u * ini.y + 2 * u * p * ctl.y + p * p * fim.y };
+}
+
+function desenharViajantes(agora) {
+  if (cena.astros === null || cena.completa) return;
+  const desde = agora - cena.astros;
+  if (desde < 0 || agora > cena.encontro + 60) return;
+  const aparecer = limitar(desde / 450);
+  const p = suave(limitar((desde - ESPERA_VIAGEM) / VIAGEM));
+  (temaClaro() ? [[0, "184,140,50"], [1, "110,125,69"]] : [[0, "255,226,160"], [1, "236,240,214"]]).forEach(([lado, rgb]) => {
+    for (let k = 22; k >= 1; k--) {        // rastro
+      const pk = suave(limitar((desde - ESPERA_VIAGEM - k * 28) / VIAGEM));
+      if (pk <= 0) continue;
+      const a = posicaoViajante(lado, pk);
+      ponto(a.x, a.y, 1.8 * (1 - k / 24), (1 - k / 23) * .55 * aparecer, `rgb(${rgb})`);
+    }
+    const pos = posicaoViajante(lado, p);
+    const pulso = 1 + .15 * Math.sin(desde / 120);
+    brilho(pos.x, pos.y, 22 * pulso, .55 * aparecer, rgb);
+    ponto(pos.x, pos.y, 2.4, aparecer, temaClaro() ? "#7A5E22" : "#FFFDF5");
+  });
+}
+
+/* o clarão do encontro, que acende o céu */
+function desenharEncontro(agora) {
+  if (cena.encontro === null || cena.completa && !cena.faiscou) return;
+  const p = (agora - cena.encontro) / 1600;
+  if (p < 0 || p > 1) return;
+  if (!cena.faiscou) { cena.faiscou = true; soltarFaiscas(cena.mx, cena.my, 26, 1.8); }
+  const raio = 20 + (1 - Math.pow(1 - p, 3)) * Math.hypot(L, A) * .9;
+  const claro = temaClaro();
+  brilho(cena.mx, cena.my, raio, (claro ? .3 : .5) * Math.pow(1 - p, 2), claro ? "214,180,100" : "255,238,205");
+  brilho(cena.mx, cena.my, 60 * (1 - p) + 10, .9 * (1 - p), claro ? "201,160,70" : "255,250,235");
+}
+
+function soltarFaiscas(x, y, quantidade, forca = 1) {
+  for (let i = 0; i < quantidade; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const vel = (30 + Math.random() * 80) * forca;
+    faiscas.push({ x, y, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, vida: 0, max: .7 + Math.random() * .7, tam: 1 + Math.random() * 2.2 });
+  }
+}
+
+function desenharFaiscas(dt) {
+  faiscas = faiscas.filter(f => (f.vida += dt) < f.max);
+  for (const f of faiscas) {
+    f.x += f.vx * dt; f.y += f.vy * dt;
+    f.vx *= .94; f.vy = f.vy * .94 + 16 * dt;
+    const a = 1 - f.vida / f.max;
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = temaClaro() ? "#A9873F" : "#FFF1CF";
+    ctx.lineWidth = .9;
+    ctx.beginPath();
+    ctx.moveTo(f.x - f.tam * 2, f.y); ctx.lineTo(f.x + f.tam * 2, f.y);
+    ctx.moveTo(f.x, f.y - f.tam * 2); ctx.lineTo(f.x, f.y + f.tam * 2);
+    ctx.stroke();
+    ponto(f.x, f.y, f.tam * .5, a);
+  }
+}
+
+function desenharCadente() {
+  if (!cadente && cena.completa && Math.random() < 0.0035) {
+    cadente = { x: Math.random() * L * .7 + L * .2, y: Math.random() * A * .3, vida: 0 };
+  }
+  if (!cadente) return;
+  cadente.vida += 1;
+  const p = cadente.vida / 50;
+  const x = cadente.x - p * 260, y = cadente.y + p * 130;
+  const grad = ctx.createLinearGradient(x, y, x + 70, y - 35);
+  const rgbCadente = temaClaro() ? "169,135,63" : "255,248,230";
+  grad.addColorStop(0, `rgba(${rgbCadente},.9)`);
+  grad.addColorStop(1, `rgba(${rgbCadente},0)`);
+  ctx.globalAlpha = 1 - p;
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x + 70, y - 35);
+  ctx.stroke();
+  if (p >= 1) cadente = null;
+}
+
+let ultimoDesenho = 0;
+function desenharCeu(agora) {
+  // v1.5: depois da entrada, o céu só pisca — 30 quadros por segundo bastam e aliviam o celular
+  if (cena.completa && !faiscas.length && !cadente && agora - ultimoDesenho < 32 && !reduzMovimento) {
+    requestAnimationFrame(desenharCeu); return;
+  }
+  ultimoDesenho = agora;
+  const dt = Math.min((agora - ultimoQuadro) / 1000, .05);
+  ultimoQuadro = agora;
+  const t = agora / 1000;
+  ctx.clearRect(0, 0, L, A);
+  const rolagem = reduzMovimento ? 0 : window.scrollY;
+
+  // Via Láctea surge depois do encontro
+  const viaAlfa = cena.completa ? 1 : cena.encontro === null ? 0 : limitar((agora - cena.encontro - 300) / 2200);
+  if (viaAlfa > 0 && viaLactea) {
+    ctx.globalAlpha = viaAlfa;
+    ctx.drawImage(viaLactea, 0, -rolagem * .04, L, A);
+  }
+
+  for (const e of estrelas) {
+    let nascimento = 1;
+    if (!cena.completa) {
+      if (cena.encontro === null) continue;
+      const nasce = cena.encontro + Math.hypot(e.x - cena.mx, e.y - cena.my) * 1.1 + e.atraso * 500;
+      nascimento = limitar((agora - nasce) / 700);
+      if (!nascimento) continue;
+    }
+    const piscar = reduzMovimento ? .75 : .45 + .55 * (0.5 + 0.5 * Math.sin(t * e.ritmo + e.fase));
+    let y = (e.y - rolagem * e.prof * .12) % A;
+    if (y < 0) y += A;
+    const raio = e.raio * (nascimento < 1 ? 1 + (1 - nascimento) * 1.5 : 1);
+    ponto(e.x, y, raio, piscar * nascimento * (y < A * .78 ? 1 : .6));
+  }
+
+  if (!reduzMovimento) {
+    desenharCadente();
+    desenharViajantes(agora);
+    desenharEncontro(agora);
+    desenharFaiscas(dt);
+    requestAnimationFrame(desenharCeu);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function aplicarTemaCeu() {
+  corEstrela = temaClaro() ? "#7A5E22" : "#FFF8E6";
+  const cor = getComputedStyle(document.documentElement).getPropertyValue("--ceu-alto").trim();
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", cor || "#12170C");
+}
+aplicarTemaCeu();
+prepararCeu();
+requestAnimationFrame(desenharCeu);
+
+/* botão sol/lua */
+(() => {
+  const btn = document.getElementById("botao-tema");
+  const atualizarRotulo = () => btn.setAttribute("aria-label", temaClaro() ? "Mudar para o tema escuro" : "Mudar para o tema claro");
+  atualizarRotulo();
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const raiz = document.documentElement;
+    raiz.classList.add("trocando-tema");
+    if (temaClaro()) delete raiz.dataset.tema; else raiz.dataset.tema = "claro";
+    try { localStorage.setItem("estrelas-tema", temaClaro() ? "claro" : "escuro"); } catch (err) {}
+    aplicarTemaCeu(); prepararCeu(); atualizarRotulo();
+    if (reduzMovimento) desenharCeu(performance.now());
+    setTimeout(() => raiz.classList.remove("trocando-tema"), 700);
+  });
+})();
+let larguraAnterior = innerWidth;
+window.addEventListener("resize", () => {
+  if (innerWidth === larguraAnterior) return;
+  larguraAnterior = innerWidth;
+  prepararCeu();
+  if (reduzMovimento) desenharCeu(performance.now());
+});
+document.addEventListener("pointerdown", e => {
+  if (reduzMovimento || corpo.classList.contains("entrando") || e.target.closest("button, a, .camada")) return;
+  soltarFaiscas(e.clientX, e.clientY, 10);
+});
+
+/* ================== Salvar na agenda ================== */
+function formatoAgenda(d) {
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
+}
+const textoIcs = s => String(s).replace(/[\\,;]/g, m => "\\" + m).replace(/\r?\n/g, "\\n");
+
+function dadosAgenda() {
+  const inicio = dataDoCasamento();
+  if (!inicio) return null;
+  const fim = new Date(inicio.getTime() + (Number(CONVITE.agenda.duracaoHoras) || 5) * 3600000);
+  const real = v => !vazio(v) && !ehMarcador(v);
+  const mapa = real(CONVITE.links.comoChegar) ? montarDestino("comoChegar") : null;
+  return {
+    inicio, fim,
+    titulo: `Casamento de ${CONVITE.noivo} & ${CONVITE.noiva}`,
+    local: [CONVITE.local, CONVITE.observacao].filter(real).join(" — "),
+    detalhes: ["Estamos esperando você!", mapa ? `Como chegar: ${mapa}` : ""].filter(Boolean).join("\n")
+  };
+}
+
+function abrirAgenda() {
+  if (!dadosAgenda()) {
+    mostrarAviso("Salvar na agenda", "Os noivos ainda vão confirmar a data e o horário. Volte em breve.");
+    return;
+  }
+  document.getElementById("agenda").hidden = false;
+  corpo.classList.add("travado");
+  document.getElementById("agenda-google").focus();
+}
+
+function fecharAgenda() {
+  document.getElementById("agenda").hidden = true;
+  corpo.classList.remove("travado");
+}
+
+function agendaGoogle() {
+  const d = dadosAgenda();
+  const url = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    + `&text=${encodeURIComponent(d.titulo)}`
+    + `&dates=${formatoAgenda(d.inicio)}/${formatoAgenda(d.fim)}`
+    + `&details=${encodeURIComponent(d.detalhes)}`
+    + `&location=${encodeURIComponent(d.local)}`
+    + (CONVITE.agenda.fuso ? `&ctz=${encodeURIComponent(CONVITE.agenda.fuso)}` : "");
+  fecharAgenda();
+  window.open(url, "_blank", "noopener");
+}
+
+function agendaArquivo() {
+  const d = dadosAgenda();
+  const agora = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  const linhas = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Convite//Casamento//PT-BR", "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    `UID:${formatoAgenda(d.inicio)}-casamento@convite`,
+    `DTSTAMP:${agora}`,
+    `DTSTART:${formatoAgenda(d.inicio)}`,
+    `DTEND:${formatoAgenda(d.fim)}`,
+    `SUMMARY:${textoIcs(d.titulo)}`,
+    d.local ? `LOCATION:${textoIcs(d.local)}` : null,
+    `DESCRIPTION:${textoIcs(d.detalhes)}`,
+    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", `DESCRIPTION:${textoIcs(d.titulo)} é amanhã!`, "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"
+  ].filter(Boolean);
+  const arquivo = new Blob([linhas.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(arquivo);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "casamento.ics";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  fecharAgenda();
+}
+
+document.getElementById("botao-agenda").addEventListener("click", abrirAgenda);
+document.getElementById("agenda-google").addEventListener("click", agendaGoogle);
+document.getElementById("agenda-arquivo").addEventListener("click", agendaArquivo);
+document.getElementById("agenda-fechar").addEventListener("click", fecharAgenda);
+document.getElementById("agenda").addEventListener("click", e => { if (e.target.id === "agenda") fecharAgenda(); });
+
+/* ================== Nossa história + galeria ================== */
+// Pré-visualização sem fotos reais: abra o convite com ?historia=exemplo
+const HISTORIA_EXEMPLO = (() => {
+  const foto = (a, b, txt) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><text x="200" y="260" font-family="Georgia" font-style="italic" font-size="30" fill="#F5EBCB" text-anchor="middle">${txt}</text></svg>`);
+  return {
+    titulo: "Nossa história",
+    texto: "(Exemplo) Tudo começou com uma conversa que não queria acabar. De lá para cá, foram muitos céus estrelados juntos.",
+    marcos: [
+      { quando: "2018", titulo: "O primeiro encontro", texto: "(Exemplo) Um café que virou a tarde inteira." },
+      { quando: "2021", titulo: "A primeira viagem", texto: "(Exemplo) Uma noite de céu limpo na serra." },
+      { quando: "2025", titulo: "O pedido", texto: "(Exemplo) Sob as estrelas, claro." },
+    ],
+    fotos: [
+      { arquivo: foto("#6E7A45", "#2E3818", "foto 1"), legenda: "(Exemplo) Nossa primeira viagem" },
+      { arquivo: foto("#8C7A4A", "#3A3018", "foto 2"), legenda: "(Exemplo) O pedido" },
+      { arquivo: foto("#4F5E33", "#1E2612", "foto 3"), legenda: "" },
+    ],
+  };
+})();
+
+const galeria = { fotos: [], atual: 0, origem: null };
+
+function montarHistoria(h) {
+  if (PARAMS.get("historia") === "exemplo") h = HISTORIA_EXEMPLO;
+  const secao = document.getElementById("historia");
+  if (!h) return;
+  const texto = String(h.texto || "").trim();
+  const marcos = (h.marcos || []).filter(m => m && (m.titulo || m.texto));
+  const fotos = (h.fotos || []).filter(f => f && f.arquivo);
+  if (!texto && !marcos.length && !fotos.length) { secao.hidden = true; return; }
+  secao.hidden = false;
+  document.getElementById("historia-titulo").textContent = h.titulo || "Nossa história";
+  const pTexto = document.getElementById("historia-texto");
+  pTexto.hidden = !texto; pTexto.textContent = texto;
+
+  const ol = document.getElementById("historia-marcos");
+  ol.hidden = !marcos.length; ol.textContent = "";
+  marcos.forEach(m => {
+    const li = document.createElement("li"); li.className = "marco";
+    li.innerHTML = '<svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -9L1.3 -1.3L9 0L1.3 1.3L0 9L-1.3 1.3L-9 0L-1.3 -1.3Z"/></svg>';
+    [["marco-quando", m.quando], ["marco-titulo", m.titulo], ["marco-texto", m.texto]].forEach(([cls, v]) => {
+      if (!v) return; const p = document.createElement("p"); p.className = cls; p.textContent = v; li.append(p);
+    });
+    ol.append(li);
+  });
+
+  const g = document.getElementById("historia-galeria");
+  g.hidden = !fotos.length; g.textContent = "";
+  g.classList.toggle("poucas", fotos.length === 1);
+  galeria.fotos = fotos;
+  fotos.forEach((f, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "foto";
+    b.setAttribute("aria-label", "Ampliar foto" + (f.legenda ? ": " + f.legenda : " " + (i + 1)));
+    const moldura = document.createElement("span"); moldura.className = "foto-moldura";
+    const img = new Image(); img.loading = "lazy"; img.decoding = "async"; img.alt = f.legenda || ""; img.src = f.arquivo;
+    img.addEventListener("error", () => b.remove());     // foto que não existe some sem quebrar o layout
+    moldura.append(img); b.append(moldura);
+    if (f.legenda) { const s = document.createElement("small"); s.textContent = f.legenda; b.append(s); }
+    b.addEventListener("click", () => abrirFoto(i, b));
+    g.append(b);
+  });
+}
+
+function mostrarFoto(i) {
+  const n = galeria.fotos.length;
+  galeria.atual = (i + n) % n;
+  const f = galeria.fotos[galeria.atual];
+  const img = document.getElementById("galeria-img");
+  img.src = f.arquivo; img.alt = f.legenda || "";
+  img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
+  document.getElementById("galeria-legenda").textContent = f.legenda || "";
+  document.getElementById("galeria-conta").textContent = n > 1 ? `${galeria.atual + 1} / ${n}` : "";
+  document.getElementById("galeria-ant").hidden = document.getElementById("galeria-prox").hidden = n < 2;
+}
+function abrirFoto(i, origem) {
+  galeria.origem = origem;
+  mostrarFoto(i);
+  document.getElementById("galeria-tela").hidden = false;
+  document.body.classList.add("travado");
+  document.getElementById("galeria-fechar").focus();
+}
+function fecharFoto() {
+  const tela = document.getElementById("galeria-tela");
+  if (tela.hidden) return;
+  tela.hidden = true;
+  document.body.classList.remove("travado");
+  if (galeria.origem) galeria.origem.focus();
+}
+document.getElementById("galeria-fechar").addEventListener("click", fecharFoto);
+document.getElementById("galeria-ant").addEventListener("click", () => mostrarFoto(galeria.atual - 1));
+document.getElementById("galeria-prox").addEventListener("click", () => mostrarFoto(galeria.atual + 1));
+document.getElementById("galeria-tela").addEventListener("click", e => { if (e.target.id === "galeria-tela") fecharFoto(); });
+document.addEventListener("keydown", e => {
+  if (document.getElementById("galeria-tela").hidden) return;
+  if (e.key === "ArrowLeft") mostrarFoto(galeria.atual - 1);
+  if (e.key === "ArrowRight") mostrarFoto(galeria.atual + 1);
+  if (e.key === "Escape") fecharFoto();
+});
+(() => {   // arrastar para os lados troca a foto
+  let x0 = null;
+  const tela = document.getElementById("galeria-tela");
+  tela.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  tela.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50 && galeria.fotos.length > 1) mostrarFoto(galeria.atual + (dx < 0 ? 1 : -1));
+  });
+})();
+montarHistoria(CONVITE.historia);
+
+/* ================== Música ================== */
+const musica = { audio: null, ligada: false, fade: null };
+const botaoMusica = document.getElementById("botao-musica");
+
+function prepararMusica() {
+  if (vazio(CONVITE.musica)) return;
+  const audio = new Audio();
+  audio.loop = true;
+  audio.preload = "none";            // só baixa a música quando o convidado toca na estrela (economiza o 4G)
+  audio.addEventListener("error", () => { musica.audio = null; botaoMusica.hidden = true; document.getElementById("abertura-som").hidden = true; });
+  audio.src = CONVITE.musica;
+  document.getElementById("abertura-som").hidden = false;
+  musica.audio = audio;
+}
+
+function subirVolume(alvo) {
+  const a = musica.audio;
+  clearInterval(musica.fade);
+  a.volume = 0;
+  musica.fade = setInterval(() => {
+    a.volume = Math.min(alvo, a.volume + alvo / 30);
+    if (a.volume >= alvo) clearInterval(musica.fade);
+  }, 100);
+}
+
+function tocarMusica() {
+  const a = musica.audio;
+  if (!a) return;
+  a.play().then(() => {
+    musica.ligada = true;
+    subirVolume(Number(CONVITE.volumeMusica) || .55);
+    botaoMusica.hidden = false;
+    atualizarBotaoMusica();
+  }).catch(() => { botaoMusica.hidden = true; });
+}
+
+function atualizarBotaoMusica() {
+  botaoMusica.classList.toggle("tocando", musica.ligada);
+  botaoMusica.setAttribute("aria-label", musica.ligada ? "Pausar a música" : "Tocar a música");
+}
+
+botaoMusica.addEventListener("click", () => {
+  const a = musica.audio;
+  if (!a) return;
+  if (musica.ligada) { a.pause(); musica.ligada = false; }
+  else { a.play().catch(() => {}); musica.ligada = true; subirVolume(Number(CONVITE.volumeMusica) || .55); }
+  atualizarBotaoMusica();
+});
+
+/* pausa quando a pessoa sai da aba e volta quando ela retorna */
+document.addEventListener("visibilitychange", () => {
+  if (!musica.audio || !musica.ligada) return;
+  if (document.hidden) musica.audio.pause(); else musica.audio.play().catch(() => {});
+});
+prepararMusica();
+
+/* ================== A história da entrada ================== */
+const pontoEncontro = document.getElementById("ponto-encontro");
+const abertura = document.getElementById("abertura");
+const passos = [];
+const depois = (ms, fn) => passos.push(setTimeout(fn, ms));
+let momentoAbertura = 0;
+
+function centroNaTela() {
+  const r = pontoEncontro.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+
+function abrirConvite() {
+  ajustarNomes();
+  corpo.classList.add("nomes-escritos");
+  depois(1200, () => corpo.classList.remove("entrando"));
+  depois(2600, () => { corpo.classList.add("pronto"); marcarVisto(); });
+}
+function marcarVisto() { try { localStorage.setItem("estrelas-visto", "1"); } catch (e) {} }
+
+/* o convidado toca na estrela: a música começa e a história se inicia */
+function tocarNaEstrela() {
+  if (!corpo.classList.contains("fechado")) return;
+  corpo.classList.remove("fechado");
+  momentoAbertura = performance.now();
+  tocarMusica();
+  abertura.classList.add("abrindo");
+  setTimeout(() => abertura.remove(), 1100);
+  iniciarEntrada();
+}
+document.getElementById("selo").addEventListener("click", tocarNaEstrela);
+
+function iniciarEntrada() {
+  if (reduzMovimento) {
+    corpo.classList.add("ceu-aberto", "encontrou", "nomes-escritos", "pronto");
+    corpo.classList.remove("entrando");
+    return;
+  }
+  // 1. prólogo
+  depois(700, () => corpo.classList.add("prologo-visivel"));
+  const fimPrologo = 2400 + CONVITE.prologo.split(/\s+/).length * 140;
+  depois(fimPrologo, () => corpo.classList.add("prologo-saiu"));
+  // 2. o céu se abre e as duas estrelas surgem
+  depois(fimPrologo + 300, () => corpo.classList.add("ceu-aberto"));
+  depois(fimPrologo + 500, () => {
+    const c = centroNaTela();
+    cena.mx = c.x; cena.my = c.y;
+    cena.astros = performance.now();
+    cena.encontro = cena.astros + ESPERA_VIAGEM + VIAGEM;
+    // 3. o encontro: as iniciais se revelam no ponto onde elas se tocam
+    depois(ESPERA_VIAGEM + VIAGEM, () => {
+      corpo.classList.add("encontrou");
+      depois(1500, abrirConvite);
+    });
+  });
+  // segurança: se o navegador pausar as animações, o convite aparece mesmo assim
+  depois(fimPrologo + 8000, pularEntrada);
+}
+
+/* tocar durante a entrada leva direto ao convite */
+function pularEntrada(e) {
+  if (!corpo.classList.contains("entrando") || corpo.classList.contains("fechado")) return;
+  if (e && e.type && performance.now() - momentoAbertura < 800) return;
+  if (e && e.target && e.target.closest && e.target.closest(".botao-musica")) return;
+  passos.forEach(clearTimeout);
+  passos.length = 0;
+  cena.completa = true;
+  corpo.classList.add("pulado", "ceu-aberto", "prologo-saiu", "encontrou");
+  ajustarNomes();
+  requestAnimationFrame(() => {
+    corpo.classList.add("nomes-escritos");
+    corpo.classList.remove("entrando");
+    depois(900, () => { corpo.classList.add("pronto"); marcarVisto(); });
+  });
+}
+
+/* v1.8: revisita — abre direto no convite; a música começa no primeiro toque (o navegador não deixa tocar sozinha) */
+if (document.documentElement.classList.contains("revisita")) {
+  corpo.classList.remove("fechado");
+  abertura.remove();
+  pularEntrada();
+  const tocarNoToque = e => {
+    if (e.target.closest && (e.target.closest(".botao-musica") || e.target.closest(".botao-tema"))) return;
+    if (!musica.ligada) tocarMusica();
+    document.removeEventListener("pointerdown", tocarNoToque);
+  };
+  document.addEventListener("pointerdown", tocarNoToque);
+  if (musica.audio) { botaoMusica.hidden = false; atualizarBotaoMusica(); }
+}
+
+document.addEventListener("pointerdown", pularEntrada);
+document.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") pularEntrada(); });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Presentes — Alvaro & Priscila</title>
+<link rel="icon" href="logo-ap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  /* mesmo tema do convite: claro por padrão, escuro se o convidado escolheu */
+  try { if (localStorage.getItem("estrelas-tema") !== "escuro") document.documentElement.dataset.tema = "claro"; }
+  catch (e) { document.documentElement.dataset.tema = "claro"; }
+</script>
+<script>if (location.protocol === "file:" || /[?&]demo/.test(location.search)) document.write('<script src="presentes-demo.js"><\/script>');</script>
+<style>
+:root {
+  --ceu-alto: #12170C;
+  --ceu-meio: #26301A;
+  --ceu-baixo: #4D5A2E;
+  --folha: #7E8A4A;
+  --azeitona: #5E6B2E;
+  --ouro: #E6D29E;
+  --ouro-vivo: #F2E3B4;
+  --prata: #EEF0DA;
+  --texto: #F6F3E4;
+  --suave: #C9CDAF;
+  --brilho: 233,212,163;      /* brilhos, bordas e sombras douradas */
+  --luz: 255,236,190;
+  --suave-rgb: 201,205,175;
+  --destaque: #FFF4D6;
+  --noite: #060803;
+  --painel: rgba(18,23,12,.45);
+  --botao-fundo: rgba(18,23,12,.25);
+  --campo-fundo: rgba(10,13,6,.45);
+  --aviso-fundo: rgba(30,38,20,.95);
+  --veu: rgba(8,10,5,.78);
+  --caixa: linear-gradient(180deg, #222B16, #343F22);
+  --sombra: rgba(0,0,0,.45);
+  --erro: #F2C4B8;
+  /* nomes usados pelas páginas de presentes (vindas da BASE 2) */
+  --tinta: var(--texto); --oliva: var(--ouro); --folha: var(--suave); --rose: var(--ouro-vivo);
+  --papel: #12170C; --linho: var(--ceu-alto); --cartao: rgba(10,13,6,.5);
+  --acento-rgb: 233,212,163; --sombra-rgb: 0,0,0; --fundo-rgb: 26,32,17; --realce-rgb: 70,82,46;
+  --fio: rgba(var(--brilho),.2); --fio-forte: rgba(var(--brilho),.38);
+  --curva: cubic-bezier(.2,.8,.2,1);
+  --botao-grad: linear-gradient(180deg, var(--ouro-vivo), var(--ouro));
+}
+/* ===== v1.5: tema claro (amanhecer no olival) ===== */
+html[data-tema="claro"] {
+  --ceu-alto: #C7C19F;
+  --ceu-meio: #AEAF87;
+  --ceu-baixo: #8C9762;
+  --ouro: #6B501C;
+  --ouro-vivo: #9C7B3C;
+  --prata: #5E6B2E;
+  --texto: #1F2712;
+  --suave: #3E4729;
+  --brilho: 120,92,34;
+  --luz: 201,168,92;
+  --suave-rgb: 92,104,68;
+  --destaque: #5E4618;
+  --noite: #C7C19F;
+  --painel: rgba(232,227,200,.6);
+  --botao-fundo: rgba(232,227,200,.38);
+  --campo-fundo: rgba(240,236,214,.75);
+  --aviso-fundo: rgba(222,217,190,.97);
+  --veu: rgba(60,66,40,.45);
+  --caixa: linear-gradient(180deg, #DDD8BC, #C3BF9C);
+  --sombra: rgba(60,66,40,.22);
+  --erro: var(--erro);
+  --papel: #FCFAF0; --cartao: rgba(244,241,224,.85);
+  --acento-rgb: 107,80,28; --sombra-rgb: 60,66,40; --fundo-rgb: 214,209,180; --realce-rgb: 255,255,255;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;padding:20px 14px 60px;color:var(--oliva);font-family:"Cormorant Garamond",Georgia,serif;
+ background:radial-gradient(circle at 15% 10%,rgba(var(--brilho),.16),transparent 35%),var(--ceu-alto)}
+[hidden]{display:none!important}
+button{cursor:pointer;font-family:inherit}
+.caixa{width:min(100%,920px);margin:0 auto;padding:26px clamp(14px,4vw,32px);background:var(--caixa);
+ border-radius:22px;box-shadow:0 20px 50px rgba(var(--sombra-rgb),.15),inset 0 0 0 6px rgba(var(--realce-rgb),.55),inset 0 0 0 7px rgba(var(--acento-rgb),.1)}
+h1{text-align:center;font:400 2.8rem/1 "Italianno",cursive}
+.sub{text-align:center;margin:4px 0 16px;font-style:italic;opacity:.8}
+.nav-admin{display:flex;justify-content:center;gap:6px;margin:0 0 20px}
+.nav-admin a{padding:8px 16px;font:600 1rem/1 "Cormorant Garamond",serif;color:var(--oliva);text-decoration:none;border:1px solid rgba(var(--acento-rgb),.25);border-radius:999px}
+.nav-admin a[aria-current="page"]{color:var(--papel);background:var(--oliva);border-color:var(--oliva)}
+#login{display:flex;gap:8px;max-width:360px;margin:0 auto}
+input,select,textarea{padding:10px 12px;font:500 1.05rem "Cormorant Garamond",serif;color:var(--tinta);background:var(--cartao);border:1px solid rgba(var(--acento-rgb),.25);border-radius:12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--oliva);box-shadow:0 0 0 3px rgba(var(--acento-rgb),.1)}
+#login input{flex:1}
+.btn{padding:10px 18px;font:600 1rem "Cormorant Garamond",serif;color:var(--papel);background:var(--oliva);border:0;border-radius:999px}
+.btn.claro{color:var(--oliva);background:none;border:1px solid rgba(var(--acento-rgb),.35)}
+.btn.mini{padding:6px 13px;font-size:.9rem}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.certeza{color:var(--papel);background:var(--erro);border-color:var(--erro)}
+.erro{min-height:1.3em;margin-top:10px;text-align:center;color:var(--erro)}
+
+.totais{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.total{padding:13px 8px;text-align:center;background:rgba(var(--realce-rgb),.6);border:1px solid rgba(var(--acento-rgb),.15);border-radius:14px}
+.total b{display:block;font:500 1.9rem/1.05 "Cormorant Garamond",serif}
+.total span{font:600 .7rem/1.2 "Cormorant Garamond",serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+@media (max-width:520px){.totais{grid-template-columns:1fr 1fr}.totais .total:last-child{grid-column:1/-1}}
+
+.abas{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid rgba(var(--acento-rgb),.15);overflow-x:auto}
+.aba{padding:10px 14px;font:600 1.05rem/1 "Cormorant Garamond",serif;color:var(--oliva);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.aba[aria-selected="true"]{border-bottom-color:var(--oliva)}
+.barra{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.barra .esp{flex:1}
+
+ul.lista{list-style:none;display:grid;gap:10px}
+.reg{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:start;padding:12px 14px;background:rgba(var(--realce-rgb),.65);border:1px solid rgba(var(--acento-rgb),.12);border-radius:16px}
+.miniatura{grid-row:span 2;display:grid;place-items:center;width:54px;height:66px;overflow:hidden;border-radius:60px 60px 8px 8px;background:rgba(var(--fundo-rgb),.6)}
+.miniatura.redonda{width:56px;height:56px;border-radius:50%;color:#EDE6C9;background:radial-gradient(circle at 35% 30%,#7C8B4A,var(--oliva) 58%,var(--tinta))}
+.miniatura img{width:100%;height:100%;object-fit:cover}
+.miniatura svg{width:26px;height:26px}
+.reg h3{font:600 1.15rem/1.15 "Cormorant Garamond",serif;color:var(--tinta)}
+.reg .info{font-size:.98rem;opacity:.85}
+.reg .info a{color:inherit;font-weight:600}
+.reg .acoes{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.etiqueta{display:inline-block;padding:3px 9px;margin-left:4px;font:700 .72rem/1 "Cormorant Garamond",serif;letter-spacing:.06em;border-radius:999px;vertical-align:2px}
+.etiqueta.cheio{color:var(--papel);background:var(--oliva)}
+.etiqueta.livre{border:1px solid rgba(var(--acento-rgb),.35)}
+.etiqueta.recebido{color:var(--papel);background:#2E7D4F}
+.etiqueta.informado{color:var(--oliva);background:rgba(var(--brilho),.22)}
+.subreg{grid-column:2/-1;display:grid;gap:6px;margin-top:6px;list-style:none}
+.subreg li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:8px 11px;background:rgba(var(--acento-rgb),.04);border-left:3px solid rgba(var(--acento-rgb),.4);border-radius:8px}
+.subreg b{font-weight:700}
+.subreg .recado{grid-column:1;font-style:italic;opacity:.85}
+.subreg .acoes{grid-row:span 2}
+@media (max-width:560px){.reg{grid-template-columns:auto 1fr}.reg>h3,.reg>.info{grid-column:2}.reg>.acoes{grid-column:1/-1;grid-row:3;justify-content:flex-start}.subreg{grid-column:1/-1}}
+.reg{text-align:left}
+@media (max-width:560px){.subreg li{grid-template-columns:1fr}.subreg li .acoes{grid-row:auto;justify-content:flex-start;flex-wrap:wrap}}
+.miniatura:not(.redonda){background:rgba(var(--fundo-rgb),.55)!important;border:1px solid rgba(var(--brilho),.25)}
+.miniatura svg{color:var(--ouro)}
+.miniatura.redonda svg{color:var(--papel)}
+.vazio{padding:20px;text-align:center;font-style:italic;opacity:.75}
+
+/* formulários */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:14px;background:rgba(26,32,12,.55)}
+.modal-caixa{position:relative;width:min(100%,480px);max-height:calc(100svh - 28px);overflow:auto;padding:24px 22px 20px;
+ background:var(--caixa);border-radius:22px;box-shadow:0 30px 70px rgba(18,22,8,.45),inset 0 0 0 6px rgba(var(--realce-rgb),.55),inset 0 0 0 7px rgba(var(--acento-rgb),.12)}
+.modal-caixa h2{text-align:center;font:400 2.2rem/1 "Italianno",cursive;margin-bottom:14px}
+.fechar{position:absolute;top:10px;right:12px;width:34px;height:34px;font-size:1.6rem;line-height:1;color:var(--oliva);background:none;border:0;opacity:.6}
+.form{display:grid;gap:12px}
+.form label,.form legend{display:block;margin-bottom:5px;font:600 .72rem/1 "Cormorant Garamond",serif;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.form label small{letter-spacing:0;text-transform:none;font-weight:500}
+.form input,.form select,.form textarea{width:100%}
+.form textarea{height:66px;resize:none}
+.form fieldset{border:0}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foto{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.foto .miniatura{grid-row:auto;width:72px;height:88px}
+.foto .miniatura.redonda{width:72px;height:72px}
+.foto-botoes{display:flex;flex-wrap:wrap;gap:6px}
+.sugestoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:10px}
+.sugestoes .dica{margin:0}
+.sugestao{position:relative;aspect-ratio:1;padding:0;overflow:hidden;background:rgba(var(--fundo-rgb),.55);border:1px solid rgba(var(--brilho),.3);border-radius:12px}
+.sugestao img{width:100%;height:100%;object-fit:cover;display:block}
+.sugestao.escolhida{outline:3px solid var(--ouro);outline-offset:1px}
+.sugestao.baixando::after{content:"…";position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem;color:#fff;background:rgba(0,0,0,.45)}
+.icones{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.icones label{margin:0;cursor:pointer}
+.icones input{position:absolute;opacity:0;pointer-events:none}
+.icones span{display:grid;justify-items:center;gap:4px;padding:8px 4px;font:600 .8rem/1 "Cormorant Garamond",serif;letter-spacing:0;text-transform:none;border:1px solid rgba(var(--acento-rgb),.2);border-radius:12px;background:var(--cartao)}
+.icones svg{width:24px;height:24px}
+.icones input:checked+span{color:var(--papel);background:var(--oliva);border-color:var(--oliva)}
+.icones input:focus-visible+span{box-shadow:0 0 0 3px rgba(var(--acento-rgb),.25)}
+.modal-botoes{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.check{display:flex!important;align-items:center;gap:8px;letter-spacing:0!important;text-transform:none!important;font:600 1rem "Cormorant Garamond",serif!important;opacity:1!important;cursor:pointer}
+.check input{width:auto;accent-color:var(--oliva)}
+.check{align-items:flex-start!important;line-height:1.35!important}
+.ler-qr{display:grid;gap:10px;padding:14px 16px;background:rgba(var(--fundo-rgb),.45);border:1px dashed rgba(var(--brilho),.5);border-radius:16px}
+.ler-qr p{font-size:1.02rem;line-height:1.4}
+.ler-qr textarea{width:100%;min-height:58px;font:500 .8rem/1.3 ui-monospace,Menlo,monospace}
+.dica{font-size:.95rem;font-style:italic;opacity:.8}
+.qr-teste{display:grid;justify-items:center;gap:8px;padding:14px;margin-top:6px;background:var(--cartao);border-radius:16px;border:1px dashed rgba(var(--acento-rgb),.3)}
+.qr-teste #qr{width:180px;height:180px}
+.qr-teste #qr svg{width:100%;height:100%}
+.qr-teste textarea{width:100%;height:58px;font:500 .75rem/1.3 ui-monospace,Menlo,monospace;resize:none}
+.aviso{position:fixed;left:50%;bottom:22px;z-index:80;translate:-50% 0;padding:11px 20px;max-width:calc(100% - 28px);border-radius:999px;color:var(--papel);background:var(--oliva);
+ font:600 .95rem "Cormorant Garamond",serif;box-shadow:0 10px 24px rgba(var(--sombra-rgb),.3);opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}
+.aviso.ver{opacity:1}
+
+/* ===== visual Estrelas (céu, tema claro/escuro) ===== */
+html{background:var(--ceu-alto)}
+body{color:var(--tinta)!important;background:linear-gradient(180deg,var(--ceu-alto) 0%,var(--ceu-meio) 55%,var(--ceu-baixo) 100%) fixed!important;font-variant-numeric:lining-nums}
+body::before{display:none!important}
+.ceu{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1.2px 1.2px at 12% 18%,rgba(var(--luz),.9),transparent 60%),radial-gradient(1px 1px at 78% 12%,rgba(var(--luz),.8),transparent 60%),
+  radial-gradient(1.4px 1.4px at 42% 34%,rgba(var(--luz),.7),transparent 60%),radial-gradient(1px 1px at 88% 46%,rgba(var(--luz),.8),transparent 60%),
+  radial-gradient(1.2px 1.2px at 22% 62%,rgba(var(--luz),.7),transparent 60%),radial-gradient(1px 1px at 64% 74%,rgba(var(--luz),.8),transparent 60%),
+  radial-gradient(1.3px 1.3px at 8% 88%,rgba(var(--luz),.6),transparent 60%),radial-gradient(1px 1px at 92% 90%,rgba(var(--luz),.7),transparent 60%)}
+.botao-tema{position:fixed;z-index:90;top:max(12px,env(safe-area-inset-top));left:12px;display:grid;place-items:center;width:40px;height:40px;padding:0;
+  color:var(--ouro);background:var(--painel);border:1px solid rgba(var(--brilho),.35);border-radius:50%;cursor:pointer}
+.botao-tema svg{grid-area:1/1;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.botao-tema .ico-lua{display:none}
+html[data-tema="claro"] .botao-tema .ico-sol{display:none}
+html[data-tema="claro"] .botao-tema .ico-lua{display:block}
+.mono-txt{display:block;margin:38px auto 2px;font:400 2.5rem/1 "Cormorant Garamond",serif;color:var(--ouro);letter-spacing:.06em}
+.mono-txt span{display:inline-block;font-size:.45em;vertical-align:.5em;margin:0 .3em}
+.estrela-rodape{display:block;width:20px;height:20px;margin:0 auto;fill:var(--ouro)}
+</style>
+</head>
+<body>
+<button class="botao-tema" id="botao-tema" type="button" aria-label="Mudar o tema">
+  <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+</button>
+<div class="ceu" aria-hidden="true"></div>
+<main class="caixa">
+  <h1>Alvaro &amp; Priscila</h1>
+  <p class="sub">Lista de presentes</p>
+  <nav class="nav-admin" aria-label="Painel">
+    <a href="painel.html" id="link-conf">Confirmações</a>
+    <a href="admin-presentes.html" aria-current="page">Presentes</a>
+  </nav>
+
+  <form id="login">
+    <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required>
+    <button class="btn">Entrar</button>
+  </form>
+  <p class="erro" id="erro"></p>
+
+  <section id="painel" hidden>
+    <div class="totais">
+      <div class="total"><b id="t-itens">0</b><span>Presentes escolhidos</span></div>
+      <div class="total"><b id="t-informado">R$ 0</b><span>Pix informados</span></div>
+      <div class="total"><b id="t-recebido">R$ 0</b><span>Pix conferidos</span></div>
+    </div>
+
+    <div class="abas" role="tablist">
+      <button class="aba" role="tab" data-aba="itens" aria-selected="true">Presentes</button>
+      <button class="aba" role="tab" data-aba="cotas" aria-selected="false">Cotas e Pix recebidos</button>
+      <button class="aba" role="tab" data-aba="config" aria-selected="false">Pix e WhatsApp</button>
+    </div>
+
+    <div class="barra" id="barra">
+      <button class="btn" type="button" id="novo">+ Novo presente</button>
+      <span class="esp"></span>
+      <button class="btn claro" type="button" id="fotos-auto" title="Procura no Google uma foto para cada presente que ainda está sem foto">✦ Fotos automáticas</button>
+      <button class="btn claro" type="button" id="agradecimentos">Lista de agradecimentos</button>
+      <a class="btn claro" href="presentes.html" target="_blank" rel="noopener" style="text-decoration:none">Ver a página ↗</a>
+      <button class="btn claro" type="button" id="atualizar">Atualizar</button>
+    </div>
+
+    <ul class="lista" id="lista-itens"></ul>
+    <ul class="lista" id="lista-cotas" hidden></ul>
+
+    <form class="form" id="form-config" hidden novalidate>
+      <div class="ler-qr">
+        <p><b>O jeito mais fácil:</b> envie a imagem do <b>seu QR code Pix</b> (no app do banco: Pix → Receber / Meu QR code, e tire um print) ou cole o seu “Pix copia e cola”. O site lê a chave, o nome e a cidade e preenche tudo aqui embaixo.</p>
+        <div class="foto-botoes">
+          <label class="btn mini" style="margin:0;letter-spacing:0;text-transform:none;font-size:.95rem;opacity:1">Enviar imagem do QR code<input type="file" id="qr-arquivo" accept="image/*" hidden></label>
+        </div>
+        <textarea id="qr-colar" rows="2" placeholder="ou cole aqui o Pix copia e cola (começa com 000201…)"></textarea>
+        <p class="dica" id="qr-lido" hidden></p>
+      </div>
+      <p class="dica">Com a chave salva, o site gera para cada presente um <b>Pix com o valor certo</b> (QR code e copia e cola), sempre caindo na sua conta. Confira com o botão “Testar Pix”.</p>
+      <div class="dupla">
+        <div><label for="c-tipo">Tipo da chave</label>
+          <select id="c-tipo"><option value="">—</option><option value="cpf">CPF</option><option value="cnpj">CNPJ</option><option value="telefone">Celular</option><option value="email">E-mail</option><option value="aleatoria">Chave aleatória</option></select></div>
+        <div><label for="c-chave">Chave Pix</label><input id="c-chave" autocomplete="off"></div>
+      </div>
+      <div class="dupla">
+        <div><label for="c-nome">Nome de quem recebe</label><input id="c-nome" maxlength="60" placeholder="Como aparece no banco"></div>
+        <div><label for="c-cidade">Cidade</label><input id="c-cidade" maxlength="40" placeholder="São Paulo"></div>
+      </div>
+      <div><label for="c-zap">WhatsApp do noivo <small>(obrigatório com Pix: os convidados mandam o comprovante para este número)</small></label><input id="c-zap" type="tel" inputmode="numeric" placeholder="(11) 90000-0000" maxlength="16"></div>
+      <div><label for="c-entrega">Recado sobre a entrega dos presentes</label><textarea id="c-entrega" maxlength="240"></textarea></div>
+      <label class="check"><input type="checkbox" id="c-mostrar"> Mostrar aos convidados quanto cada cota já arrecadou</label>
+      <label class="check"><input type="checkbox" id="c-pix-itens"> Deixar dar <b>todos os presentes</b> por Pix (nos itens “para a casa”, o convidado escolhe entre levar o presente ou mandar o valor)</label>
+      <p class="erro" id="c-erro" style="margin:0"></p>
+      <div class="modal-botoes">
+        <button class="btn claro" type="button" id="testar-pix">Testar Pix</button>
+        <button class="btn" type="submit" id="c-salvar">Salvar</button>
+      </div>
+      <div class="qr-teste" id="qr-teste" hidden>
+        <div id="qr"></div>
+        <p class="dica" style="text-align:center">Pix de teste de R$ 1,00. Abra o <b>app do banco</b>, vá em Pix → Ler QR code (a câmera comum não reconhece Pix) e confira se aparece o nome certo. <b>Não precisa pagar.</b></p>
+        <textarea readonly id="qr-codigo" aria-label="Código de teste"></textarea>
+      </div>
+    </form>
+  </section>
+</main>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script src="presentes-comum.js"></script>
+<script src="pix.js"></script>
+<script>
+const { CATEGORIAS, ICONES, ROTULOS_ICONES, icone, categoria, reais, esc, lerValor } = AP;
+const $ = id => document.getElementById(id);
+const CDN_EXCELJS = "https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js";
+const QR_LIB = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
+let senha = "", dados = null, aba = "itens";
+try { senha = sessionStorage.getItem("painel-senha") || ""; } catch {}
+
+const dataHora = d => new Date(d).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+function avisar(t) { const a = $("aviso"); a.textContent = t; a.classList.add("ver"); clearTimeout(avisar.t); avisar.t = setTimeout(() => a.classList.remove("ver"), 2800); }
+
+async function api(metodo, corpo) {
+  const r = await fetch("/api/gerenciar-presentes", { method: metodo, headers: { "Content-Type": "application/json", "x-senha": senha }, body: corpo ? JSON.stringify(corpo) : undefined, cache: "no-store" });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.erro || "Erro ao falar com o servidor."); e.status = r.status; throw e; }
+  return j;
+}
+
+async function carregar() {
+  $("erro").textContent = "";
+  try {
+    dados = await api("GET");
+    try { sessionStorage.setItem("painel-senha", senha); } catch {}
+    $("login").hidden = true; $("painel").hidden = false;
+    desenhar();
+  } catch (e) {
+    $("erro").textContent = e.message;
+    if (e.status === 401) { $("login").hidden = false; $("painel").hidden = true; }
+  }
+}
+$("login").addEventListener("submit", e => { e.preventDefault(); senha = $("senha").value; carregar(); });
+$("atualizar").onclick = carregar;
+
+/* ===== Abas ===== */
+document.querySelectorAll(".aba").forEach(b => b.onclick = () => {
+  aba = b.dataset.aba;
+  document.querySelectorAll(".aba").forEach(x => x.setAttribute("aria-selected", x === b));
+  desenhar();
+});
+
+function desenhar() {
+  const total = dados.itens.reduce((s, i) => s + i.quantidade, 0);
+  const escolhidos = dados.itens.reduce((s, i) => s + i.reservas.length, 0);
+  // Pix das cotas + Pix dados no lugar de um item (contam como "informados")
+  const contribs = [...dados.cotas.flatMap(c => c.contribuicoes), ...dados.itens.flatMap(i => i.reservas.filter(r => r.pix).map(r => ({ valor: r.pix.valor, status: r.pix.status })))];
+  $("t-itens").textContent = `${escolhidos} de ${total}`;
+  $("t-informado").textContent = reais(contribs.reduce((s, c) => s + c.valor, 0));
+  $("t-recebido").textContent = reais(contribs.filter(c => c.status === "recebido").reduce((s, c) => s + c.valor, 0));
+
+  $("lista-itens").hidden = aba !== "itens"; $("lista-cotas").hidden = aba !== "cotas"; $("form-config").hidden = aba !== "config";
+  $("novo").hidden = aba === "config"; $("fotos-auto").hidden = aba !== "itens"; $("novo").textContent = aba === "cotas" ? "+ Nova cota" : "+ Novo presente";
+  if (aba === "itens") desenharItens();
+  if (aba === "cotas") desenharCotas();
+  if (aba === "config") preencherConfig();
+}
+
+function miniatura(x, redonda, nomeIcone) {
+  return `<span class="miniatura${redonda ? " redonda" : ""}" ${redonda ? "" : `style="background:${categoria(x.categoria).cor}"`}>${x.imagem ? `<img src="${esc(x.imagem)}" alt="">` : icone(nomeIcone)}</span>`;
+}
+
+function desenharItens() {
+  $("lista-itens").innerHTML = dados.itens.length ? dados.itens.map(i => {
+    const cheio = i.reservas.length >= i.quantidade;
+    return `<li class="reg" data-id="${esc(i.id)}">
+      ${miniatura(i, false, AP.iconeDoItem(i))}
+      <h3>${esc(i.nome)} <span class="etiqueta ${cheio ? "cheio" : "livre"}">${cheio ? (i.quantidade > 1 ? "todos escolhidos" : "escolhido") : `${i.quantidade - i.reservas.length} ${i.quantidade - i.reservas.length > 1 ? "livres" : "livre"}${i.quantidade > 1 ? " de " + i.quantidade : ""}`}</span></h3>
+      <span class="acoes"><button class="btn claro mini" data-acao="editar-item">Editar</button><button class="btn claro mini" data-acao="excluir-item">Excluir</button></span>
+      <span class="info">${esc(categoria(i.categoria).rotulo)}${i.preco != null ? " · ≈ " + reais(i.preco) : ""}${i.link ? ` · <a href="${esc(i.link)}" target="_blank" rel="noopener">link ↗</a>` : ""}</span>
+      ${i.reservas.length ? `<ul class="subreg">${i.reservas.map(r => `
+        <li data-reserva="${esc(r.id)}"><span><b>${esc(r.nome)}</b> · ${dataHora(r.criadoEm)}${r.pix ? ` · Pix ${reais(r.pix.valor)} · código <b>${esc(r.pix.codigo)}</b> <span class="etiqueta ${r.pix.status === "recebido" ? "recebido" : "informado"}">${r.pix.status === "recebido" ? "pago ✓" : r.pix.comprovante_id ? "a conferir" : "sem comprovante (libera em 3 h)"}</span>` : ""}</span>
+          <span class="acoes">${r.pix ? `${r.pix.comprovante_id ? `<button class="btn mini" data-comprovante="${esc(r.pix.comprovante_id)}">📎 Ver comprovante</button>` : ""}<button class="btn claro mini" data-anexar="reserva">${r.pix.comprovante_id ? "Trocar comprovante" : "📎 Anexar comprovante"}</button><button class="btn ${r.pix.status === "recebido" ? "claro " : ""}mini" data-acao="pago-reserva">${r.pix.status === "recebido" ? "Desmarcar pago" : "Marcar como pago ✓"}</button>` : ""}<button class="btn claro mini" data-acao="liberar">Liberar</button></span>
+          ${r.recado ? `<span class="recado">“${esc(r.recado)}”</span>` : ""}</li>`).join("")}</ul>` : ""}
+    </li>`;
+  }).join("") : '<p class="vazio">Nenhum presente ainda. Toque em “+ Novo presente”.</p>';
+}
+
+function desenharCotas() {
+  $("lista-cotas").innerHTML = dados.cotas.length ? dados.cotas.map(c => {
+    const recebido = c.contribuicoes.filter(x => x.status === "recebido").reduce((s, x) => s + x.valor, 0);
+    return `<li class="reg" data-id="${esc(c.id)}">
+      ${miniatura(c, true, c.icone)}
+      <h3>${esc(c.nome)}</h3>
+      <span class="acoes"><button class="btn claro mini" data-acao="editar-cota">Editar</button><button class="btn claro mini" data-acao="excluir-cota">Excluir</button></span>
+      <span class="info">${reais(c.valor)} por cota${c.meta != null ? " · meta " + reais(c.meta) : ""} · <b>${reais(c.arrecadado)}</b> informados${recebido ? ` (${reais(recebido)} conferidos)` : ""}</span>
+      ${c.contribuicoes.length ? `<ul class="subreg">${c.contribuicoes.map(x => `
+        <li data-contrib="${esc(x.id)}"><span><b>${esc(x.nome)}</b> · ${reais(x.valor)} · código <b>${esc(x.codigo)}</b> · ${dataHora(x.criadoEm)}
+            <span class="etiqueta ${x.status}">${x.status === "recebido" ? "conferido ✓" : "a conferir"}</span></span>
+          <span class="acoes">${x.comprovante_id ? `<button class="btn mini" data-comprovante="${esc(x.comprovante_id)}">📎 Ver comprovante</button>` : ""}<button class="btn claro mini" data-anexar="contrib">${x.comprovante_id ? "Trocar comprovante" : "📎 Anexar comprovante"}</button><button class="btn claro mini" data-acao="conferir">${x.status === "recebido" ? "Desmarcar" : "Conferido"}</button><button class="btn claro mini" data-acao="excluir-contrib">Excluir</button></span>
+          ${x.recado ? `<span class="recado">“${esc(x.recado)}”</span>` : ""}</li>`).join("")}</ul>` : ""}
+    </li>`;
+  }).join("") : '<p class="vazio">Nenhuma cota ainda. Toque em “+ Nova cota”.</p>';
+}
+
+/* ===== Ações nas listas (excluir/liberar pedem um 2º toque) ===== */
+function pedirCerteza(b, texto) {
+  if (b.classList.contains("certeza")) { clearTimeout(b._t); return true; }
+  document.querySelectorAll(".certeza").forEach(x => { x.classList.remove("certeza"); x.textContent = x._orig; });
+  b._orig = b.textContent; b.classList.add("certeza"); b.textContent = texto;
+  clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("certeza"); b.textContent = b._orig; }, 4000);
+  return false;
+}
+async function executar(b, corpo, msg) {
+  b.disabled = true;
+  try { await api("POST", corpo); await carregar(); avisar(msg); }
+  catch (e) { b.disabled = false; b.classList.remove("certeza"); if (b._orig) b.textContent = b._orig; avisar(e.message); }
+}
+/* ===== Comprovantes do Pix (só com a senha) ===== */
+// imagem reduzida (até 1600 px, JPEG) ou PDF de até 2,8 MB
+function prepararComprovante(arq) {
+  if (arq.type === "application/pdf") {
+    if (arq.size > 2.8e6) return Promise.reject(new Error("PDF grande demais (máx. 2,8 MB)."));
+    return new Promise((ok, falha) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => falha(new Error("Não foi possível ler o arquivo.")); fr.readAsDataURL(arq); });
+  }
+  return new Promise((ok, falha) => {
+    if (!/^image\//.test(arq.type)) return falha(new Error("Envie uma imagem ou PDF."));
+    const img = new Image(), url = URL.createObjectURL(arq);
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); falha(new Error("Não foi possível abrir essa imagem.")); };
+    img.src = url;
+  });
+}
+async function verComprovante(id) {
+  const janela = window.open("", "_blank");          // abre já no toque (senão o navegador bloqueia)
+  try {
+    const r = await fetch("/api/gerenciar-presentes?comprovante=" + encodeURIComponent(id), { headers: { "x-senha": senha }, cache: "no-store" });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.erro || "Não foi possível abrir o comprovante."); }
+    const url = URL.createObjectURL(await r.blob());
+    if (janela) janela.location = url; else location.href = url;
+  } catch (e) { if (janela) janela.close(); avisar(e.message); }
+}
+document.querySelector("#painel").addEventListener("click", e => {
+  const c = e.target.closest("[data-comprovante]"); if (c) return verComprovante(c.dataset.comprovante);
+  const an = e.target.closest("[data-anexar]");
+  if (an) {   // os noivos anexam o comprovante que receberam (ex.: pelo WhatsApp)
+    const li = an.closest("[data-reserva],[data-contrib]"), id = li.dataset.reserva || li.dataset.contrib;
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*,application/pdf";
+    inp.onchange = async () => {
+      const arq = inp.files[0]; if (!arq) return;
+      an.disabled = true; an.textContent = "Enviando…";
+      try { const comprovante = await prepararComprovante(arq); await api("POST", { acao: "anexarComprovante", tipo: an.dataset.anexar, id, comprovante }); await carregar(); avisar("Comprovante anexado ✓"); }
+      catch (err) { an.disabled = false; an.textContent = "📎 Anexar comprovante"; avisar(err.message); }
+    };
+    inp.click(); return;
+  }
+  const b = e.target.closest("[data-acao]"); if (!b) return;
+  const reg = b.closest(".reg"), id = reg?.dataset.id;
+  const item = dados.itens.find(x => x.id === id), cota = dados.cotas.find(x => x.id === id);
+  switch (b.dataset.acao) {
+    case "editar-item": return editarItem(item);
+    case "editar-cota": return editarCota(cota);
+    case "excluir-item":
+      if (pedirCerteza(b, item.reservas.length ? "Excluir com as reservas?" : "Toque de novo")) executar(b, { acao: "excluirItem", id }, `“${item.nome}” saiu da lista`);
+      return;
+    case "excluir-cota":
+      if (pedirCerteza(b, cota.contribuicoes.length ? "Excluir com os Pix?" : "Toque de novo")) executar(b, { acao: "excluirCota", id }, `“${cota.nome}” saiu da lista`);
+      return;
+    case "liberar": {
+      const rid = b.closest("[data-reserva]").dataset.reserva;
+      if (pedirCerteza(b, "Toque de novo")) executar(b, { acao: "liberarReserva", id: rid }, "Reserva liberada: o presente voltou para a lista");
+      return;
+    }
+    case "pago-reserva": {
+      const rid = b.closest("[data-reserva]").dataset.reserva, r = item.reservas.find(x => x.id === rid);
+      const pago = r.pix.status === "recebido";
+      return executar(b, { acao: "marcarReservaPix", id: rid, status: pago ? "informado" : "recebido" }, pago ? "Marcado como a conferir" : "Pix marcado como pago ✓");
+    }
+    case "conferir": {
+      const li = b.closest("[data-contrib]"), x = cota.contribuicoes.find(c => c.id === li.dataset.contrib);
+      return executar(b, { acao: "marcarContribuicao", id: x.id, status: x.status === "recebido" ? "informado" : "recebido" }, x.status === "recebido" ? "Marcado como a conferir" : "Pix conferido ✓");
+    }
+    case "excluir-contrib": {
+      const li = b.closest("[data-contrib]");
+      if (pedirCerteza(b, "Toque de novo")) executar(b, { acao: "excluirContribuicao", id: li.dataset.contrib }, "Contribuição excluída");
+      return;
+    }
+  }
+});
+$("novo").onclick = () => aba === "cotas" ? editarCota(null) : editarItem(null);
+
+/* ===== Janela de edição ===== */
+function abrirModal(html) {
+  const m = document.createElement("div");
+  m.className = "modal";
+  m.innerHTML = `<div class="modal-caixa" role="dialog" aria-modal="true"><button class="fechar" type="button" aria-label="Fechar" data-fechar>&times;</button>${html}</div>`;
+  const fechar = () => { m.remove(); removeEventListener("keydown", esc_); };
+  const esc_ = e => { if (e.key === "Escape") fechar(); };
+  m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-fechar]")) fechar(); });
+  addEventListener("keydown", esc_);
+  document.body.appendChild(m);
+  return { m, fechar };
+}
+
+// Foto: reduz no próprio aparelho (máx. 900 px) antes de enviar
+function reduzirFoto(arquivo) {
+  return new Promise((ok, falha) => {
+    if (!/^image\//.test(arquivo.type)) return falha(new Error("Escolha um arquivo de imagem."));
+    const img = new Image(), url = URL.createObjectURL(arquivo);
+    img.onload = () => {
+      const MAX = 900, k = Math.min(1, MAX / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      let d = c.toDataURL("image/webp", .82);
+      if (!d.startsWith("data:image/webp")) d = c.toDataURL("image/jpeg", .85);
+      ok(d);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); falha(new Error("Não foi possível abrir essa imagem.")); };
+    img.src = url;
+  });
+}
+/* ===== Fotos do Google (api/fotos.js) ===== */
+async function buscarFotos(termo) {
+  const r = await fetch("/api/fotos?q=" + encodeURIComponent(termo), { headers: { "x-senha": senha }, cache: "no-store" });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.erro || "A busca de fotos não respondeu.");
+  return j.fotos || [];
+}
+// baixa pelo servidor (os sites não deixam o navegador ler a foto direto) e reduz aqui, como no envio manual
+async function fotoDaInternet(url) {
+  const r = await fetch("/api/fotos?url=" + encodeURIComponent(url), { headers: { "x-senha": senha }, cache: "no-store" });
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.erro || "Não foi possível baixar essa foto."); }
+  const blob = await r.blob();
+  return reduzirFoto(new File([blob], "foto", { type: blob.type || "image/jpeg" }));
+}
+const termoDoItem = i => [i.nome, i.descricao].filter(Boolean).join(" ").slice(0, 90);
+// tenta as primeiras fotos até uma baixar
+async function primeiraFoto(termo) {
+  const fotos = await buscarFotos(termo);
+  for (const f of fotos.slice(0, 5)) { try { return await fotoDaInternet(f.url); } catch (e) {} }
+  throw new Error("Nenhuma foto encontrada para “" + termo + "”.");
+}
+async function salvarFotoDoItem(i, imagem) {
+  await api("POST", { acao: "salvarItem", id: i.id, nome: i.nome, categoria: i.categoria, quantidade: i.quantidade, preco: i.preco,
+    link: i.link || "", descricao: i.descricao || "", imagem });
+}
+$("fotos-auto").onclick = async () => {
+  const b = $("fotos-auto"), semFoto = dados.itens.filter(i => !i.imagem);
+  if (!semFoto.length) return avisar("Todos os presentes já têm foto ✓");
+  b.disabled = true; let feitos = 0, falhas = 0, ultimoErro = "";
+  for (const i of semFoto) {
+    b.textContent = `Buscando ${feitos + falhas + 1} de ${semFoto.length}…`;
+    try { await salvarFotoDoItem(i, await primeiraFoto(termoDoItem(i))); feitos++; }
+    catch (e) { falhas++; ultimoErro = e.message; console.warn(i.nome, e); if (/SERPER|chave/.test(e.message)) break; }
+  }
+  b.disabled = false; b.textContent = "✦ Fotos automáticas";
+  await carregar();
+  if (!feitos && falhas) avisar(ultimoErro || "Não foi possível buscar as fotos agora.");
+  else avisar(`${feitos} ${feitos === 1 ? "foto colocada" : "fotos colocadas"}${falhas ? ` · ${falhas} sem foto (escolha em Editar)` : " ✓"}`);
+};
+
+function campoFoto(raiz, atual, redonda, iconeAtual, termo) {
+  let valor; // undefined = manter
+  const prev = raiz.querySelector(".foto .miniatura");
+  const pintar = src => { prev.innerHTML = src ? `<img src="${esc(src)}" alt="">` : icone(iconeAtual()); raiz.querySelector("#remover-foto").hidden = !src; };
+  pintar(atual);
+  raiz.querySelector("#arquivo").addEventListener("change", async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { valor = await reduzirFoto(f); pintar(valor); } catch (err) { avisar(err.message); }
+    e.target.value = "";
+  });
+  raiz.querySelector("#remover-foto").onclick = () => { valor = ""; pintar(""); };
+  const bBusca = raiz.querySelector("#buscar-foto"), grade = raiz.querySelector("#sugestoes");
+  if (bBusca && termo) bBusca.onclick = async () => {
+    const t = termo(); if (t.length < 2) return avisar("Escreva o nome do presente primeiro.");
+    bBusca.disabled = true; bBusca.textContent = "Buscando…"; grade.hidden = false; grade.innerHTML = '<p class="dica">Procurando fotos de “' + esc(t) + '”…</p>';
+    try {
+      const fotos = await buscarFotos(t);
+      grade.innerHTML = fotos.length ? fotos.map((f, n) => `<button type="button" class="sugestao" data-n="${n}" title="${esc(f.fonte)}"><img src="${esc(f.miniatura)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")
+        + '<p class="dica" style="grid-column:1/-1">Toque na foto que preferir.</p>' : '<p class="dica">Nenhuma foto encontrada. Tente outro nome.</p>';
+      grade.querySelectorAll(".sugestao").forEach(el => {
+        el.querySelector("img").onerror = () => el.remove();
+        el.onclick = async () => {
+          grade.querySelectorAll(".sugestao").forEach(x => x.classList.toggle("escolhida", x === el)); el.classList.add("baixando");
+          try { valor = await fotoDaInternet(fotos[+el.dataset.n].url); pintar(valor); } catch (e) { avisar(e.message); el.remove(); }
+          el.classList.remove("baixando");
+        };
+      });
+    } catch (e) { grade.innerHTML = `<p class="dica">${esc(e.message)}</p>`; }
+    bBusca.disabled = false; bBusca.textContent = "Buscar no Google";
+  };
+  return { valor: () => valor, repintar: () => { if (!(valor || (valor === undefined && atual))) pintar(""); } };
+}
+const htmlFoto = (redonda, busca) => `<div><label>Foto <small>${busca ? "(se ficar sem, buscamos uma no Google ao salvar)" : "(opcional)"}</small></label><div class="foto"><span class="miniatura${redonda ? " redonda" : ""}"></span>
+  <div class="foto-botoes">${busca ? '<button class="btn mini" type="button" id="buscar-foto">Buscar no Google</button>' : ""}<label class="btn claro mini" style="margin:0;letter-spacing:0;text-transform:none;font-size:.9rem;opacity:1">Escolher foto<input type="file" id="arquivo" accept="image/*" hidden></label>
+  <button class="btn claro mini" type="button" id="remover-foto">Remover foto</button></div></div>${busca ? '<div class="sugestoes" id="sugestoes" hidden></div>' : ""}</div>`;
+
+function editarItem(item) {
+  const { m, fechar } = abrirModal(`
+    <h2>${item ? "Editar presente" : "Novo presente"}</h2>
+    <form class="form" novalidate>
+      <div><label for="e-nome">Nome</label><input id="e-nome" maxlength="80" value="${esc(item?.nome || "")}" placeholder="Ex.: Jogo de panelas"></div>
+      <div class="dupla">
+        <div><label for="e-cat">Categoria</label><select id="e-cat">${CATEGORIAS.map(c => `<option value="${c.id}" ${item?.categoria === c.id ? "selected" : ""}>${esc(c.rotulo)}</option>`).join("")}</select></div>
+        <div><label for="e-qtd">Quantidade</label><select id="e-qtd">${Array.from({ length: 20 }, (_, n) => `<option ${(item?.quantidade || 1) === n + 1 ? "selected" : ""}>${n + 1}</option>`).join("")}</select></div>
+      </div>
+      <div class="dupla">
+        <div><label for="e-preco">Preço aprox. <small>(opcional)</small></label><input id="e-preco" inputmode="decimal" placeholder="250" value="${item?.preco != null ? String(item.preco).replace(".", ",") : ""}"></div>
+        <div><label for="e-link">Link de referência <small>(opcional)</small></label><input id="e-link" type="url" placeholder="https://…" value="${esc(item?.link || "")}"></div>
+      </div>
+      <div><label for="e-desc">Detalhes <small>(cor, tamanho, voltagem…)</small></label><textarea id="e-desc" maxlength="200">${esc(item?.descricao || "")}</textarea></div>
+      ${htmlFoto(false, true)}
+      ${item && item.reservas.length ? `<p class="dica">${item.reservas.length} ${item.reservas.length === 1 ? "pessoa já reservou" : "pessoas já reservaram"} este presente.</p>` : ""}
+      <p class="erro" style="margin:0"></p>
+      <div class="modal-botoes"><button class="btn claro" type="button" data-fechar>Cancelar</button><button class="btn" type="submit">Salvar</button></div>
+    </form>`);
+  const foto = campoFoto(m, item?.imagem || "", false, () => AP.iconeDoItem({ nome: m.querySelector("#e-nome").value, categoria: m.querySelector("#e-cat").value }),
+    () => termoDoItem({ nome: m.querySelector("#e-nome").value.trim(), descricao: m.querySelector("#e-desc").value.trim() }));
+  m.querySelector("#e-cat").onchange = foto.repintar;
+  m.querySelector("#e-nome").addEventListener("input", foto.repintar);
+  m.querySelector("#e-nome").focus();
+  m.querySelector("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const erro = m.querySelector(".erro"), b = m.querySelector('[type="submit"]');
+    const preco = lerValor(m.querySelector("#e-preco").value);
+    if (Number.isNaN(preco)) return erro.textContent = "Preço inválido.";
+    b.disabled = true; erro.textContent = "";
+    try {
+      const corpo = { acao: "salvarItem", id: item?.id, nome: m.querySelector("#e-nome").value, categoria: m.querySelector("#e-cat").value,
+        quantidade: Number(m.querySelector("#e-qtd").value), preco, link: m.querySelector("#e-link").value.trim(),
+        descricao: m.querySelector("#e-desc").value, imagem: foto.valor() };
+      const r = await api("POST", corpo);
+      fechar(); await carregar(); avisar(item ? "Presente atualizado ✓" : "Presente adicionado ✓");
+      // ficou sem foto (e não foi removida de propósito)? busca uma sozinho no Google
+      const salvo = dados.itens.find(x => x.id === r.id);
+      if (salvo && !salvo.imagem && corpo.imagem !== "") {
+        primeiraFoto(termoDoItem(salvo)).then(img => salvarFotoDoItem(salvo, img)).then(() => { carregar(); avisar(`Foto de “${salvo.nome}” encontrada ✦`); }).catch(() => {});
+      }
+    } catch (err) { erro.textContent = err.message; b.disabled = false; }
+  });
+}
+
+function editarCota(cota) {
+  const atualIcone = cota?.icone || "aviao";
+  const { m, fechar } = abrirModal(`
+    <h2>${cota ? "Editar cota" : "Nova cota"}</h2>
+    <form class="form" novalidate>
+      <div><label for="e-nome">Nome</label><input id="e-nome" maxlength="80" value="${esc(cota?.nome || "")}" placeholder="Ex.: Passagens da lua de mel"></div>
+      <div><label for="e-desc">Descrição <small>(opcional)</small></label><textarea id="e-desc" maxlength="200">${esc(cota?.descricao || "")}</textarea></div>
+      <div class="dupla">
+        <div><label for="e-valor">Valor de 1 cota</label><input id="e-valor" inputmode="decimal" placeholder="150" value="${cota ? String(cota.valor).replace(".", ",") : ""}"></div>
+        <div><label for="e-meta">Meta <small>(opcional)</small></label><input id="e-meta" inputmode="decimal" placeholder="3000" value="${cota?.meta != null ? String(cota.meta).replace(".", ",") : ""}"></div>
+      </div>
+      <fieldset><legend>Ícone</legend><div class="icones">${Object.keys(ROTULOS_ICONES).map(k => `
+        <label><input type="radio" name="icone" value="${k}" ${k === atualIcone ? "checked" : ""}><span>${icone(k)}${ROTULOS_ICONES[k]}</span></label>`).join("")}</div></fieldset>
+      ${htmlFoto(true)}
+      <p class="erro" style="margin:0"></p>
+      <div class="modal-botoes"><button class="btn claro" type="button" data-fechar>Cancelar</button><button class="btn" type="submit">Salvar</button></div>
+    </form>`);
+  const iconeSel = () => m.querySelector('[name="icone"]:checked')?.value || "presente";
+  const foto = campoFoto(m, cota?.imagem || "", true, iconeSel);
+  m.querySelectorAll('[name="icone"]').forEach(r => r.onchange = foto.repintar);
+  m.querySelector("#e-nome").focus();
+  m.querySelector("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const erro = m.querySelector(".erro"), b = m.querySelector('[type="submit"]');
+    const valor = lerValor(m.querySelector("#e-valor").value), meta = lerValor(m.querySelector("#e-meta").value);
+    if (!(valor > 0)) return erro.textContent = "Informe o valor de uma cota.";
+    if (Number.isNaN(meta)) return erro.textContent = "Meta inválida.";
+    b.disabled = true; erro.textContent = "";
+    try {
+      await api("POST", { acao: "salvarCota", id: cota?.id, nome: m.querySelector("#e-nome").value, descricao: m.querySelector("#e-desc").value,
+        valor, meta, icone: iconeSel(), imagem: foto.valor() });
+      fechar(); await carregar(); avisar(cota ? "Cota atualizada ✓" : "Cota adicionada ✓");
+    } catch (err) { erro.textContent = err.message; b.disabled = false; }
+  });
+}
+
+/* ===== Pix e WhatsApp ===== */
+const mascaraTel = v => { let d = String(v).replace(/\D/g, ""); if (d.length > 11 && d.startsWith("55")) d = d.slice(2); d = d.slice(0, 11);
+  return d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d; };
+function preencherConfig() {
+  const c = dados.config;
+  $("c-tipo").value = c.pixTipo || ""; $("c-chave").value = c.pixTipo === "telefone" ? mascaraTel(c.pixChave) : c.pixChave || "";
+  $("c-nome").value = c.pixNome || ""; $("c-cidade").value = c.pixCidade || "";
+  $("c-zap").value = c.whatsapp ? mascaraTel(c.whatsapp) : ""; $("c-entrega").value = c.textoEntrega || ""; $("c-mostrar").checked = c.mostrarArrecadado !== false; $("c-pix-itens").checked = c.pixNosItens !== false;
+  $("c-erro").textContent = ""; $("qr-teste").hidden = true;
+}
+$("c-zap").addEventListener("input", e => e.target.value = mascaraTel(e.target.value));
+const lerConfigForm = () => ({ pixTipo: $("c-tipo").value, pixChave: $("c-chave").value, pixNome: $("c-nome").value, pixCidade: $("c-cidade").value,
+  whatsapp: $("c-zap").value, textoEntrega: $("c-entrega").value, mostrarArrecadado: $("c-mostrar").checked, pixNosItens: $("c-pix-itens").checked });
+$("form-config").addEventListener("submit", async e => {
+  e.preventDefault(); const b = $("c-salvar"); b.disabled = true; $("c-erro").textContent = "";
+  try { await api("POST", { acao: "salvarConfig", ...lerConfigForm() }); await carregar(); avisar("Pix e WhatsApp salvos ✓"); }
+  catch (err) { $("c-erro").textContent = err.message; }
+  finally { b.disabled = false; }
+});
+/* ===== Ler o QR code Pix dos noivos ===== */
+const JSQR_LIB = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js";
+// lê os campos do código Pix (formato EMV: id de 2 dígitos + tamanho de 2 dígitos + valor)
+function lerCampos(txt) {
+  const m = {}; let i = 0;
+  while (i + 4 <= txt.length) {
+    const id = txt.slice(i, i + 2), n = Number(txt.slice(i + 2, i + 4));
+    if (!/^\d{2}$/.test(id) || Number.isNaN(n)) break;
+    m[id] = txt.slice(i + 4, i + 4 + n); i += 4 + n;
+  }
+  return m;
+}
+function interpretarPix(txt) {
+  txt = String(txt || "").replace(/[\r\n\t]+/g, "").trim();   // só quebras de linha: o nome do recebedor tem espaços que contam no tamanho
+  if (!/^000201/.test(txt)) throw new Error("Isso não parece um código Pix. Ele começa com 000201.");
+  const c = lerCampos(txt);
+  let conta = null;
+  for (let n = 26; n <= 51; n++) { const sub = c[String(n)]; if (sub) { const s = lerCampos(sub); if (/br\.gov\.bcb\.pix/i.test(s["00"] || "")) { conta = s; break; } } }
+  if (!conta) throw new Error("Não achei uma chave Pix nesse código.");
+  if (!conta["01"]) throw new Error("Esse QR é de uma cobrança única (dinâmico) e não traz a chave. Use o QR code fixo da sua chave Pix, ou digite a chave aqui embaixo.");
+  const chave = conta["01"].trim();
+  const tipo = /@/.test(chave) ? "email" : /^\+55\d{10,11}$/.test(chave) ? "telefone" : /^[0-9a-f-]{36}$/i.test(chave) ? "aleatoria"
+    : /^\d{14}$/.test(chave) ? "cnpj" : /^\d{11}$/.test(chave) ? "cpf" : "";
+  return { chave, tipo, nome: (c["59"] || "").trim(), cidade: (c["60"] || "").trim() };
+}
+function aplicarPixLido(txt) {
+  const info = $("qr-lido");
+  try {
+    const p = interpretarPix(txt);
+    $("c-tipo").value = p.tipo; $("c-chave").value = p.tipo === "telefone" ? mascaraTel(p.chave.replace(/^\+55/, "")) : p.chave;
+    if (p.nome) $("c-nome").value = p.nome; if (p.cidade) $("c-cidade").value = p.cidade;
+    info.hidden = false; info.innerHTML = `✓ QR code lido: chave <b>${esc(p.chave)}</b>${p.nome ? `, em nome de <b>${esc(p.nome)}</b>` : ""}${p.cidade ? `, ${esc(p.cidade)}` : ""}. Confira e toque em <b>Salvar</b>.`;
+    $("c-erro").textContent = "";
+  } catch (e) { info.hidden = false; info.textContent = e.message; }
+}
+$("qr-colar").addEventListener("input", e => { if (e.target.value.trim().length > 30) aplicarPixLido(e.target.value); });
+$("qr-arquivo").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const info = $("qr-lido"); info.hidden = false; info.textContent = "Lendo o QR code…";
+  try {
+    if (!window.jsQR) await carregarScript(JSQR_LIB);
+    const img = await new Promise((ok, falha) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => falha(new Error("Não foi possível abrir essa imagem.")); i.src = URL.createObjectURL(f); });
+    let achou = null;
+    for (const lado of [1400, 900, 600]) {     // tenta em alguns tamanhos (prints muito grandes ou pequenos)
+      const k = Math.min(1, lado / Math.max(img.width, img.height));
+      const cv = document.createElement("canvas"); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      const ctx = cv.getContext("2d"); ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      const px = ctx.getImageData(0, 0, cv.width, cv.height);
+      achou = jsQR(px.data, cv.width, cv.height, { inversionAttempts: "attemptBoth" });
+      if (achou) break;
+    }
+    if (!achou) throw new Error("Não encontrei um QR code nessa imagem. Tente um print mais nítido, só com o QR, ou cole o Pix copia e cola.");
+    $("qr-colar").value = achou.data;
+    aplicarPixLido(achou.data);
+  } catch (err) { info.textContent = err.message; }
+});
+
+$("testar-pix").onclick = async () => {
+  const c = dados.config;
+  if (!c.pixChave) return $("c-erro").textContent = "Salve uma chave Pix primeiro.";
+  const codigo = PixAP.gerar({ chave: c.pixChave, nome: c.pixNome, cidade: c.pixCidade, valor: 1, txid: "APTESTE" });
+  $("qr-codigo").value = codigo; $("qr-teste").hidden = false;
+  try {
+    if (!window.qrcode) await carregarScript(QR_LIB);
+    const q = qrcode(0, "M"); q.addData(codigo); q.make(); $("qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  } catch { $("qr").innerHTML = ""; }
+};
+
+/* ===== Lista de agradecimentos (Excel com o logo) ===== */
+function carregarScript(src) {
+  return new Promise((ok, falha) => {
+    const s = document.createElement("script"); s.src = src; s.onload = ok;
+    s.onerror = () => falha(new Error("Não foi possível carregar. Verifique a internet.")); document.head.appendChild(s);
+  });
+}
+async function logoBase64() {
+  try {
+    const r = await fetch("logo-ap.png"); if (!r.ok) return null;
+    const b = new Uint8Array(await r.arrayBuffer()); let s = "";
+    for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
+    return btoa(s);
+  } catch { return null; }
+}
+const horaLocal = d => { const t = new Date(d); return new Date(t.getTime() - t.getTimezoneOffset() * 60000); };
+
+async function gerarAgradecimentos() {
+  const OLIVA = "FF4A5A2A", CREME = "FFF7F2E4", ROSA = "FFF8F6EA", LINHA = "FFDCD3AE";
+  const linhas = [
+    ...dados.itens.flatMap(i => i.reservas.map(r => ({ nome: r.nome, presente: i.nome, tipo: r.pix ? "Presente em Pix" : "Presente", valor: r.pix ? r.pix.valor : i.preco, recado: r.recado, data: r.criadoEm, status: r.pix ? "código " + r.pix.codigo + (r.pix.status === "recebido" ? " · pago ✓" : "") + (r.pix.comprovante_id ? " · comprovante ✓" : " · sem comprovante") : "" }))),
+    ...dados.cotas.flatMap(c => c.contribuicoes.map(x => ({ nome: x.nome, presente: c.nome, tipo: "Pix · " + x.codigo, valor: x.valor, recado: x.recado, data: x.criadoEm, status: (x.status === "recebido" ? "Conferido" : "A conferir") + (x.comprovante_id ? " · comprovante ✓" : "") }))),
+  ].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR", { sensitivity: "base" }));
+
+  const wb = new ExcelJS.Workbook(); wb.creator = "Alvaro & Priscila"; wb.created = new Date();
+  const logo = await logoBase64(); const idLogo = logo ? wb.addImage({ base64: logo, extension: "png" }) : null;
+  const borda = { style: "thin", color: { argb: LINHA } }, bordas = { top: borda, left: borda, bottom: borda, right: borda };
+  const ws = wb.addWorksheet("Agradecimentos", { properties: { tabColor: { argb: OLIVA } } });
+  const larg = [6, 26, 34, 26, 14, 40, 13, 14];
+  ws.columns = larg.map(w => ({ width: w }));
+  for (let r = 1; r <= 9; r++) { ws.mergeCells(`A${r}:H${r}`); ws.getRow(r).getCell(1).alignment = { horizontal: "center", vertical: "middle" }; }
+  [1, 2, 3, 4, 5].forEach(r => ws.getRow(r).height = 17.5);
+  if (idLogo != null) {
+    const px = larg.map(w => Math.round(w * 7 + 5)), total = px.reduce((s, v) => s + v, 0);
+    let alvo = (total - 80) / 2, col = 0; while (col < px.length - 1 && alvo > px[col]) { alvo -= px[col]; col++; }
+    ws.addImage(idLogo, { tl: { col: col + alvo / px[col], row: 0.2 }, ext: { width: 80, height: 100 }, editAs: "oneCell" });
+  }
+  const txt = (cel, v, f, h) => { const c = ws.getCell(cel); c.value = v; c.font = { name: "Georgia", color: { argb: OLIVA }, ...f }; if (h) ws.getRow(+cel.slice(1)).height = h; };
+  txt("A6", "Alvaro & Priscila", { size: 24, italic: true }, 34);
+  txt("A7", "Lista de agradecimentos", { size: 12, bold: true }, 20);
+  txt("A8", "13/02/2027  ·  Obrigado por fazerem parte do nosso começo ♡", { size: 10.5, color: { argb: "FF6B7B3A" } });
+  const soma = linhas.filter(l => l.tipo.startsWith("Pix")).reduce((s, l) => s + (l.valor || 0), 0);
+  txt("A9", `${linhas.length} presentes · ${reais(soma)} em Pix`, { size: 10, italic: true, color: { argb: "FF6B7B3A" } }, 18);
+  ws.getRow(10).height = 8;
+  const t = ws.getRow(11); t.values = ["Nº", "Convidado", "Presente", "Tipo", "Valor", "Recado", "Data", "Agradecido"]; t.height = 24;
+  t.eachCell(c => { c.font = { name: "Georgia", size: 11, bold: true, color: { argb: CREME } }; c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: OLIVA } }; c.alignment = { horizontal: "center", vertical: "middle" }; c.border = bordas; });
+  linhas.forEach((l, i) => {
+    const r = ws.getRow(12 + i);
+    r.values = [i + 1, l.nome, l.presente, l.tipo + (l.status ? ` (${l.status})` : ""), l.valor ?? "", l.recado || "", horaLocal(l.data), "☐"];
+    r.eachCell({ includeEmpty: true }, (c, k) => {
+      c.border = bordas; c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: i % 2 ? ROSA : "FFFFFFFF" } };
+      c.font = { name: "Georgia", size: 10.5, color: { argb: "FF2E3818" } };
+      c.alignment = { vertical: "top", wrapText: k === 3 || k === 6, horizontal: k === 1 || k === 8 ? "center" : "left" };
+    });
+    r.getCell(2).font = { name: "Georgia", size: 11, bold: true, color: { argb: "FF2E3818" } };
+    r.getCell(5).numFmt = '"R$" #,##0.00'; r.getCell(7).numFmt = "dd/mm/yyyy";
+    r.getCell(8).font = { name: "Segoe UI Symbol", size: 14, color: { argb: OLIVA } };
+  });
+  if (!linhas.length) { ws.mergeCells("A12:H12"); ws.getCell("A12").value = "Nenhum presente registrado ainda."; ws.getCell("A12").alignment = { horizontal: "center" }; }
+  ws.pageSetup = { paperSize: 9, orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true, printTitlesRow: "11:11",
+    margins: { left: .4, right: .4, top: .5, bottom: .6, header: .2, footer: .3 } };
+  ws.headerFooter.oddFooter = '&L&"Georgia,Italic"&9Alvaro && Priscila · 13/02/2027&R&"Georgia"&9Página &P de &N';
+  ws.views = [{ state: "frozen", ySplit: 11, showGridLines: false }];
+
+  const buf = await wb.xlsx.writeBuffer();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+  a.download = "agradecimentos-alvaro-priscila.xlsx"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$("agradecimentos").onclick = async () => {
+  const b = $("agradecimentos"), t = b.textContent; b.disabled = true; b.textContent = "Gerando…";
+  try { if (!window.ExcelJS) await carregarScript(CDN_EXCELJS); await gerarAgradecimentos(); avisar("Lista de agradecimentos baixada ✓"); }
+  catch (e) { avisar(e.message); } finally { b.disabled = false; b.textContent = t; }
+};
+
+if (senha) carregar();
+</script>
+<script>
+document.getElementById("botao-tema").addEventListener("click", () => {
+  const claro = document.documentElement.dataset.tema !== "claro";
+  if (claro) document.documentElement.dataset.tema = "claro"; else delete document.documentElement.dataset.tema;
+  try { localStorage.setItem("estrelas-tema", claro ? "claro" : "escuro"); } catch (e) {}
+});
+</script>
+<script>if (/[?&]demo/.test(location.search) || location.protocol === "file:") document.getElementById("link-conf").href = "painel.html?demo=1";</script>
+</body>
+</html>

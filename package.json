@@ -1,0 +1,10 @@
+{
+  "name": "convite-final-alvaro-priscila",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Convite de casamento Alvaro & Priscila — confirmação de presença com link por convidado",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "mongodb": "^6.10.0"
+  }
+}

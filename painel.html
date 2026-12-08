@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#C7C19F">
+<title>Painel dos noivos — Alvaro & Priscila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+  /* mesmo tema do convite: claro por padrão, escuro se escolhido */
+  try { if (localStorage.getItem("estrelas-tema") !== "escuro") document.documentElement.dataset.tema = "claro"; }
+  catch (e) { document.documentElement.dataset.tema = "claro"; }
+</script>
+<style>
+:root {
+  --ceu-alto: #12170C;
+  --ceu-meio: #26301A;
+  --ceu-baixo: #4D5A2E;
+  --folha: #7E8A4A;
+  --azeitona: #5E6B2E;
+  --ouro: #E6D29E;
+  --ouro-vivo: #F2E3B4;
+  --prata: #EEF0DA;
+  --texto: #F6F3E4;
+  --suave: #C9CDAF;
+  --brilho: 233,212,163;      /* brilhos, bordas e sombras douradas */
+  --luz: 255,236,190;
+  --suave-rgb: 201,205,175;
+  --destaque: #FFF4D6;
+  --noite: #060803;
+  --painel: rgba(18,23,12,.45);
+  --botao-fundo: rgba(18,23,12,.25);
+  --campo-fundo: rgba(10,13,6,.45);
+  --aviso-fundo: rgba(30,38,20,.95);
+  --veu: rgba(8,10,5,.78);
+  --caixa: linear-gradient(180deg, #222B16, #343F22);
+  --sombra: rgba(0,0,0,.45);
+  --erro: #F2C4B8;
+}
+/* ===== v1.5: tema claro (amanhecer no olival) ===== */
+html[data-tema="claro"] {
+  --ceu-alto: #C7C19F;
+  --ceu-meio: #AEAF87;
+  --ceu-baixo: #8C9762;
+  --ouro: #6B501C;
+  --ouro-vivo: #9C7B3C;
+  --prata: #5E6B2E;
+  --texto: #1F2712;
+  --suave: #3E4729;
+  --brilho: 120,92,34;
+  --luz: 201,168,92;
+  --suave-rgb: 92,104,68;
+  --destaque: #5E4618;
+  --noite: #C7C19F;
+  --painel: rgba(232,227,200,.6);
+  --botao-fundo: rgba(232,227,200,.38);
+  --campo-fundo: rgba(240,236,214,.75);
+  --aviso-fundo: rgba(222,217,190,.97);
+  --veu: rgba(60,66,40,.45);
+  --caixa: linear-gradient(180deg, #DDD8BC, #C3BF9C);
+  --sombra: rgba(60,66,40,.22);
+  --erro: #A0442C;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { background: var(--ceu-alto); }
+body {
+  font-variant-numeric: lining-nums;
+  min-height: 100vh; color: var(--texto); font-family: "Manrope", Arial, sans-serif; -webkit-font-smoothing: antialiased;
+  background: linear-gradient(180deg, var(--ceu-alto) 0%, var(--ceu-meio) 55%, var(--ceu-baixo) 100%) fixed;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* céu: pontinhos dourados fixos (CSS puro, sem animação pesada) */
+.ceu { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, rgba(var(--luz),.9), transparent 60%),
+    radial-gradient(1px 1px at 78% 12%, rgba(var(--luz),.8), transparent 60%),
+    radial-gradient(1.4px 1.4px at 42% 34%, rgba(var(--luz),.7), transparent 60%),
+    radial-gradient(1px 1px at 88% 46%, rgba(var(--luz),.8), transparent 60%),
+    radial-gradient(1.2px 1.2px at 22% 62%, rgba(var(--luz),.7), transparent 60%),
+    radial-gradient(1px 1px at 64% 74%, rgba(var(--luz),.8), transparent 60%),
+    radial-gradient(1.3px 1.3px at 8% 88%, rgba(var(--luz),.6), transparent 60%),
+    radial-gradient(1px 1px at 92% 90%, rgba(var(--luz),.7), transparent 60%); }
+
+.pagina { position: relative; z-index: 1; width: min(100%, 760px); margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 16px 60px; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; }
+.redondo { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; color: var(--ouro); background: var(--painel); border: 1px solid rgba(var(--brilho),.35); border-radius: 50%; }
+.redondo svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.redondo .ico-lua { display: none; }
+html[data-tema="claro"] .redondo .ico-sol { display: none; }
+html[data-tema="claro"] .redondo .ico-lua { display: block; }
+.sair { padding: 10px 16px; color: var(--ouro); background: var(--botao-fundo); border: 1px solid rgba(var(--brilho),.4); border-radius: 999px; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; }
+
+.cabeca { margin: 10px 0 22px; text-align: center; }
+.nav-painel { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+.nav-painel a { padding: 8px 16px; font: 600 .7rem/1 "Manrope", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ouro); text-decoration: none; border: 1px solid rgba(var(--brilho), .35); border-radius: 999px; }
+.nav-painel a[aria-current="page"] { color: var(--ceu-alto); background: var(--ouro); border-color: var(--ouro); }
+.cabeca .sobre { font: 500 .64rem/1 "Manrope", sans-serif; letter-spacing: .36em; text-transform: uppercase; color: var(--ouro); }
+.cabeca h1 { margin-top: 8px; font: 400 clamp(3.2rem, 15vw, 4.6rem)/.95 "Italianno", cursive; font-weight: 400; color: var(--texto); }
+.cabeca h1 .e { font: italic 400 .4em "Cormorant Garamond", serif; color: var(--ouro); margin: 0 .3em; vertical-align: .3em; }
+.cabeca .demo { display: inline-block; margin-top: 10px; padding: 5px 12px; border: 1px dashed rgba(var(--brilho),.6); border-radius: 999px; color: var(--ouro); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; }
+
+/* cartões e painéis */
+.painel { background: var(--painel); border: 1px solid rgba(var(--brilho),.25); border-radius: 20px; padding: 18px; box-shadow: 0 10px 30px var(--sombra); }
+.login { max-width: 380px; margin: 30px auto 0; text-align: center; }
+.login p { font: italic 400 1.15rem/1.4 "Cormorant Garamond", serif; color: var(--suave); margin-bottom: 14px; }
+
+.campo { display: block; text-align: left; margin-top: 12px; }
+.campo > span { display: block; margin-bottom: 6px; font: 500 .6rem/1.3 "Manrope", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--suave); }
+.campo em { font-style: normal; text-transform: none; letter-spacing: .04em; opacity: .7; }
+input[type=text], input[type=password], input[type=tel], input[type=search], input[type=number], textarea, select {
+  width: 100%; padding: 11px 14px; color: var(--texto); background: var(--campo-fundo);
+  border: 1px solid rgba(var(--brilho),.28); border-radius: 12px; font: 400 1.05rem/1.35 "Cormorant Garamond", serif; resize: vertical; }
+input::placeholder, textarea::placeholder { color: rgba(var(--suave-rgb),.55); font-style: italic; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--ouro); box-shadow: 0 0 0 3px rgba(var(--brilho),.15); }
+.linha { display: grid; grid-template-columns: 1fr 110px; gap: 10px; }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px;
+  color: var(--ouro); background: var(--botao-fundo); border: 1px solid rgba(var(--brilho),.5); border-radius: 999px;
+  font: 500 .7rem/1 "Manrope", sans-serif; letter-spacing: .14em; text-transform: uppercase; transition: transform .2s ease, background .3s ease; }
+.botao:active { transform: scale(.97); }
+.botao.principal { color: var(--ceu-alto); background: linear-gradient(180deg, var(--ouro-vivo), var(--ouro)); border-color: var(--ouro); }
+html[data-tema="claro"] .botao.principal { color: #FCFAF0; }
+.botao.cheio { width: 100%; margin-top: 16px; }
+.botao[disabled] { opacity: .55; pointer-events: none; }
+.botao svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.erro { min-height: 1.2em; margin-top: 10px; color: var(--erro); font-size: .85rem; text-align: center; }
+
+/* totais */
+.totais { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+.total { padding: 14px 4px 12px; text-align: center; background: var(--painel); border: 1px solid rgba(var(--brilho),.22); border-radius: 16px; }
+.total b { display: block; font: 400 2rem/1 "Cormorant Garamond", serif; font-variant-numeric: lining-nums; color: var(--ouro); }
+.total span { display: block; margin-top: 6px; font-size: .52rem; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
+@media (max-width: 520px) { .totais { grid-template-columns: repeat(6, 1fr); } .total { grid-column: span 2; } .total:nth-child(n+4) { grid-column: span 3; } }
+
+/* abas */
+.abas { display: flex; gap: 6px; padding: 5px; margin-bottom: 14px; background: var(--painel); border: 1px solid rgba(var(--brilho),.22); border-radius: 999px; }
+.abas button { flex: 1; padding: 11px 8px; background: none; border: 0; border-radius: 999px; color: var(--suave); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; }
+.abas button[aria-selected="true"] { color: var(--ceu-alto); background: linear-gradient(180deg, var(--ouro-vivo), var(--ouro)); }
+html[data-tema="claro"] .abas button[aria-selected="true"] { color: #FCFAF0; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.acoes .botao { flex: 1 1 auto; }
+.novo { margin-bottom: 14px; }
+.novo h2, .modal h2 { font: 500 1.35rem/1.2 "Cormorant Garamond", serif; text-align: center; }
+.ajuda { margin-top: 6px; font: italic 400 .98rem/1.4 "Cormorant Garamond", serif; color: var(--suave); text-align: center; }
+.ajuda code { font: 500 .8rem "Manrope", sans-serif; font-style: normal; color: var(--ouro); }
+
+.busca { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.busca input { flex: 1 1 200px; }
+.filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+.filtros button { padding: 9px 12px; color: var(--suave); background: var(--botao-fundo); border: 1px solid rgba(var(--brilho),.3); border-radius: 999px; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; }
+.filtros button[aria-pressed="true"] { color: var(--ouro); border-color: var(--ouro); background: var(--painel); }
+
+/* lista de convites */
+.lista { display: grid; gap: 10px; list-style: none; }
+.convite { position: relative; padding: 16px 16px 14px; background: var(--painel); border: 1px solid rgba(var(--brilho),.22); border-radius: 18px;
+  animation: entra .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 35ms); }
+@keyframes entra { from { opacity: 0; transform: translateY(10px); } }
+.convite-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.convite h3 { font: 500 1.3rem/1.2 "Cormorant Garamond", serif; }
+.convite .meta { margin-top: 4px; font-size: .74rem; color: var(--suave); }
+.selo { flex: none; padding: 6px 11px; border-radius: 999px; font-size: .6rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; border: 1px solid; }
+.selo.aguardando { color: var(--suave); border-color: rgba(var(--suave-rgb),.5); }
+.selo.sim { color: var(--ceu-alto); background: var(--ouro); border-color: var(--ouro); }
+html[data-tema="claro"] .selo.sim { color: #FCFAF0; }
+.selo.nao { color: var(--erro); border-color: currentColor; }
+.convite .quem { margin-top: 10px; font: 400 1.05rem/1.45 "Cormorant Garamond", serif; }
+.convite .quem b { font-family: "Manrope", sans-serif; font-size: .58rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ouro); margin-right: 6px; }
+.convite .recado-mini { margin-top: 6px; font: italic 400 1rem/1.4 "Cormorant Garamond", serif; color: var(--suave); }
+.convite .link { margin-top: 10px; padding: 8px 12px; font-size: .72rem; color: var(--suave); background: var(--campo-fundo); border-radius: 10px; word-break: break-all; user-select: all; }
+.convite .link b { color: var(--ouro); letter-spacing: .08em; }
+.convite-botoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.convite-botoes .botao { min-height: 38px; padding: 8px 13px; font-size: .6rem; flex: 1 1 auto; }
+.convite-botoes .botao.zap { flex: 0 0 auto; width: 46px; min-height: 38px; padding: 0; color: #FFFFFF; background: #25D366; border-color: #25D366; border-radius: 50%; }
+.convite-botoes .botao.zap .ico-zap { width: 22px; height: 22px; fill: currentColor; stroke: none; }
+.convite-botoes .botao.lembrar { flex: 1 1 100%; color: var(--ouro); border-style: dashed; }
+.convite-botoes .botao.lembrar svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.lembrado { margin-top: 6px; font: 500 .6rem/1.3 "Manrope", sans-serif; letter-spacing: .08em; color: var(--suave); }
+.faixa-lembrete { display: grid; gap: 10px; margin: 0 0 14px; padding: 14px 16px; text-align: center; background: var(--painel); border: 1px solid rgba(var(--brilho), .3); border-radius: 18px; }
+.faixa-lembrete p { font: 500 1.02rem/1.35 "Cormorant Garamond", serif; color: var(--texto); }
+.faixa-lembrete.urgente { border-color: var(--ouro); }
+.faixa-lembrete .faixa-feito { font-size: .95rem; font-style: italic; color: var(--suave); }
+@media print { .faixa-lembrete { display: none !important; } }
+.vazio { padding: 34px 10px; text-align: center; font: italic 400 1.15rem/1.4 "Cormorant Garamond", serif; color: var(--suave); }
+
+/* mural de recados */
+.mural { columns: 2 240px; column-gap: 12px; }
+.recado { break-inside: avoid; margin-bottom: 12px; padding: 22px 18px 16px; text-align: center; background: var(--painel); border: 1px solid rgba(var(--brilho),.25); border-radius: 18px;
+  animation: entra .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 50ms); }
+.recado svg { width: 18px; height: 18px; fill: var(--ouro); }
+.recado p { margin-top: 10px; font: italic 400 1.2rem/1.45 "Cormorant Garamond", serif; }
+.recado .de { margin-top: 12px; font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ouro); }
+.recado .quando { margin-top: 3px; font-size: .68rem; color: var(--suave); }
+
+/* janela de edição */
+.camada { position: fixed; inset: 0; z-index: 50; display: grid; place-items: start center; overflow-y: auto; padding: 24px 14px; background: var(--veu); }
+.modal { width: min(100%, 460px); margin: auto; padding: 22px 20px; background: var(--caixa); border: 1px solid rgba(var(--brilho),.35); border-radius: 22px; box-shadow: 0 20px 60px var(--sombra);
+  animation: sobe .4s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes sobe { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.modal h3 { margin: 22px 0 2px; padding-top: 16px; border-top: 1px solid rgba(var(--brilho),.25); font: 500 .62rem/1 "Manrope", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--ouro); text-align: center; }
+.escolha { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; border: 0; }
+.escolha label { position: relative; }
+.escolha input { position: absolute; opacity: 0; }
+.escolha span { display: block; padding: 11px; text-align: center; border: 1px solid rgba(var(--brilho),.35); border-radius: 12px; font: italic 400 1.02rem "Cormorant Garamond", serif; color: var(--suave); }
+.escolha input:checked + span { color: var(--ceu-alto); background: var(--ouro); border-color: var(--ouro); }
+html[data-tema="claro"] .escolha input:checked + span { color: #FCFAF0; }
+.escolha input:focus-visible + span { outline: 2px solid var(--texto); }
+.modal .fileira { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.modal .fileira .botao { flex: 1 1 auto; }
+.botao.perigo { color: var(--erro); border-color: currentColor; }
+
+.aviso { position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); z-index: 80; max-width: calc(100% - 32px); padding: 12px 20px;
+  color: var(--texto); background: var(--aviso-fundo); border: 1px solid rgba(var(--brilho),.4); border-radius: 999px; font-size: .85rem; text-align: center;
+  box-shadow: 0 10px 30px var(--sombra); opacity: 0; transform: translate(-50%, 14px); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
+.aviso.mostra { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) { .convite, .recado, .modal { animation: none; } }
+
+/* impressão do mural */
+@media print {
+  body { background: #fff !important; color: #222 !important; }
+  .ceu, .topo, .totais, .abas, .acoes, .busca, .aviso, .cabeca .demo { display: none !important; }
+  .pagina { width: 100%; padding: 0; }
+  .cabeca h1 { color: #3d4a1f; }
+  .mural { columns: 2; }
+  .recado { background: #fff; border: 1px solid #c9b47a; box-shadow: none; animation: none; color: #222; }
+  .recado .de { color: #7a5e22; }
+}
+</style>
+</head>
+<body>
+<div class="ceu" aria-hidden="true"></div>
+<div class="pagina">
+  <div class="topo">
+    <button class="redondo" id="botao-tema" type="button" aria-label="Mudar o tema">
+      <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="sair" id="sair" type="button" hidden>Sair</button>
+  </div>
+
+  <header class="cabeca">
+    <p class="sobre">Painel dos noivos</p>
+    <h1>Alvaro<span class="e">&amp;</span>Priscila</h1>
+    <nav class="nav-painel" aria-label="Painel"><a href="painel.html" aria-current="page">Confirmações</a><a href="admin-presentes.html" id="link-presentes">Presentes</a></nav>
+    <p class="demo" id="selo-demo" hidden>Modo demonstração — dados de exemplo</p>
+  </header>
+
+  <!-- entrada -->
+  <form class="painel login" id="login">
+    <p>Digite a senha para ver os convites e as confirmações.</p>
+    <input type="password" id="senha" placeholder="Senha" autocomplete="current-password" required>
+    <button class="botao principal cheio" type="submit">Entrar</button>
+    <p class="erro" id="login-erro" role="alert"></p>
+  </form>
+
+  <!-- painel -->
+  <main id="painel" hidden>
+    <div class="totais">
+      <div class="total"><b id="t-convites">0</b><span>Convites</span></div>
+      <div class="total"><b id="t-convidados">0</b><span>Convidados</span></div>
+      <div class="total"><b id="t-confirmados">0</b><span>Confirmados</span></div>
+      <div class="total"><b id="t-aguardando">0</b><span>Aguardando</span></div>
+      <div class="total"><b id="t-nao">0</b><span>Não vão</span></div>
+    </div>
+
+    <div class="abas" role="tablist">
+      <button type="button" role="tab" id="tab-convites" aria-selected="true" aria-controls="aba-convites">Convites</button>
+      <button type="button" role="tab" id="tab-mural" aria-selected="false" aria-controls="aba-mural">Mural de recados</button>
+    </div>
+
+    <section id="aba-convites" role="tabpanel" aria-labelledby="tab-convites">
+      <div class="acoes">
+        <button class="botao principal" type="button" id="abrir-novo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo convite</button>
+        <button class="botao" type="button" id="abrir-colar"><svg viewBox="0 0 24 24"><path d="M8 4h8v4H8zM6 6H4v15h16V6h-2"/></svg>Colar lista</button>
+        <button class="botao" type="button" id="baixar"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Lista de presença</button>
+        <button class="botao" type="button" id="atualizar" aria-label="Atualizar"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+      </div>
+
+      <form class="painel novo" id="form-novo" hidden>
+        <h2>Novo convite</h2>
+        <p class="ajuda">Uma pessoa ou uma família — cada convite ganha o seu próprio link.<br>O nome é opcional: sem ele, o convite chega sem personalização e quem confirmar escreve os próprios nomes.</p>
+        <div class="linha">
+          <label class="campo"><span>Nome no convite <em>(opcional)</em></span><input type="text" id="n-nome" maxlength="80" placeholder="Ex.: Família Silva"></label>
+          <label class="campo"><span>Até quantos</span><input type="number" id="n-max" min="1" max="20" value="2" inputmode="numeric"></label>
+        </div>
+        <label class="campo"><span>WhatsApp de quem vai receber <em>(opcional)</em></span><input type="tel" id="n-tel" maxlength="16" placeholder="(11) 90000-0000" inputmode="numeric"></label>
+        <p class="ajuda" style="text-align:left;font-size:.92rem">O número não aparece no convite. Ele só serve para o botão “Enviar no WhatsApp” abrir direto a conversa com essa pessoa. Sem ele, o WhatsApp abre e vocês escolhem o contato.</p>
+        <button class="botao principal cheio" type="submit">Criar convite</button>
+        <p class="erro" id="novo-erro" role="alert"></p>
+      </form>
+
+      <form class="painel novo" id="form-colar" hidden>
+        <h2>Colar uma lista</h2>
+        <p class="ajuda">Um convite por linha: <code>Nome; quantas pessoas; WhatsApp</code><br>Nome e WhatsApp são opcionais (ex.: <code>; 2</code>). Dá para copiar direto de uma planilha.</p>
+        <label class="campo"><span>Lista</span><textarea id="c-texto" rows="6" placeholder="Família Silva; 4; 11999998888&#10;Tia Rosa; 2&#10;João Pedro; 1; 11988887777"></textarea></label>
+        <button class="botao principal cheio" type="submit">Criar todos</button>
+        <p class="erro" id="colar-erro" role="alert"></p>
+      </form>
+
+      <div class="busca">
+        <input type="search" id="busca" placeholder="Buscar nome, família ou pessoa…" aria-label="Buscar">
+        <div class="filtros" role="group" aria-label="Filtrar">
+          <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-f="aguardando" aria-pressed="false">Aguardando</button>
+          <button type="button" data-f="sim" aria-pressed="false">Vão</button>
+          <button type="button" data-f="nao" aria-pressed="false">Não vão</button>
+        </div>
+      </div>
+      <div class="faixa-lembrete" id="faixa-lembrete" hidden>
+        <p id="faixa-texto"></p>
+        <button class="botao principal" type="button" id="lembrar-proximo"></button>
+        <p class="faixa-feito" id="faixa-feito" hidden>Todos os pendentes já receberam um lembrete. Use “Lembrar de novo” no cartão, se precisar. ✦</p>
+      </div>
+      <ul class="lista" id="lista"></ul>
+    </section>
+
+    <section id="aba-mural" role="tabpanel" aria-labelledby="tab-mural" hidden>
+      <div class="acoes acoes-mural">
+        <button class="botao" type="button" id="imprimir"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Imprimir recados</button>
+      </div>
+      <div class="mural" id="mural"></div>
+    </section>
+  </main>
+</div>
+
+<!-- edição de um convite (e da resposta dele) -->
+<div class="camada" id="camada-editar" hidden role="dialog" aria-modal="true" aria-labelledby="e-titulo">
+  <div class="modal">
+    <h2 id="e-titulo">Editar convite</h2>
+    <form id="form-editar" novalidate>
+      <div class="linha">
+        <label class="campo"><span>Nome no convite <em>(opcional)</em></span><input type="text" id="e-nome" maxlength="80" placeholder="Sem nome"></label>
+        <label class="campo"><span>Até quantos</span><input type="number" id="e-max" min="1" max="20" inputmode="numeric"></label>
+      </div>
+      <label class="campo"><span>WhatsApp de quem recebe <em>(opcional — só para o botão de envio)</em></span><input type="tel" id="e-tel" maxlength="16" inputmode="numeric" placeholder="(11) 90000-0000"></label>
+      <div class="fileira"><button class="botao principal" type="submit">Salvar convite</button></div>
+    </form>
+
+    <h3>Resposta</h3>
+    <p class="ajuda" id="r-ajuda"></p>
+    <form id="form-resposta" novalidate>
+      <fieldset class="escolha">
+        <legend hidden>Vai?</legend>
+        <label><input type="radio" name="r-vai" value="sim"><span>Vão</span></label>
+        <label><input type="radio" name="r-vai" value="nao"><span>Não vão</span></label>
+      </fieldset>
+      <label class="campo"><span>Quem vai <em>(um nome por linha)</em></span><textarea id="r-nomes" rows="3"></textarea></label>
+      <label class="campo"><span>Recado</span><textarea id="r-recado" rows="2" maxlength="400"></textarea></label>
+      <div class="fileira">
+        <button class="botao principal" type="submit">Salvar resposta</button>
+        <button class="botao perigo" type="button" id="r-apagar">Apagar resposta</button>
+      </div>
+    </form>
+
+    <p class="erro" id="e-erro" role="alert"></p>
+    <div class="fileira">
+      <button class="botao perigo" type="button" id="e-excluir">Excluir convite</button>
+      <button class="botao" type="button" id="e-fechar">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+/* ================== dados do casamento (para a mensagem do WhatsApp) ================== */
+const CASAMENTO = { noivos: "Alvaro & Priscila", data: "13/02/2027", hora: "15h", prazo: "05/02/2027",
+  local: "Chácara Sítio do Paiolzinho — Av. Helmut Hermes Hans Louis Baxmann, 1199, Ferraz de Vasconcelos – SP" };
+
+const $ = id => document.getElementById(id);
+const DEMO = new URLSearchParams(location.search).has("demo") || location.protocol === "file:";
+let senha = "";
+let dados = { totais: {}, lista: [] };
+let filtro = "todos";
+let editando = null;
+
+/* ---------- tema ---------- */
+$("botao-tema").addEventListener("click", () => {
+  const claro = document.documentElement.dataset.tema !== "claro";
+  if (claro) document.documentElement.dataset.tema = "claro"; else delete document.documentElement.dataset.tema;
+  try { localStorage.setItem("estrelas-tema", claro ? "claro" : "escuro"); } catch (e) {}
+});
+
+/* ---------- utilidades ---------- */
+function avisar(texto) {
+  const a = $("aviso");
+  a.textContent = texto;
+  a.classList.add("mostra");
+  clearTimeout(avisar.t);
+  avisar.t = setTimeout(() => a.classList.remove("mostra"), 2800);
+}
+const soDigitos = v => String(v || "").replace(/\D/g, "");
+function formatarTel(v) {
+  const d = soDigitos(v).replace(/^55(?=\d{10,11}$)/, "");
+  if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return d;
+}
+function mascararTel(el) {
+  el.addEventListener("input", () => {
+    const d = soDigitos(el.value).slice(0, 11);
+    el.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+  });
+}
+["n-tel", "e-tel"].forEach(id => mascararTel($(id)));
+const linkDo = codigo => new URL(`./?c=${codigo}`, location.href).href.replace(/painel\.html\/?\?/, "?");
+const dataCurta = d => d ? new Date(d).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + " às " + new Date(d).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "";
+/* convite sem nome: mostra quem respondeu, ou "Convite sem nome" */
+function nomeExibido(c) {
+  if (c.nome) return c.nome;
+  const quem = c.resposta?.nomes?.[0];
+  return quem ? `${quem} (convite sem nome)` : "Convite sem nome";
+}
+const ICONE_SINO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>';
+const ICONE_WHATS = '<svg class="ico-zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>';
+function el(tag, classe, texto) { const e = document.createElement(tag); if (classe) e.className = classe; if (texto != null) e.textContent = texto; return e; }
+
+/* ---------- servidor (ou demonstração) ---------- */
+const demo = {
+  lista: [
+    { codigo: "K7M2QX9A", nome: "Família Silva", maxPessoas: 4, telefone: "11999998888", resposta: { vai: "sim", pessoas: 3, nomes: ["Ana Silva", "Bruno Silva", "Carla Silva"], recado: "Que Deus abençoe essa união! Estaremos lá com muita alegria.", atualizadoEm: "2026-12-10T19:20:00Z" } },
+    { codigo: "P4WZ8HRT", nome: "Tia Rosa e Tio Zé", maxPessoas: 2, telefone: "11988887777", resposta: null },
+    { codigo: "N3CV6YBE", nome: "João Pedro", maxPessoas: 1, telefone: "", resposta: { vai: "nao", pessoas: 0, nomes: ["João Pedro"], recado: "Infelizmente estarei viajando, mas desejo toda a felicidade do mundo a vocês!", atualizadoEm: "2026-12-12T13:05:00Z" } },
+    { codigo: "G9KQ2MXD", nome: "Família Oliveira", maxPessoas: 5, telefone: "11977776666", resposta: { vai: "sim", pessoas: 5, nomes: ["Marcos Oliveira", "Júlia Oliveira", "Pedro Oliveira", "Lia Oliveira", "Dona Neide"], recado: "", atualizadoEm: "2026-12-14T21:40:00Z" } },
+    { codigo: "T6HB3NWS", nome: "Amigos do trabalho", maxPessoas: 3, telefone: "", lembradoEm: "2026-12-05T19:30:00Z", lembretes: 1, resposta: null },
+    { codigo: "R8DF4JXQ", nome: "", maxPessoas: 2, telefone: "", resposta: { vai: "sim", pessoas: 2, nomes: ["Renata Costa", "Diego Costa"], recado: "Mal podemos esperar!", atualizadoEm: "2026-12-15T10:10:00Z" } },
+  ],
+};
+function totaisDe(lista) {
+  const vao = lista.filter(c => c.resposta?.vai === "sim");
+  return { convites: lista.length, convidados: lista.reduce((s, c) => s + c.maxPessoas, 0), confirmados: vao.reduce((s, c) => s + c.resposta.pessoas, 0),
+           naoVao: lista.filter(c => c.resposta?.vai === "nao").length, aguardando: lista.filter(c => !c.resposta).length };
+}
+async function apiDemo(metodo, corpo) {
+  await new Promise(r => setTimeout(r, 200));
+  const L = demo.lista, achar = c => L.find(x => x.codigo === c);
+  if (metodo === "GET") return { totais: totaisDe(L), lista: JSON.parse(JSON.stringify(L)) };
+  const novoCodigo = () => Array.from({ length: 8 }, () => "ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.random() * 31 | 0]).join("");
+  switch (corpo.acao) {
+    case "criar": { const c = { codigo: novoCodigo(), nome: corpo.nome, maxPessoas: +corpo.maxPessoas, telefone: soDigitos(corpo.telefone), resposta: null }; L.push(c); return { ok: true, codigo: c.codigo }; }
+    case "importar": { let n = 0; corpo.texto.split(/\n/).filter(l => l.trim()).forEach(l => { const [nome, max, tel] = l.split(/[;\t]/); L.push({ codigo: novoCodigo(), nome: nome.trim(), maxPessoas: +max || 1, telefone: soDigitos(tel), resposta: null }); n++; }); return { ok: true, criados: n, erros: [] }; }
+    case "editar": Object.assign(achar(corpo.codigo), { nome: corpo.nome, maxPessoas: +corpo.maxPessoas, telefone: soDigitos(corpo.telefone) }); return { ok: true };
+    case "excluir": L.splice(L.indexOf(achar(corpo.codigo)), 1); return { ok: true };
+    case "editarResposta": achar(corpo.codigo).resposta = { vai: corpo.vai, pessoas: corpo.pessoas, nomes: corpo.nomes, recado: corpo.recado, atualizadoEm: new Date().toISOString() }; return { ok: true };
+    case "apagarResposta": achar(corpo.codigo).resposta = null; return { ok: true };
+    case "lembrete": { const c = achar(corpo.codigo); c.lembradoEm = new Date().toISOString(); c.lembretes = (c.lembretes || 0) + 1; return { ok: true }; }
+  }
+}
+async function api(metodo = "GET", corpo) {
+  if (DEMO) return apiDemo(metodo, corpo);
+  const r = await fetch("/api/painel", {
+    method: metodo, cache: "no-store",
+    headers: { "x-senha": senha, ...(corpo ? { "Content-Type": "application/json" } : {}) },
+    body: corpo ? JSON.stringify(corpo) : undefined,
+  });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { sair(); throw new Error("Senha incorreta."); }
+  if (!r.ok) throw new Error(j.erro || "Não foi possível conectar.");
+  return j;
+}
+
+/* ---------- entrar / sair ---------- */
+async function entrar(s) {
+  senha = s;
+  dados = await api();
+  try { sessionStorage.setItem("painel-senha", s); } catch (e) {}
+  $("login").hidden = true;
+  $("painel").hidden = false;
+  $("sair").hidden = DEMO;
+  desenhar();
+}
+function sair() {
+  senha = "";
+  try { sessionStorage.removeItem("painel-senha"); } catch (e) {}
+  $("painel").hidden = true;
+  $("login").hidden = false;
+  $("sair").hidden = true;
+}
+$("login").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("login-erro").textContent = "";
+  try { await entrar($("senha").value); } catch (err) { $("login-erro").textContent = err.message === "Failed to fetch" ? "Sem conexão com o servidor." : err.message; }
+});
+$("sair").addEventListener("click", sair);
+
+async function recarregar(msg) {
+  dados = await api();
+  desenhar();
+  if (msg) avisar(msg);
+}
+$("atualizar").addEventListener("click", () => recarregar("Lista atualizada ✦").catch(e => avisar(e.message)));
+
+/* ---------- desenhar ---------- */
+function situacao(c) {
+  if (!c.resposta) return { classe: "aguardando", texto: "Aguardando" };
+  if (c.resposta.vai === "sim") return { classe: "sim", texto: `Vão ${c.resposta.pessoas} de ${c.maxPessoas}` };
+  return { classe: "nao", texto: "Não vão" };
+}
+function desenhar() {
+  const t = dados.totais;
+  $("t-convites").textContent = t.convites;
+  $("t-convidados").textContent = t.convidados;
+  $("t-confirmados").textContent = t.confirmados;
+  $("t-aguardando").textContent = t.aguardando;
+  $("t-nao").textContent = t.naoVao;
+  desenharLista();
+  desenharMural();
+}
+
+function desenharLista() {
+  desenharFaixaLembrete();
+  const ul = $("lista");
+  ul.textContent = "";
+  const termo = $("busca").value.trim().toLocaleLowerCase("pt-BR");
+  const itens = dados.lista.filter(c => {
+    const s = situacao(c).classe;
+    if (filtro !== "todos" && s !== filtro) return false;
+    if (!termo) return true;
+    return [nomeExibido(c), ...(c.resposta?.nomes || [])].join(" ").toLocaleLowerCase("pt-BR").includes(termo);
+  });
+  if (!itens.length) {
+    ul.appendChild(el("li", "vazio", dados.lista.length ? "Nenhum convite encontrado." : "Nenhum convite ainda. Toque em “Novo convite” ou “Colar lista” para começar. ✦"));
+    return;
+  }
+  itens.forEach((c, i) => {
+    const li = el("li", "convite"); li.style.setProperty("--i", Math.min(i, 12));
+    const topo = el("div", "convite-topo");
+    const esq = el("div");
+    esq.append(el("h3", "", nomeExibido(c)), el("p", "meta", `${c.maxPessoas === 1 ? "1 pessoa" : `até ${c.maxPessoas} pessoas`}${c.telefone ? " · " + formatarTel(c.telefone) : ""}`));
+    const s = situacao(c);
+    topo.append(esq, el("span", "selo " + s.classe, s.texto));
+    li.append(topo);
+    if (c.resposta?.nomes?.length && c.resposta.vai === "sim") {
+      const q = el("p", "quem"); q.append(el("b", "", "Quem vai"), c.resposta.nomes.join(", ")); li.append(q);
+    }
+    if (c.resposta?.recado) li.append(el("p", "recado-mini", `“${c.resposta.recado}”`));
+    const link = el("p", "link"); link.append(linkDo(c.codigo).replace(c.codigo, ""), el("b", "", c.codigo)); li.append(link);
+    const bts = el("div", "convite-botoes");
+    const copiar = el("button", "botao", "Copiar link"); copiar.type = "button";
+    copiar.addEventListener("click", () => copiarTexto(linkDo(c.codigo), "Link copiado ✦"));
+    const zap = el("button", "botao zap"); zap.type = "button";
+    zap.setAttribute("aria-label", "Enviar no WhatsApp"); zap.title = "Enviar no WhatsApp";
+    zap.innerHTML = ICONE_WHATS;
+    zap.addEventListener("click", () => enviarWhats(c));
+    const ed = el("button", "botao", "Editar"); ed.type = "button";
+    ed.addEventListener("click", () => abrirEdicao(c));
+    bts.append(copiar, zap, ed);
+    if (!c.resposta && Date.now() <= PRAZO_RSVP) {
+      const lem = el("button", "botao lembrar"); lem.type = "button";
+      lem.innerHTML = ICONE_SINO + (c.lembradoEm ? "Lembrar de novo" : "Lembrar");
+      lem.title = "Mandar um lembrete pelo WhatsApp";
+      lem.addEventListener("click", () => lembrar(c));
+      bts.append(lem);
+    }
+    if (c.lembradoEm && !c.resposta) li.append(el("p", "lembrado", `Lembrete enviado em ${dataCurta(c.lembradoEm)}${c.lembretes > 1 ? ` · ${c.lembretes} vezes` : ""}`));
+    li.append(bts);
+    ul.append(li);
+  });
+}
+
+function desenharMural() {
+  const m = $("mural");
+  m.textContent = "";
+  const recados = dados.lista.filter(c => c.resposta?.recado).sort((a, b) => new Date(b.resposta.atualizadoEm) - new Date(a.resposta.atualizadoEm));
+  if (!recados.length) { m.append(el("p", "vazio", "Os recados dos convidados vão aparecer aqui. ✦")); return; }
+  recados.forEach((c, i) => {
+    const r = el("article", "recado"); r.style.setProperty("--i", Math.min(i, 12));
+    r.innerHTML = '<svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -9L1.3 -1.3L9 0L1.3 1.3L0 9L-1.3 1.3L-9 0L-1.3 -1.3Z"/></svg>';
+    r.append(el("p", "", `“${c.resposta.recado}”`), el("p", "de", c.resposta.nomes?.[0] && c.nome && c.resposta.nomes[0] !== c.nome ? `${c.resposta.nomes[0]} · ${c.nome}` : (c.resposta.nomes?.[0] || nomeExibido(c))), el("p", "quando", dataCurta(c.resposta.atualizadoEm)));
+    m.append(r);
+  });
+}
+
+$("busca").addEventListener("input", desenharLista);
+document.querySelectorAll(".filtros button").forEach(b => b.addEventListener("click", () => {
+  filtro = b.dataset.f;
+  document.querySelectorAll(".filtros button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  desenharLista();
+}));
+
+/* ---------- abas ---------- */
+function abrirAba(qual) {
+  ["convites", "mural"].forEach(a => {
+    $("tab-" + a).setAttribute("aria-selected", String(a === qual));
+    $("aba-" + a).hidden = a !== qual;
+  });
+  if (qual === "mural") desenharMural();
+}
+["convites", "mural"].forEach(a => $("tab-" + a).addEventListener("click", () => abrirAba(a)));
+$("imprimir").addEventListener("click", () => print());
+
+/* ---------- copiar / WhatsApp ---------- */
+async function copiarTexto(texto, msg) {
+  try { await navigator.clipboard.writeText(texto); }
+  catch (e) { const t = el("textarea"); t.value = texto; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+  avisar(msg);
+}
+function mensagemConvite(c) {
+  return `Olá${c.nome ? ", " + c.nome : ""}! 💛\n\nCom muita alegria, ${CASAMENTO.noivos} convidam você para o nosso casamento, no dia ${CASAMENTO.data}, às ${CASAMENTO.hora}.\n\nAbra o seu convite e confirme sua presença até ${CASAMENTO.prazo}:\n${linkDo(c.codigo)}`;
+}
+function mensagemLembrete(c) {
+  const dias = diasParaPrazo();
+  const quando = dias > 1 ? `até ${CASAMENTO.prazo} (faltam ${dias} dias)` : dias === 1 ? `até amanhã, ${CASAMENTO.prazo}` : `até hoje, ${CASAMENTO.prazo}`;
+  return `Oi${c.nome ? ", " + c.nome : ""}! 💛\n\nPassando para lembrar do casamento de ${CASAMENTO.noivos}, dia ${CASAMENTO.data}, às ${CASAMENTO.hora}. Ainda não recebemos a sua resposta 🙂\n\nVocê pode confirmar ${quando}, é rapidinho:\n${linkDo(c.codigo)}`;
+}
+function enviarWhats(c, texto) {
+  let tel = soDigitos(c.telefone);
+  if (tel.length === 10 || tel.length === 11) tel = "55" + tel;
+  window.open(`https://wa.me/${tel}?text=${encodeURIComponent(texto || mensagemConvite(c))}`, "_blank", "noopener");
+}
+/* ---------- lembretes para quem ainda não respondeu ---------- */
+const PRAZO_RSVP = new Date("2027-02-05T23:59:59-03:00");
+function diasParaPrazo() { return Math.max(0, Math.ceil((PRAZO_RSVP - Date.now()) / 864e5)); }
+async function lembrar(c) {
+  enviarWhats(c, mensagemLembrete(c));
+  try { await api("POST", { acao: "lembrete", codigo: c.codigo }); c.lembradoEm = new Date().toISOString(); c.lembretes = (c.lembretes || 0) + 1; } catch (e) {}
+  desenharLista();
+}
+function desenharFaixaLembrete() {
+  const faixa = $("faixa-lembrete");
+  const pendentes = dados.lista.filter(c => !c.resposta);
+  if (!pendentes.length || Date.now() > PRAZO_RSVP) { faixa.hidden = true; return; }
+  const dias = diasParaPrazo();
+  const semLembrete = pendentes.filter(c => !c.lembradoEm);
+  faixa.hidden = false;
+  faixa.classList.toggle("urgente", dias <= 10);
+  $("faixa-texto").innerHTML = `<b>${pendentes.length}</b> ${pendentes.length === 1 ? "convite ainda não respondeu" : "convites ainda não responderam"} · ${dias > 1 ? `faltam <b>${dias}</b> dias` : dias === 1 ? "o prazo acaba <b>amanhã</b>" : "o prazo acaba <b>hoje</b>"} para o prazo (${CASAMENTO.prazo.slice(0, 5)})`;
+  const proximo = semLembrete[0] || null;
+  const bt = $("lembrar-proximo");
+  bt.hidden = !proximo;
+  if (proximo) {
+    bt.textContent = `Lembrar ${nomeExibido(proximo)} (${pendentes.length - semLembrete.length + 1} de ${pendentes.length})`;
+    bt.onclick = () => lembrar(proximo);
+  }
+  $("faixa-feito").hidden = !!proximo;
+}
+
+/* ---------- novo / colar ---------- */
+function alternar(id) {
+  ["form-novo", "form-colar"].forEach(f => { $(f).hidden = f === id ? !$(f).hidden : true; });
+  if (!$(id).hidden) $(id).querySelector("input, textarea").focus();
+}
+$("abrir-novo").addEventListener("click", () => alternar("form-novo"));
+$("abrir-colar").addEventListener("click", () => alternar("form-colar"));
+
+$("form-novo").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("novo-erro").textContent = "";
+  try {
+    await api("POST", { acao: "criar", nome: $("n-nome").value, maxPessoas: Number($("n-max").value), telefone: $("n-tel").value });
+    $("n-nome").value = ""; $("n-tel").value = ""; $("n-max").value = 2;
+    await recarregar("Convite criado ✦ Já pode enviar o link.");
+    $("n-nome").focus();
+  } catch (err) { $("novo-erro").textContent = err.message; }
+});
+
+$("form-colar").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("colar-erro").textContent = "";
+  const texto = $("c-texto").value;
+  if (!texto.trim()) { $("colar-erro").textContent = "Cole pelo menos uma linha."; return; }
+  try {
+    const r = await api("POST", { acao: "importar", texto });
+    await recarregar(`${r.criados} ${r.criados === 1 ? "convite criado" : "convites criados"} ✦`);
+    if (r.erros?.length) { $("colar-erro").textContent = "Não entraram: " + r.erros.join(" · "); }
+    else { $("c-texto").value = ""; $("form-colar").hidden = true; }
+  } catch (err) { $("colar-erro").textContent = err.message; }
+});
+
+/* ---------- edição ---------- */
+function abrirEdicao(c) {
+  editando = c;
+  $("e-erro").textContent = "";
+  $("e-titulo").textContent = nomeExibido(c);
+  $("e-nome").value = c.nome;
+  $("e-max").value = c.maxPessoas;
+  $("e-tel").value = formatarTel(c.telefone);
+  const r = c.resposta;
+  $("r-ajuda").textContent = r ? `Respondido em ${dataCurta(r.atualizadoEm)}. Se o convidado avisar por outro meio, ajuste aqui.` : "Ainda sem resposta. Se o convidado avisar por outro meio, registre aqui.";
+  document.querySelectorAll("input[name=r-vai]").forEach(x => { x.checked = r ? x.value === r.vai : false; });
+  $("r-nomes").value = (r?.nomes || []).join("\n");
+  $("r-recado").value = r?.recado || "";
+  $("r-apagar").hidden = !r;
+  $("camada-editar").hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function fecharEdicao() { $("camada-editar").hidden = true; document.body.style.overflow = ""; editando = null; }
+$("e-fechar").addEventListener("click", fecharEdicao);
+$("camada-editar").addEventListener("click", e => { if (e.target.id === "camada-editar") fecharEdicao(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && editando) fecharEdicao(); });
+
+async function acaoEdicao(corpo, msg) {
+  $("e-erro").textContent = "";
+  try { await api("POST", { codigo: editando.codigo, ...corpo }); fecharEdicao(); await recarregar(msg); }
+  catch (err) { $("e-erro").textContent = err.message; }
+}
+$("form-editar").addEventListener("submit", e => {
+  e.preventDefault();
+  acaoEdicao({ acao: "editar", nome: $("e-nome").value, maxPessoas: Number($("e-max").value), telefone: $("e-tel").value }, "Convite salvo ✦");
+});
+$("form-resposta").addEventListener("submit", e => {
+  e.preventDefault();
+  const vai = document.querySelector("input[name=r-vai]:checked")?.value;
+  if (!vai) { $("e-erro").textContent = "Escolha se vão ou não vão."; return; }
+  const nomes = $("r-nomes").value.split("\n").map(n => n.trim()).filter(Boolean);
+  if (!nomes.length) { $("e-erro").textContent = "Escreva pelo menos um nome."; return; }
+  acaoEdicao({ acao: "editarResposta", vai, pessoas: vai === "sim" ? nomes.length : 0, nomes, recado: $("r-recado").value }, "Resposta salva ✦");
+});
+$("r-apagar").addEventListener("click", () => {
+  if (confirm(`Apagar a resposta de “${nomeExibido(editando)}”? O convite volta para “Aguardando”.`)) acaoEdicao({ acao: "apagarResposta" }, "Resposta apagada");
+});
+$("e-excluir").addEventListener("click", () => {
+  if (confirm(`Excluir o convite de “${nomeExibido(editando)}”? O link deixa de funcionar e a resposta é apagada.`)) acaoEdicao({ acao: "excluir" }, "Convite excluído");
+});
+
+/* ---------- Lista de presença (Excel com o logo A&P — mesmo modelo da BASE 2) ---------- */
+const CDN_EXCELJS = "https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js";
+function carregarScript(src) {
+  return new Promise((ok, falha) => {
+    if (window.ExcelJS) return ok();
+    const s = document.createElement("script");
+    s.src = src; s.onload = ok; s.onerror = () => falha(new Error("Não foi possível carregar o gerador de planilha. Verifique a internet."));
+    document.head.appendChild(s);
+  });
+}
+async function logoBase64() {
+  try {
+    const r = await fetch("logo-ap.png"); if (!r.ok) return null;
+    const b = new Uint8Array(await r.arrayBuffer()); let s = "";
+    for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
+    return btoa(s);
+  } catch { return null; }
+}
+// o Excel não guarda fuso: grava a data já no horário de quem baixa a planilha
+const horaLocal = d => { const t = new Date(d); return new Date(t.getTime() - t.getTimezoneOffset() * 60000); };
+const familiaDe = c => c.nome || c.resposta?.nomes?.[0] || "Convite sem nome";
+
+// Cada pessoa vira uma linha: quem confirmou e, logo abaixo, quem vem junto
+function linhasPresenca() {
+  const fam = dados.lista.filter(c => c.resposta?.vai === "sim")
+    .sort((a, b) => familiaDe(a).localeCompare(familiaDe(b), "pt-BR", { sensitivity: "base" }));
+  const linhas = [];
+  fam.forEach((c, f) => {
+    const nomes = c.resposta.nomes || [];
+    const total = Math.max(1, Number(c.resposta.pessoas) || nomes.length || 1);
+    for (let i = 0; i < total; i++)
+      linhas.push({ nome: nomes[i] || "(nome não informado)", familia: familiaDe(c), tel: i === 0 ? formatarTel(c.telefone) : "", titular: i === 0, falta: !nomes[i], f });
+  });
+  return { fam, linhas };
+}
+
+async function gerarListaPresenca() {
+  const OLIVA = "FF4A5A2A", CREME = "FFF7F2E4", CLARO = "FFF8F6EA", LINHA = "FFDCD3AE";
+  const wb = new ExcelJS.Workbook();
+  wb.creator = CASAMENTO.noivos; wb.created = new Date();
+  const logo = await logoBase64();
+  const idLogo = logo ? wb.addImage({ base64: logo, extension: "png" }) : null;
+  const borda = { style: "thin", color: { argb: LINHA } };
+  const bordas = { top: borda, left: borda, bottom: borda, right: borda };
+
+  // Cabeçalho com logo, nomes, data e local (centralizado sobre as colunas)
+  function cabecalho(ws, larguras, subtitulo, resumo) {
+    ws.columns = larguras.map(w => ({ width: w }));
+    const n = larguras.length, ultima = String.fromCharCode(64 + n);
+    for (let r = 1; r <= 9; r++) {
+      ws.mergeCells(`A${r}:${ultima}${r}`);
+      ws.getRow(r).getCell(1).alignment = { horizontal: "center", vertical: "middle" };
+    }
+    [1, 2, 3, 4, 5].forEach(r => ws.getRow(r).height = 17.5);
+    if (idLogo != null) {
+      const px = larguras.map(w => Math.round(w * 7 + 5)), total = px.reduce((s, v) => s + v, 0);
+      let alvo = (total - 80) / 2, col = 0;
+      while (col < px.length - 1 && alvo > px[col]) { alvo -= px[col]; col++; }
+      ws.addImage(idLogo, { tl: { col: col + alvo / px[col], row: 0.2 }, ext: { width: 80, height: 100 }, editAs: "oneCell" });
+    }
+    const t = ws.getCell("A6"); t.value = CASAMENTO.noivos;
+    t.font = { name: "Georgia", size: 24, italic: true, color: { argb: OLIVA } }; ws.getRow(6).height = 34;
+    const s = ws.getCell("A7"); s.value = subtitulo;
+    s.font = { name: "Georgia", size: 12, bold: true, color: { argb: OLIVA } }; ws.getRow(7).height = 20;
+    const l = ws.getCell("A8"); l.value = `${CASAMENTO.data} às ${CASAMENTO.hora}  ·  ${CASAMENTO.local}`;
+    l.font = { name: "Georgia", size: 10.5, color: { argb: "FF6B7B3A" } };
+    const z = ws.getCell("A9"); z.value = resumo;
+    z.font = { name: "Georgia", size: 10, italic: true, color: { argb: "FF6B7B3A" } }; ws.getRow(9).height = 18;
+    ws.getRow(10).height = 8;
+  }
+  function titulos(ws, nomes, linha) {
+    const r = ws.getRow(linha); r.values = nomes; r.height = 24;
+    r.eachCell(c => {
+      c.font = { name: "Georgia", size: 11, bold: true, color: { argb: CREME } };
+      c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: OLIVA } };
+      c.alignment = { horizontal: "center", vertical: "middle" }; c.border = bordas;
+    });
+  }
+  function impressao(ws, linhaTitulo, paisagem) {
+    ws.pageSetup = { paperSize: 9, orientation: paisagem ? "landscape" : "portrait", fitToPage: true, fitToWidth: 1, fitToHeight: 0,
+      horizontalCentered: true, printTitlesRow: `${linhaTitulo}:${linhaTitulo}`,
+      margins: { left: .4, right: .4, top: .5, bottom: .6, header: .2, footer: .3 } };
+    ws.headerFooter.oddFooter = `&L&"Georgia,Italic"&9Alvaro && Priscila · ${CASAMENTO.data}&R&"Georgia"&9Página &P de &N`;
+    ws.views = [{ state: "frozen", ySplit: linhaTitulo, showGridLines: false }];
+  }
+
+  // Aba 1: lista de presença para a recepção
+  const { fam, linhas } = linhasPresenca();
+  const ws = wb.addWorksheet("Lista de presença", { properties: { tabColor: { argb: OLIVA } } });
+  cabecalho(ws, [6, 34, 30, 18, 12], "Lista de presença",
+    `${linhas.length} ${linhas.length === 1 ? "convidado" : "convidados"} · ${fam.length} ${fam.length === 1 ? "confirmação" : "confirmações"}`);
+  titulos(ws, ["Nº", "Convidado", "Família / convite", "WhatsApp", "Presença"], 11);
+  linhas.forEach((p, i) => {
+    const r = ws.getRow(12 + i);
+    r.values = [i + 1, p.titular ? p.nome : `     ${p.nome}`, p.familia, p.tel, "☐"];
+    r.height = 22;
+    r.eachCell({ includeEmpty: true }, (c, k) => {
+      c.border = bordas;
+      c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: p.f % 2 ? CLARO : "FFFFFFFF" } };
+      c.alignment = { vertical: "middle", horizontal: k === 1 || k === 5 ? "center" : "left" };
+      c.font = { name: "Georgia", size: 11, color: { argb: "FF2E3818" } };
+    });
+    r.getCell(2).font = { name: "Georgia", size: 11, bold: p.titular, italic: p.falta, color: { argb: p.falta ? "FF9B8A8C" : "FF2E3818" } };
+    r.getCell(3).font = { name: "Georgia", size: 10, color: { argb: "FF6B7B3A" } };
+    r.getCell(5).font = { name: "Segoe UI Symbol", size: 15, color: { argb: OLIVA } };
+  });
+  if (!linhas.length) { ws.mergeCells("A12:E12"); ws.getCell("A12").value = "Nenhuma presença confirmada ainda."; ws.getCell("A12").alignment = { horizontal: "center" }; }
+  impressao(ws, 11, false);
+
+  // Aba 2: todos os convites (inclui quem não vai, quem ainda não respondeu, os recados e os links)
+  const wr = wb.addWorksheet("Todos os convites");
+  const t = dados.totais;
+  const nP = Math.max(1, ...dados.lista.map(c => c.resposta?.vai === "sim" ? c.resposta.nomes.length : 0));
+  cabecalho(wr, [26, 17, 13, 9, ...Array(nP).fill(22), 40, 17, 40], "Todos os convites",
+    `${t.convites} convites · ${t.confirmados} confirmados · ${t.aguardando} aguardando · ${t.naoVao} não vão`);
+  titulos(wr, ["Convite", "WhatsApp", "Situação", "Pessoas", ...Array.from({ length: nP }, (_, i) => `Pessoa ${i + 1}`), "Recado", "Respondeu em", "Link"], 11);
+  dados.lista.forEach((c, i) => {
+    const r0 = c.resposta, vai = r0?.vai === "sim";
+    const r = wr.getRow(12 + i);
+    r.values = [familiaDe(c), formatarTel(c.telefone), situacao(c).texto, vai ? r0.pessoas : 0,
+                ...Array.from({ length: nP }, (_, k) => vai ? r0.nomes[k] || "" : ""), r0?.recado || "", r0 ? horaLocal(r0.atualizadoEm) : "", linkDo(c.codigo)];
+    r.eachCell({ includeEmpty: true }, (cel, k) => {
+      cel.border = bordas;
+      cel.fill = { type: "pattern", pattern: "solid", fgColor: { argb: i % 2 ? CLARO : "FFFFFFFF" } };
+      cel.font = { name: "Georgia", size: 10.5, color: { argb: "FF2E3818" } };
+      cel.alignment = { vertical: "top", wrapText: k === 5 + nP, horizontal: k === 3 || k === 4 ? "center" : "left" };
+    });
+    if (!vai) r.getCell(3).font = { name: "Georgia", size: 10.5, italic: true, color: { argb: "FF9B8A8C" } };
+    r.getCell(6 + nP).numFmt = "dd/mm/yyyy hh:mm";
+  });
+  impressao(wr, 11, true);
+
+  const buf = await wb.xlsx.writeBuffer();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+  a.download = "lista-de-presenca-alvaro-priscila.xlsx"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$("baixar").addEventListener("click", async () => {
+  const b = $("baixar"), html = b.innerHTML;
+  b.disabled = true; b.textContent = "Gerando…";
+  try { await carregarScript(CDN_EXCELJS); await gerarListaPresenca(); avisar("Lista de presença baixada ✦"); }
+  catch (e) { avisar(e.message || "Erro ao gerar a lista."); }
+  finally { b.disabled = false; b.innerHTML = html; }
+});
+
+/* ---------- início ---------- */
+if (DEMO) {
+  $("selo-demo").hidden = false;
+  entrar("demo");
+} else {
+  let guardada = "";
+  try { guardada = sessionStorage.getItem("painel-senha") || ""; } catch (e) {}
+  if (guardada) entrar(guardada).catch(() => sair());
+}
+</script>
+<script>if (/[?&]demo/.test(location.search) || location.protocol === "file:") document.getElementById("link-presentes").href = "admin-presentes.html?demo=1";</script>
+</body>
+</html>

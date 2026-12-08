@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Prévia do convite (1200×630)</title>
+<!-- Esta página é só o molde da imagem previa.png que aparece no WhatsApp.
+     Edite os textos abaixo e tire uma captura de 1200×630 (veja VERSOES.md). -->
+<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    text-align: center;
+    color: #F6F3E4;
+    background: radial-gradient(ellipse at 50% 120%, #4D5A2E 0%, #26301A 45%, #12170C 80%);
+  }
+  canvas { position: absolute; inset: 0; }
+  .brilho { position: absolute; left: 50%; top: 50%; width: 760px; height: 420px; transform: translate(-50%, -50%); background: radial-gradient(ellipse, rgba(233,212,163,.12), transparent 65%); }
+  .conteudo { position: relative; }
+  .topo { margin-bottom: 6px; font: 500 15px/1 "Manrope", sans-serif; letter-spacing: .42em; text-transform: uppercase; color: #E6D29E; }
+  .mono .ramos { position: absolute; left: 50%; top: 50%; width: 380px; height: auto; filter: none; transform: translate(-50%, -50%); overflow: visible; }
+  .ramos .haste { fill: none; stroke: #E6D29E; stroke-width: 1.1; opacity: .7; }
+  .ramos .folha { fill: #7E8A4A; stroke: rgba(233,212,163,.55); stroke-width: .6; opacity: .85; }
+  .ramos .azeitona { fill: #5E6B2E; stroke: rgba(233,212,163,.6); stroke-width: .6; }
+  .mono span { position: relative; }
+  .mono { position: relative; display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 26px; font: 400 92px/1 "Cormorant Garamond", serif; color: #E6D29E; text-shadow: 0 0 30px rgba(233,212,163,.35); }
+  .mono svg { width: 30px; height: 30px; fill: #FFF4D6; filter: drop-shadow(0 0 10px rgba(255,236,190,.9)); }
+  .nomes { margin-top: 26px; font: 400 128px/1.05 "Italianno", cursive; text-shadow: 0 0 34px rgba(233,212,163,.3); }
+  .nomes span { margin: 0 .3em; font-size: .55em; color: #E6D29E; vertical-align: .3em; }
+  .data { margin-top: 14px; font: italic 400 30px/1 "Cormorant Garamond", serif; color: #C9CDAF; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1200" height="630"></canvas>
+<div class="brilho"></div>
+<div class="conteudo">
+  <p class="topo">Convite de casamento</p>
+  <div class="mono"><svg class="ramos" id="ramos" viewBox="0 0 300 140"></svg><span>A</span><svg style="position:relative" viewBox="-16 -16 32 32"><path d="M0 -16L1.7 -1.7L16 0L1.7 1.7L0 16L-1.7 1.7L-16 0L-1.7 -1.7Z"/></svg><span>P</span></div>
+  <p class="nomes">Alvaro<span>&amp;</span>Priscila</p>
+  <!-- ✏️ troque pela data real quando souberem -->
+  <p class="data">13 de fevereiro de 2027</p>
+</div>
+<script>
+  const ctx = document.getElementById("c").getContext("2d");
+  let s = 7;
+  const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 420; i++) {
+    const x = r() * 1200, y = r() * 630, raio = r() < .92 ? .4 + r() * .9 : 1.3 + r() * 1;
+    ctx.globalAlpha = .35 + r() * .65;
+    ctx.fillStyle = r() < .2 ? "#F3DFAE" : "#EEF0DA";
+    ctx.beginPath(); ctx.arc(x, y, raio, 0, Math.PI * 2); ctx.fill();
+    if (raio > 1.8) { ctx.globalAlpha *= .35; ctx.beginPath(); ctx.arc(x, y, raio * 3, 0, Math.PI * 2); ctx.fill(); }
+  }
+/* ================== Ramos de oliveira em volta do monograma ================== */
+function montarRamos(svg, comAtraso = true) {
+  const NS = "http://www.w3.org/2000/svg";
+  const folha = "M0 0C5 -4.6 15 -5.2 24 0C15 5.2 5 4.6 0 0Z";
+  // curva do ramo esquerdo (o direito é o espelho)
+  const p0 = { x: 150, y: 128 }, c = { x: 30, y: 130 }, p2 = { x: 16, y: 44 };
+  const naCurva = t => ({
+    x: (1 - t) ** 2 * p0.x + 2 * (1 - t) * t * c.x + t * t * p2.x,
+    y: (1 - t) ** 2 * p0.y + 2 * (1 - t) * t * c.y + t * t * p2.y
+  });
+  const tangente = t => Math.atan2(2 * (1 - t) * (c.y - p0.y) + 2 * t * (p2.y - c.y), 2 * (1 - t) * (c.x - p0.x) + 2 * t * (p2.x - c.x)) * 180 / Math.PI;
+  [1, -1].forEach(lado => {
+    const g = document.createElementNS(NS, "g");
+    if (lado === -1) g.setAttribute("transform", "translate(300 0) scale(-1 1)");
+    const haste = document.createElementNS(NS, "path");
+    haste.setAttribute("d", `M${p0.x} ${p0.y}Q${c.x} ${c.y} ${p2.x} ${p2.y}`);
+    haste.setAttribute("class", "haste");
+    haste.setAttribute("pathLength", "1");
+    g.appendChild(haste);
+    const total = 9;
+    for (let i = 0; i < total; i++) {
+      const t = .14 + i * (.84 / total);
+      const p = naCurva(t), ang = tangente(t);
+      [1, -1].forEach((dir, k) => {
+        if (i === total - 1 && k === 1) return;
+        const f = document.createElementNS(NS, "path");
+        const escala = .62 + .38 * Math.sin(Math.PI * (t * .85 + .1));
+        f.setAttribute("d", folha);
+        f.setAttribute("class", "folha");
+        f.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(ang + dir * 48).toFixed(1)}) scale(${escala.toFixed(2)})`);
+        if (comAtraso) f.style.setProperty("--d", (0.25 + i * .09 + k * .05).toFixed(2) + "s");
+        g.appendChild(f);
+      });
+      if (i === 3 || i === 6) {             // azeitonas
+        const o = document.createElementNS(NS, "ellipse");
+        const q = naCurva(t + .03);
+        const a = (ang - 90) * Math.PI / 180;
+        o.setAttribute("cx", (q.x + Math.cos(a) * 9).toFixed(1));
+        o.setAttribute("cy", (q.y + Math.sin(a) * 9).toFixed(1));
+        o.setAttribute("rx", "3.4"); o.setAttribute("ry", "4.4");
+        o.setAttribute("class", "azeitona");
+        if (comAtraso) o.style.setProperty("--d", (0.9 + i * .08).toFixed(2) + "s");
+        g.appendChild(o);
+      }
+    }
+    svg.appendChild(g);
+  });
+}
+montarRamos(document.getElementById("ramos"), false);
+
+</script>
+</body>
+</html>
