@@ -12,7 +12,6 @@ module.exports = async (req, res) => {
   try {
     const db = await getDb();
     await P.garantirSemente(db);
-    await P.liberarPixSemComprovante(db);   // presente em Pix sem comprovante há mais de 3 h volta para a lista
 
     const [itens, cotas, contribs, cfg] = await Promise.all([
       db.collection(P.COL.itens).find({}).sort({ criadoEm: 1 }).toArray(),

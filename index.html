@@ -1033,6 +1033,7 @@ body.entrando .vagalumes { opacity: 0; }
 <div class="agradece" id="agradece" role="status" aria-live="polite"></div>
 <span class="estrela-sobe" id="estrela-sobe" aria-hidden="true"><svg viewBox="-16 -16 32 32"><path d="M0 -16L1.7 -1.7L16 0L1.7 1.7L0 16L-1.7 1.7L-16 0L-1.7 -1.7Z"/></svg></span>
 
+<script src="aguarde.js" data-ignorar="GET /api/convite"></script>
 <script>
 /* ================================================================
    ✏️  EDITE AQUI — todos os dados do casal ficam neste bloco
@@ -1040,7 +1041,7 @@ body.entrando .vagalumes { opacity: 0; }
    - Deixe um campo ou link vazio ("") para escondê-lo.
    - data.iso ("AAAA-MM-DD") e data.hora ("HH:MM") ativam a contagem
      regressiva ao vivo e o botão "Salvar na agenda".
-   - Coloque a música nesta pasta com o nome musica.mp3 (ou mude em "musica").
+   - Coloque a música nesta pasta com o nome musica.mp4 (ou mude em "musica"). Vale .mp4/.m4a (AAC) ou .mp3.
    - confirmarPresenca aceita um link OU só o número de WhatsApp
      com DDI+DDD (ex.: "5511999999999"). Com o número, o convidado
      preenche a confirmação aqui mesmo e ela chega pronta no WhatsApp.
@@ -1066,7 +1067,7 @@ const CONVITE = {
   confirmarAte: "Confirme sua presença até 5 de fevereiro de 2027",
   maxPessoas: 6,             // limite do "quantas pessoas" na confirmação
   segundosContagem: 3,
-  musica: "musica.mp3",      // arquivo de música nesta pasta (vazio "" = sem música)
+  musica: "musica.mp4",      // arquivo de música nesta pasta (vazio "" = sem música) · áudio AAC, toca em Android e iPhone
   volumeMusica: 0.55,
   agenda: { duracaoHoras: 5, fuso: "America/Sao_Paulo" },
 
@@ -1379,7 +1380,7 @@ function apiDemo(caminho, opcoes) {
   return new Promise(ok => setTimeout(() => ok({ ok: true }), 700));
 }
 async function api(caminho, opcoes = {}) {
-  if (MODO_DEMO) return apiDemo(caminho, opcoes);
+  if (MODO_DEMO) return window.Aguarde ? Aguarde.durante(() => apiDemo(caminho, opcoes), caminho, opcoes.method, opcoes.body) : apiDemo(caminho, opcoes);
   const r = await fetch(caminho, { cache: "no-store", ...opcoes });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(j.erro || "Não foi possível conectar agora."), { status: r.status });

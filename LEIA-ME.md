@@ -18,6 +18,7 @@ Daqui em diante, este é o convite oficial. As pastas `estrelas/` e `folhagem/` 
 | `admin-presentes.html` | Painel dos presentes (a mesma senha): itens, cotas, quem presenteou, Pix conferidos, configuração do Pix |
 | `pix.js`, `presentes-comum.js` | Gerador do Pix copia e cola e partes comuns das duas páginas de presentes |
 | `presentes-demo.js` | Só para o modo demonstração dos presentes (não é usado no site de verdade) |
+| `aguarde.js` | Tela de "aguarde" das 4 páginas: aparece sozinha quando o site espera o banco de dados ou envia um arquivo (comprovante, foto) |
 | `api/presentes.js`, `reservar.js`, `contribuir.js`, `gerenciar-presentes.js`, `imagem.js` | Funções da lista de presentes (vieram da BASE 2) |
 | `api/fotos.js` | Busca fotos dos presentes no Google Imagens (só no painel, com senha) |
 | `vercel.json` | Proteções do site: não aparece no Google, painéis não abrem dentro de outros sites |
@@ -27,7 +28,7 @@ Daqui em diante, este é o convite oficial. As pastas `estrelas/` e `folhagem/` 
 | `api/painel.js` | Só com senha. Cria, edita e exclui convites e respostas e lista tudo |
 | `lib/` | Conexão com o banco (`db.js`), senha (`auth.js`), regras do convite (`convites.js`, onde fica o prazo `PRAZO`) e dos presentes (`presentes.js`) |
 | `logo-ap.png` | O logo A&P usado na lista de presença em Excel |
-| `musica.mp3` | A música (comprimida para 1,9 MB; só baixa quando o convidado toca na estrela) |
+| `musica.mp4` | A música (só áudio AAC, 60 s, 978 KB, tocando em repetição; só baixa quando o convidado toca na estrela). Trocada em 09/12/2026; o `musica.mp3` antigo foi apagado do GitHub |
 | `previa.html` e `previa.png` | A imagem que aparece ao compartilhar no WhatsApp |
 
 ## Como funciona a confirmação
@@ -70,10 +71,14 @@ Daqui em diante, este é o convite oficial. As pastas `estrelas/` e `folhagem/` 
 - **Todos os presentes podem ser dados por Pix.** A opção pode ser desligada na mesma aba.
   - Ao tocar num presente "para a casa", o convidado escolhe **Levar o presente** ou **Mandar por Pix**, com o valor do item já preenchido. O **nome é obrigatório** nos dois casos.
   - No Pix, aparecem o **QR code** e o **copia e cola** com o valor certo, caindo na sua conta.
-  - **O comprovante é obrigatório e fica no próprio site.** Depois de pagar, o convidado precisa **anexar o print, a foto ou o PDF do comprovante**. O botão "Enviar comprovante e concluir" só funciona com o arquivo anexado. O mesmo vale para as cotas da lua de mel.
+  - Na tela do Pix aparece em destaque **"ENVIE O COMPROVANTE PARA OS NOIVOS"**. O convidado tem dois caminhos:
+    - **anexar o print, a foto ou o PDF do comprovante** e tocar em "Enviar comprovante e concluir";
+    - nos presentes "para a casa", tocar em **"Reservar o presente"** e mandar o comprovante depois, pelo WhatsApp (o botão já abre com a mensagem pronta) ou em "Minhas escolhas".
+  - Nas cotas da lua de mel, o comprovante continua obrigatório para concluir.
   - Depois de concluir, aparece o botão **"Avisar o noivo no WhatsApp"**, com a mensagem pronta.
-  - Um presente em Pix fica reservado em nome do convidado. **Se o comprovante não chegar em 3 horas**, a reserva é desfeita sozinha e o presente volta para a lista. Quem fechou a tela antes de anexar pode voltar em "Minhas escolhas" e tocar em "Anexar o comprovante do Pix".
-  - No painel, cada Pix tem o botão **📎 Ver comprovante**. Ele só abre com a senha, porque o comprovante tem dados do banco. Enquanto o comprovante não chega, aparece "aguardando comprovante". Na lista de agradecimentos em Excel, aparece "comprovante ✓".
+  - **Um presente em Pix fica reservado em nome do convidado, sem prazo.** Não existe mais a liberação automática em 3 horas. Só os noivos liberam, no painel, pelo botão **Liberar**. Quem fechou a tela antes de anexar pode voltar em "Minhas escolhas" e tocar em "Anexar o comprovante do Pix".
+  - No painel, cada Pix tem o botão **📎 Ver comprovante**. Ele só abre com a senha, porque o comprovante tem dados do banco. Enquanto o comprovante não chega, aparece "reservado · comprovante pendente". Na lista de agradecimentos em Excel, aparece "comprovante ✓".
+  - Os noivos também podem **Marcar como pago ✓** e **📎 Anexar comprovante** recebido por outro meio, como o WhatsApp.
 - **Fotos automáticas dos presentes (Google Imagens):**
   - **✦ Fotos automáticas** coloca uma foto em todos os presentes que ainda estão sem foto.
   - Em **Editar**, o botão **Buscar no Google** mostra várias opções para escolher.
@@ -115,10 +120,47 @@ Basta um dos três para a seção aparecer. Ela entra depois de "Presença", com
 
 **Limite do Vercel gratuito:** são 12 funções por projeto. O site usa **9**: 3 da confirmação, 5 dos presentes e 1 das fotos.
 
+## Histórico do convite final (no ar)
+**08/12/2026, noite**
+- "Ver o convite" desce a página deslizando, em vez de pular.
+- Aviso **"Convidado não convida"** em três lugares: na seção Presença, na janela de confirmação e na mensagem de WhatsApp do painel. O texto mostra o limite de cada convite.
+- "Levar o presente" conclui sem comprovante. No painel de presentes, os noivos podem marcar o Pix como pago e anexar comprovantes.
+
+**09/12/2026: vistoria completa (foco no Pix, no QR code e no celular)**
+- **Testes feitos:**
+  - o código Pix confere com o exemplo oficial do Banco Central (CRC `1D3D`) e foi validado com chaves de CPF, CNPJ, celular, e-mail e aleatória e com valores de R$ 0,30 a R$ 50.000;
+  - a leitura do QR code a partir do print do app do banco preenche a chave, o nome e a cidade;
+  - o QR do Pix de teste é lido de volta igual ao código;
+  - QR dinâmico e textos que não são Pix geram aviso claro;
+  - convite, confirmação, presentes, Pix, comprovante, painel e painel de presentes foram testados num celular simulado (390 px, toque de dedo): sem rolagem lateral e sem erros.
+- **Corrigido:**
+  - na tela do Pix, o passo 4 ("print da tela do banco") se desmontava em palavras soltas no celular;
+  - a demonstração gravava a chave de celular com parênteses (o Pix de teste saía inválido; o site de verdade já estava certo);
+  - no iPhone, a caixa "cole o Pix copia e cola" dava zoom sozinha (letra menor que 16 px).
+- **Novo:**
+  - sem a liberação em 3 horas, com o botão **"Reservar o presente"** e o aviso **"ENVIE O COMPROVANTE PARA OS NOIVOS"**;
+  - **tela de "aguarde"** (`aguarde.js`) em toda espera pelo banco de dados e em todo envio de arquivo, com a mensagem de cada caso ("Gerando o seu Pix…", "Enviando o comprovante…", "Criando o convite…"). Para ver na demonstração: acrescente `&lento=1`, por exemplo `presentes.html?demo=1&lento=1`;
+  - **painel.html mais animado:** a entrada do cabeçalho, os totais que contam e pulsam quando mudam, a troca de abas e a abertura dos formulários deslizando, a onda dourada no toque dos botões, o convite recém-criado brilhando, o botão atualizar girando, o sino do lembrete balançando, o brilho no selo "Vão", o tremor na senha errada e o mural com bilhetes inclinados. Tudo some com "reduzir movimento".
+- **Música nova:** `musica.mp4` (só áudio AAC, 60 s, 978 KB), enviada pelos noivos ao GitHub. O convite agora aponta para ela. Ela toca no Android e no iPhone e se repete ao terminar. Testada no celular simulado: toca após o toque na estrela e o botão pausa e retoma.
+- **QR code sem o site externo:** o desenho e a leitura do QR vêm do jsDelivr. Se ele cair ou travar (limite de 8 s):
+  - o convidado vê o aviso "O QR code não carregou agora", com orientação para usar o Pix copia e cola e um botão "Tentar de novo";
+  - no painel de presentes, o "Testar Pix" e a leitura do print mostram aviso parecido. Os noivos podem colar o código ou digitar a chave.
+  Testado com o jsDelivr bloqueado: os avisos aparecem e o QR volta quando o site responde de novo.
+- **Visual das páginas de presentes:**
+  - painel dos noivos: abas em pílula, todas visíveis e sem rolagem; números com rótulo numa linha; botões em grade no celular; Editar e Excluir com 40 px; cartões com faixa de estado (dourada = alguém escolheu, oliva = completo); barra de progresso da meta nas cotas; entrada animada ao trocar de aba;
+  - lista dos convidados: as abas presas no topo abrem espaço para o botão de tema, que antes ficava por cima; os presentes surgem suavemente ao rolar; resposta visual ao toque.
+- **Cópia da versão anterior:** antes de publicar estas mudanças, a versão que estava no ar foi guardada:
+  - no GitHub, como etiqueta `versao-antes-2026-12-09` e ramo `backup/antes-2026-12-09`;
+  - no arquivo `../backups/convite-no-ar-antes-2026-12-09.zip`.
+  Para voltar a ela: no painel da Vercel, em Deployments, escolha o deploy anterior e use Promote/Rollback; ou restaure os arquivos a partir da etiqueta.
+- **Pontos de atenção (não mudados):**
+  - **nas cotas da lua de mel**, se o convidado pagar e não anexar o comprovante, nada fica registrado no painel; só o extrato mostra, pelo código `AP…`;
+  - o QR code e o leitor de QR vêm de um site externo (jsDelivr). Se ele estiver fora do ar, o "Pix copia e cola" continua funcionando, mas o desenho do QR não aparece.
+
 ## Próximos passos
-- **Site no ar:** https://convite-casamento-alvaro-e-priscila.vercel.app (GitHub ZaparoliDev/Convite-A-P, Vercel publica sozinho a cada envio).
+- **Site no ar:** https://convite-casamento-alvaro-e-priscila.vercel.app (GitHub ZaparoliDev/Convite-A-P, Vercel publica sozinho a cada envio). A prévia do WhatsApp já usa esse endereço.
+- **Para atualizar o site:** edite esta pasta, copie para um clone do repositório, faça o commit e o push. O Vercel publica em cerca de 1 minuto.
 - **Pendente:**
-  - a URL final do site;
   - o QR code Pix (ou a chave) e o WhatsApp do noivo, preenchidos no painel de presentes;
   - a chave do serper.dev, se quiserem as fotos automáticas;
   - se quiserem, o texto, a linha do tempo e as fotos de "Nossa história".

@@ -332,6 +332,11 @@ footer a{font-weight:600}
 /* Pix */
 .qr{display:grid;place-items:center;width:208px;height:208px;margin:2px auto 10px;padding:12px;background:var(--cartao);border-radius:18px;box-shadow:inset 0 0 0 1px var(--fio)}
 .qr svg{width:100%;height:100%}
+.qr.qr-falhou{width:auto;height:auto;max-width:330px;padding:14px 16px;background:rgba(var(--brilho),.18);box-shadow:inset 0 0 0 1.5px var(--ouro)}
+.qr-aviso{display:grid;gap:7px;text-align:center;font:500 1rem/1.4 "Cormorant Garamond",serif;color:var(--tinta)}
+.qr-aviso>b{font:700 .78rem/1.3 "Manrope",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--oliva)}
+.qr-tentar{justify-self:center;min-height:40px;padding:8px 18px;font:600 .95rem "Cormorant Garamond",serif;color:var(--tinta);background:var(--cartao);border:1px solid var(--ouro);border-radius:999px}
+.qr-carregando{font:italic 500 .95rem "Cormorant Garamond",serif;color:var(--tinta);opacity:.7}
 .qr svg path{fill:var(--tinta)}
 .valor-pix{font:600 2.1rem/1 "Cormorant Garamond",serif;color:var(--tinta)}
 .dados-pix{margin:8px 0 10px;font-size:1.02rem;line-height:1.45;opacity:.9}
@@ -355,6 +360,13 @@ details.outro-aparelho .dentro{padding:0 14px 14px;text-align:center}
 .anexar-texto small{font-style:italic;opacity:.75;font-size:.92rem}
 .anexar.ok{border-style:solid;background:rgba(var(--brilho),.18)}
 .anexar:focus-within{outline:2px solid var(--oliva);outline-offset:3px}
+.aviso-noivos{display:grid;gap:5px;margin:8px 0 4px;padding:12px 14px;text-align:center;color:var(--tinta);background:rgba(var(--brilho),.2);border:1.5px dashed var(--ouro);border-radius:14px;animation:aviso-pulsa 2.4s ease-in-out 2}
+.aviso-noivos strong{font:700 .82rem/1.3 "Manrope",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--oliva)}
+.aviso-noivos span{font:500 1rem/1.4 "Cormorant Garamond",serif}
+@keyframes aviso-pulsa{50%{border-color:var(--oliva);background:rgba(var(--brilho),.32)}}
+@media (prefers-reduced-motion:reduce){.aviso-noivos{animation:none}}
+#reservar-sem{flex-direction:column;gap:2px;line-height:1.15}
+#reservar-sem small{display:block;font-size:.78em;opacity:.8;letter-spacing:0;text-transform:none}
 .aviso-comprovante{margin:4px 0 2px;padding:10px 13px;font:500 1rem/1.4 "Cormorant Garamond",serif;text-align:left;color:var(--tinta);background:rgba(var(--brilho),.16);border-left:3px solid var(--ouro);border-radius:10px}
 .codigo-pix{width:100%;height:58px;padding:9px 11px;margin-bottom:10px;font:500 .74rem/1.3 ui-monospace,Menlo,monospace;color:var(--tinta);word-break:break-all;resize:none;
   background:rgba(var(--realce-rgb),.7);border:1px dashed var(--fio-forte);border-radius:12px}
@@ -416,6 +428,23 @@ html[data-tema="claro"] .botao-tema .ico-lua{display:block}
 .mono-txt{display:block;margin:38px auto 2px;font:400 2.5rem/1 "Cormorant Garamond",serif;color:var(--ouro);letter-spacing:.06em}
 .mono-txt span{display:inline-block;font-size:.45em;vertical-align:.5em;margin:0 .3em}
 .estrela-rodape{display:block;width:20px;height:20px;margin:0 auto;fill:var(--ouro)}
+
+/* ===== Ajustes de visual (09/12/2026) ===== */
+/* abas grudadas no topo: abrem espaço para o botão de tema não ficar por cima */
+.abas{transition:padding .3s var(--curva),box-shadow .3s}
+.abas.presa{box-shadow:0 10px 24px rgba(var(--sombra-rgb),.12)}
+@media (max-width:620px){.abas.presa{padding-left:62px}}
+/* toque no presente */
+.presente:not(.esgotado):active .arco,.cota:active .medalha{transform:scale(.96)}
+.presente,.cota{-webkit-tap-highlight-color:transparent;transition:background .25s}
+.presente:not(.esgotado):active,.cota:active{background:rgba(var(--brilho),.08)}
+/* os presentes surgem suavemente ao rolar (só nos navegadores que sabem fazer isso) */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .presente:not(.carimbando),.cota{animation:surgeRolando linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  }
+}
+@keyframes surgeRolando{from{opacity:.15;transform:translateY(22px) scale(.985)}}
 </style>
 </head>
 <body>
@@ -516,6 +545,7 @@ html[data-tema="claro"] .botao-tema .ico-lua{display:block}
 </button>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
+<script src="aguarde.js" data-ignorar="GET /api/reservar, GET /api/presentes?fundo"></script>
 <script src="presentes-comum.js"></script>
 <script src="pix.js"></script>
 <script>
@@ -546,7 +576,7 @@ const minhasCotas = () => local.ler("cotas", []);
 /* ===== Carregar ===== */
 async function carregar(silencioso) {
   try {
-    const r = await fetch("/api/presentes", { cache: "no-store" });
+    const r = await fetch(silencioso ? "/api/presentes?fundo=1" : "/api/presentes", { cache: "no-store" });   // ?fundo=1: atualização em segundo plano, sem tela de aguarde
     const j = await r.json();
     if (!r.ok) throw new Error(j.erro || "Não foi possível carregar a lista.");
     dados = j;
@@ -1006,13 +1036,23 @@ function abrirCota(cota) {
   });
 }
 
+// O desenho do QR vem de um site externo (jsDelivr). Se ele cair ou travar (8 s), a página avisa e o copia e cola continua valendo.
 function carregarQR() {
   if (window.qrcode) return Promise.resolve();
   carregarQR.p ||= new Promise((ok, falha) => {
-    const s = document.createElement("script"); s.src = QR_LIB; s.onload = ok;
-    s.onerror = () => { carregarQR.p = null; falha(); }; document.head.appendChild(s);
+    const s = document.createElement("script"); s.src = QR_LIB + (carregarQR.tentativa ? "?t=" + carregarQR.tentativa : "");
+    const limite = setTimeout(() => { s.onload = s.onerror = null; s.remove(); carregarQR.p = null; falha(); }, 8000);
+    s.onload = () => { clearTimeout(limite); window.qrcode ? ok() : (carregarQR.p = null, falha()); };
+    s.onerror = () => { clearTimeout(limite); s.remove(); carregarQR.p = null; falha(); }; document.head.appendChild(s);
   });
   return carregarQR.p;
+}
+function avisoSemQR(alvo, desenhar) {
+  alvo.hidden = false; alvo.classList.add("qr-falhou");
+  alvo.innerHTML = `<div class="qr-aviso" role="alert"><b>O QR code não carregou agora</b>
+    <span>O site que desenha o QR está fora do ar. <b>Não tem problema:</b> toque em “Copiar código Pix” e, no app do banco, use <b>Pix copia e cola</b>. O pagamento é o mesmo.</span>
+    <button type="button" class="qr-tentar">Tentar de novo</button></div>`;
+  alvo.querySelector(".qr-tentar").onclick = () => { carregarQR.tentativa = (carregarQR.tentativa || 0) + 1; alvo.classList.remove("qr-falhou"); alvo.innerHTML = '<span class="qr-carregando">Carregando o QR code…</span>'; desenhar(); };
 }
 
 function mostrarPix(p) {
@@ -1039,26 +1079,29 @@ function mostrarPix(p) {
         <li>Toque em “Copiar código Pix”</li>
         <li>Abra o app do seu banco e entre em Pix</li>
         <li>Escolha “Pix copia e cola”, cole e confirme</li>
-        <li><b>Volte aqui e anexe o comprovante</b> (print da tela do banco)</li>
+        <li><span><b>Volte aqui e anexe o comprovante</b> (print da tela do banco)</span></li>
       </ol>` : ""}
     <textarea class="codigo-pix" readonly aria-label="Código Pix copia e cola">${esc(codigoPix)}</textarea>
     <div class="botoes">
       <button class="botao" type="button" id="copiar">Copiar código Pix</button>
-      <p class="aviso-comprovante"><b>Obrigatório:</b> depois de pagar, tire um <b>print do comprovante</b> no app do banco e anexe aqui. Sem o comprovante o presente não é concluído${p.item ? " e, em 3 horas, volta para a lista" : ""}.</p>
+      <div class="aviso-noivos" role="note"><strong>Envie o comprovante para os noivos</strong>
+        <span>Depois de pagar, tire um <b>print do comprovante</b> no app do banco e anexe aqui${p.item ? " — ou toque em <b>Reservar o presente</b> e envie o comprovante depois." : "."}</span></div>
       <label class="anexar" id="anexar">
         <input type="file" id="f-comprovante" accept="image/*,application/pdf">
         <span class="anexar-ico" aria-hidden="true">📎</span>
         <span class="anexar-texto" id="anexar-texto"><b>Anexar comprovante</b><small>print, foto ou PDF</small></span>
       </label>
       <button class="botao" type="button" id="feito" disabled>Enviar comprovante e concluir</button>
+      ${p.item ? '<button class="botao claro" type="button" id="reservar-sem">Reservar o presente <small>(envio o comprovante depois)</small></button>' : ""}
     </div>
     ${noCelular ? `<details class="outro-aparelho"><summary>Vai pagar por outro celular? Ver QR code</summary><div class="dentro">${blocoQR}</div></details>` : ""}
     <p class="erro" role="alert"></p>`);
-  carregarQR().then(() => {
+  const desenharQR = () => carregarQR().then(() => {
     const q = qrcode(0, "M"); q.addData(codigoPix); q.make();
     const alvo = raiz.querySelector("#qr");
-    if (alvo) alvo.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-  }).catch(() => { const alvo = raiz.querySelector("#qr"); if (alvo) alvo.hidden = true; });
+    if (alvo) { alvo.classList.remove("qr-falhou"); alvo.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
+  }).catch(() => { const alvo = raiz.querySelector("#qr"); if (alvo) avisoSemQR(alvo, desenharQR); });
+  desenharQR();
 
   raiz.querySelector("#copiar").onclick = async e => {
     const b = e.currentTarget, caixa = raiz.querySelector(".codigo-pix");
@@ -1082,6 +1125,23 @@ function mostrarPix(p) {
       raiz.querySelector("#anexar-texto").innerHTML = "<b>Anexar comprovante</b><small>print, foto ou PDF</small>";
     }
   });
+  const reservarSem = raiz.querySelector("#reservar-sem");
+  if (reservarSem) reservarSem.onclick = () => {
+    const zapComp = linkZap(`Oi, Alvaro e Priscila! Aqui é ${p.nome} ♡\nFiz um Pix de ${reais(p.valor)} para "${titulo}" (código ${p.codigo}). Segue o comprovante:`);
+    atualizarMinhas(true); vibrar(); chuva(); carregar(true);
+    trocarConteudo(`
+      <div class="sucesso">
+        <div class="carimbo">${SVG_CHECK}</div>
+        <h2>Presente reservado</h2>
+        <p>Obrigado, ${esc(primeiroNome(p.nome))}! ${esc(titulo)} está reservado no seu nome ♡</p>
+        <div class="aviso-noivos" role="note"><strong>Envie o comprovante para os noivos</strong>
+          <span>Mande o print do Pix de <b>${reais(p.valor)}</b> pelo WhatsApp ou anexe aqui no site, em <b>“Minhas escolhas”</b>. Código do presente: <b>${esc(p.codigo)}</b>.</span></div>
+        <div class="botoes" style="margin-top:16px">
+          ${zapComp ? `<a class="botao zap" href="${esc(zapComp)}" target="_blank" rel="noopener">${SVG_ZAP} Enviar o comprovante no WhatsApp</a>` : ""}
+          <button class="botao claro" type="button" data-fechar>Voltar à lista</button>
+        </div>
+      </div>`);
+  };
   raiz.querySelector("#feito").onclick = async e => {
     const b = e.currentTarget, erro = raiz.querySelector(".erro");
     if (!comprovante) { erro.textContent = "Anexe o comprovante do Pix para concluir."; return; }
@@ -1221,6 +1281,13 @@ carregar();
 conferirMinhas();
 </script>
 <script>
+// as abas grudam no topo: dá espaço ao botão de tema
+(() => {
+  const abas = document.querySelector(".abas"); if (!abas) return;
+  let presa = null;
+  const ver = () => { const agora = abas.getBoundingClientRect().top <= 0.5 && scrollY > 40; if (agora !== presa) { presa = agora; abas.classList.toggle("presa", agora); } };
+  addEventListener("scroll", ver, { passive: true }); addEventListener("resize", ver); ver();
+})();
 document.getElementById("botao-tema").addEventListener("click", () => {
   const claro = document.documentElement.dataset.tema !== "claro";
   if (claro) document.documentElement.dataset.tema = "claro"; else delete document.documentElement.dataset.tema;

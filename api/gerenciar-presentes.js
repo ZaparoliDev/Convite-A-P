@@ -27,7 +27,6 @@ module.exports = async (req, res) => {
 
     if (req.method === "GET") {
       await P.garantirSemente(db);
-      await P.liberarPixSemComprovante(db);
       const [itens, reservas, cotas, contribs, cfg] = await Promise.all([
         C("itens").find({}).sort({ criadoEm: 1 }).toArray(),
         C("reservas").find({}, { projection: { token_hash: 0 } }).sort({ criadoEm: -1 }).toArray(),

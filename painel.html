@@ -220,7 +220,86 @@ html[data-tema="claro"] .escolha input:checked + span { color: #FCFAF0; }
   box-shadow: 0 10px 30px var(--sombra); opacity: 0; transform: translate(-50%, 14px); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
 .aviso.mostra { opacity: 1; transform: translate(-50%, 0); }
 
-@media (prefers-reduced-motion: reduce) { .convite, .recado, .modal { animation: none; } }
+/* ---------- animações do painel (só posição e transparência: leve no celular) ---------- */
+.cabeca .sobre { animation: an-surge .7s ease both; }
+.cabeca h1 { animation: an-sobe .9s cubic-bezier(.2,.8,.2,1) .1s both; }
+.cabeca .nav-painel a { animation: an-sobe .6s cubic-bezier(.2,.8,.2,1) both; }
+.cabeca .nav-painel a:nth-child(1) { animation-delay: .25s; } .cabeca .nav-painel a:nth-child(2) { animation-delay: .33s; }
+.cabeca .demo:not([hidden]) { animation: an-surge .6s ease .45s both; }
+.login:not([hidden]) { animation: an-sobe .7s cubic-bezier(.2,.8,.2,1) .2s both; }
+.login.treme { animation: an-treme .45s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes an-surge { from { opacity: 0; } }
+@keyframes an-sobe { from { opacity: 0; transform: translateY(18px); } }
+@keyframes an-treme { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+
+/* totais: entram um a um e pulsam quando o número muda */
+#painel:not([hidden]) .total { animation: an-pop .55s cubic-bezier(.2,.9,.3,1.25) both; }
+.total:nth-child(1) { animation-delay: .05s; } .total:nth-child(2) { animation-delay: .12s; } .total:nth-child(3) { animation-delay: .19s; }
+.total:nth-child(4) { animation-delay: .26s; } .total:nth-child(5) { animation-delay: .33s; }
+@keyframes an-pop { from { opacity: 0; transform: translateY(12px) scale(.9); } }
+.total { position: relative; overflow: hidden; }
+.total::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 50% 40%, rgba(var(--brilho), .35), transparent 70%); opacity: 0; pointer-events: none; }
+.total.mudou::after { animation: an-brilho 1.1s ease; }
+.total.mudou b { animation: an-pulsa .6s cubic-bezier(.2,.9,.3,1.4); }
+@keyframes an-brilho { 30% { opacity: 1; } }
+@keyframes an-pulsa { 40% { transform: scale(1.18); } }
+
+/* abas, ações e formulários */
+#painel:not([hidden]) .abas { animation: an-sobe .55s cubic-bezier(.2,.8,.2,1) .3s both; }
+#painel:not([hidden]) .acoes .botao { animation: an-sobe .5s cubic-bezier(.2,.8,.2,1) both; }
+.acoes .botao:nth-child(1) { animation-delay: .38s; } .acoes .botao:nth-child(2) { animation-delay: .44s; }
+.acoes .botao:nth-child(3) { animation-delay: .5s; } .acoes .botao:nth-child(4) { animation-delay: .56s; }
+[role="tabpanel"]:not([hidden]) { animation: an-aba .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes an-aba { from { opacity: 0; transform: translateX(14px); } }
+.abas button { transition: color .3s ease, background .3s ease, transform .2s ease; }
+.abas button:active, .filtros button:active { transform: scale(.95); }
+.filtros button { transition: color .25s ease, border-color .25s ease, background .25s ease, transform .2s ease; }
+.filtros button[aria-pressed="true"] { animation: an-pulsa .45s ease; }
+.novo:not([hidden]) { animation: an-desce .45s cubic-bezier(.2,.8,.2,1) both; transform-origin: top center; }
+@keyframes an-desce { from { opacity: 0; transform: translateY(-10px) scaleY(.96); } }
+
+/* botões: toque com onda dourada */
+.botao { position: relative; overflow: hidden; }
+.botao.toque::after { content: ""; position: absolute; left: var(--tx, 50%); top: var(--ty, 50%); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: rgba(var(--brilho), .45); pointer-events: none; animation: an-onda .6s ease-out forwards; }
+@keyframes an-onda { to { transform: scale(26); opacity: 0; } }
+#atualizar.girando svg { animation: an-gira .8s linear infinite; }
+@keyframes an-gira { to { transform: rotate(360deg); } }
+.convite-botoes .botao.zap:hover .ico-zap, .convite-botoes .botao.zap:active .ico-zap { animation: an-balanca .5s ease; }
+.convite-botoes .botao.lembrar svg { transform-origin: 50% 10%; animation: an-sino 1.4s ease 1s 2; }
+@keyframes an-sino { 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-14deg); } 50% { transform: none; } }
+@keyframes an-balanca { 30% { transform: rotate(-12deg) scale(1.1); } 60% { transform: rotate(10deg) scale(1.1); } }
+
+/* cartões de convite */
+.convite { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.convite:active { transform: scale(.99); }
+@media (hover: hover) { .convite:hover { transform: translateY(-2px); box-shadow: 0 12px 28px var(--sombra); border-color: rgba(var(--brilho), .4); } }
+.convite.recem { animation: an-recem 2.2s ease both; }
+@keyframes an-recem { 0% { opacity: 0; transform: scale(.92); } 18% { opacity: 1; transform: scale(1.03); border-color: var(--ouro); box-shadow: 0 0 0 4px rgba(var(--brilho), .35); }
+  60% { box-shadow: 0 0 0 10px rgba(var(--brilho), 0); } 100% { transform: none; } }
+.selo { position: relative; overflow: hidden; }
+.selo.sim::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: skewX(-20deg); animation: an-reflexo 3.2s ease-in-out 1s 2; }
+@keyframes an-reflexo { 0% { left: -60%; } 40%, 100% { left: 130%; } }
+.faixa-lembrete:not([hidden]) { animation: an-sobe .55s cubic-bezier(.2,.8,.2,1) both; }
+.faixa-lembrete.urgente { animation: an-sobe .55s cubic-bezier(.2,.8,.2,1) both, an-alerta 2.6s ease-in-out .6s 3; }
+@keyframes an-alerta { 50% { box-shadow: 0 0 0 5px rgba(var(--brilho), .28); } }
+
+/* mural: recados levemente inclinados, como bilhetes */
+.recado { transition: transform .3s ease; }
+.recado:nth-child(odd) { transform: rotate(-.7deg); } .recado:nth-child(even) { transform: rotate(.6deg); }
+@media (hover: hover) { .recado:hover { transform: rotate(0) translateY(-3px); } }
+.recado svg { animation: an-brilha-estrela 2.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 180ms); }
+@keyframes an-brilha-estrela { 50% { transform: scale(1.25) rotate(20deg); opacity: .75; } }
+
+/* aviso no rodapé com um pequeno salto */
+.aviso { transition: opacity .35s ease, transform .45s cubic-bezier(.2,.9,.3,1.4); }
+
+@media (prefers-reduced-motion: reduce) {
+  .convite, .recado, .modal, .cabeca *, .login, .total, .total b, .abas, .acoes .botao, [role="tabpanel"], .novo, .faixa-lembrete, .selo::after, .recado svg,
+  .botao::after, #atualizar svg, .convite-botoes .botao svg, .filtros button, .total::after { animation: none !important; }
+  .recado, .convite { transform: none !important; transition: none; }
+}
 
 /* impressão do mural */
 @media print {
@@ -369,6 +448,7 @@ html[data-tema="claro"] .escolha input:checked + span { color: #FCFAF0; }
 
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
+<script src="aguarde.js"></script>
 <script>
 /* ================== dados do casamento (para a mensagem do WhatsApp) ================== */
 const CASAMENTO = { noivos: "Alvaro & Priscila", data: "13/02/2027", hora: "15h", prazo: "05/02/2027",
@@ -454,7 +534,7 @@ async function apiDemo(metodo, corpo) {
   }
 }
 async function api(metodo = "GET", corpo) {
-  if (DEMO) return apiDemo(metodo, corpo);
+  if (DEMO) return window.Aguarde ? Aguarde.durante(() => apiDemo(metodo, corpo), "/api/painel", metodo, corpo ? JSON.stringify(corpo) : "") : apiDemo(metodo, corpo);
   const r = await fetch("/api/painel", {
     method: metodo, cache: "no-store",
     headers: { "x-senha": senha, ...(corpo ? { "Content-Type": "application/json" } : {}) },
@@ -530,7 +610,7 @@ function desenharLista() {
     return;
   }
   itens.forEach((c, i) => {
-    const li = el("li", "convite"); li.style.setProperty("--i", Math.min(i, 12));
+    const li = el("li", "convite"); li.style.setProperty("--i", Math.min(i, 12)); li.dataset.codigo = c.codigo;
     const topo = el("div", "convite-topo");
     const esq = el("div");
     esq.append(el("h3", "", nomeExibido(c)), el("p", "meta", `${c.maxPessoas === 1 ? "1 pessoa" : `até ${c.maxPessoas} pessoas`}${c.telefone ? " · " + formatarTel(c.telefone) : ""}`));
@@ -656,7 +736,8 @@ $("form-novo").addEventListener("submit", async e => {
   e.preventDefault();
   $("novo-erro").textContent = "";
   try {
-    await api("POST", { acao: "criar", nome: $("n-nome").value, maxPessoas: Number($("n-max").value), telefone: $("n-tel").value });
+    const criado = await api("POST", { acao: "criar", nome: $("n-nome").value, maxPessoas: Number($("n-max").value), telefone: $("n-tel").value });
+    window.destacarConvite = criado && criado.codigo;
     $("n-nome").value = ""; $("n-tel").value = ""; $("n-max").value = 2;
     await recarregar("Convite criado ✦ Já pode enviar o link.");
     $("n-nome").focus();
@@ -877,6 +958,53 @@ if (DEMO) {
   try { guardada = sessionStorage.getItem("painel-senha") || ""; } catch (e) {}
   if (guardada) entrar(guardada).catch(() => sair());
 }
+</script>
+<script>
+/* Animações do painel: totais que contam, destaque do convite novo, botão atualizar girando, onda no toque e tremor da senha errada */
+(function () {
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ids = ["t-convites", "t-convidados", "t-confirmados", "t-aguardando", "t-nao"];
+  let anteriores = null;
+  function contar(elem, de, ate) {
+    if (calmo || de === ate) { elem.textContent = ate; return; }
+    const t0 = performance.now(), dur = Math.min(900, 380 + Math.abs(ate - de) * 40);
+    (function passo(t) { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      elem.textContent = Math.round(de + (ate - de) * e); if (k < 1) requestAnimationFrame(passo); })(t0);
+  }
+  const desenharAntes = desenhar;
+  desenhar = function () {
+    desenharAntes.apply(this, arguments);
+    const agora = ids.map(id => Number(document.getElementById(id).textContent) || 0);
+    ids.forEach((id, k) => {
+      const b = document.getElementById(id), de = anteriores ? anteriores[k] : 0;
+      contar(b, de, agora[k]);
+      if (anteriores && de !== agora[k]) { const card = b.closest(".total"); card.classList.remove("mudou"); void card.offsetWidth; card.classList.add("mudou"); }
+    });
+    anteriores = agora;
+    const cod = window.destacarConvite; window.destacarConvite = null;
+    const li = cod && document.querySelector('.convite[data-codigo="' + cod + '"]');
+    if (li) { li.classList.add("recem"); li.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "center" }); }
+  };
+  const recarregarAntes = recarregar;
+  recarregar = async function () {
+    const bt = document.getElementById("atualizar"); bt.classList.add("girando");
+    try { return await recarregarAntes.apply(this, arguments); } finally { setTimeout(() => bt.classList.remove("girando"), 300); }
+  };
+  // onda dourada a partir do ponto tocado
+  document.addEventListener("pointerdown", e => {
+    const b = e.target.closest(".botao"); if (!b || calmo) return;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty("--tx", (e.clientX - r.left) + "px"); b.style.setProperty("--ty", (e.clientY - r.top) + "px");
+    b.classList.remove("toque"); void b.offsetWidth; b.classList.add("toque");
+    setTimeout(() => b.classList.remove("toque"), 650);
+  }, { passive: true });
+  // senha errada: o cartão treme
+  new MutationObserver(() => {
+    const erro = document.getElementById("login-erro"); if (!erro.textContent.trim()) return;
+    const f = document.getElementById("login"); f.classList.remove("treme"); void f.offsetWidth; f.classList.add("treme");
+    if (navigator.vibrate) navigator.vibrate(60);
+  }).observe(document.getElementById("login-erro"), { childList: true, characterData: true, subtree: true });
+})();
 </script>
 <script>if (/[?&]demo/.test(location.search) || location.protocol === "file:") document.getElementById("link-presentes").href = "admin-presentes.html?demo=1";</script>
 </body>

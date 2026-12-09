@@ -109,7 +109,11 @@
       case "excluirContribuicao": for (const c of d.cotas) c.contribuicoes = c.contribuicoes.filter(x => x.id !== b.id); break;
       case "salvarConfig":
         if (String(b.pixChave || "").trim() && !String(b.whatsapp || "").replace(/\D/g, "")) return resposta(400, { erro: "Informe o WhatsApp do noivo: é para lá que os convidados mandam o comprovante do Pix." });
-        Object.assign(d.config, { pixTipo: b.pixTipo, pixChave: b.pixChave, pixNome: b.pixNome, pixCidade: b.pixCidade, whatsapp: b.whatsapp, textoEntrega: b.textoEntrega, mostrarArrecadado: b.mostrarArrecadado !== false, pixNosItens: b.pixNosItens !== false }); break;
+        // mesma normalização da chave que o servidor faz (lib/presentes.js → normalizarChave)
+        const dig = String(b.pixChave || "").replace(/\D/g, ""), bruta = String(b.pixChave || "").trim();
+        const chaveNorm = b.pixTipo === "telefone" ? (dig.length === 10 || dig.length === 11 ? "+55" + dig : dig.startsWith("55") ? "+" + dig : bruta)
+          : b.pixTipo === "cpf" || b.pixTipo === "cnpj" ? dig : b.pixTipo === "email" || b.pixTipo === "aleatoria" ? bruta.toLowerCase() : bruta;
+        Object.assign(d.config, { pixTipo: b.pixTipo, pixChave: chaveNorm, pixNome: b.pixNome, pixCidade: b.pixCidade, whatsapp: b.whatsapp, textoEntrega: b.textoEntrega, mostrarArrecadado: b.mostrarArrecadado !== false, pixNosItens: b.pixNosItens !== false }); break;
       default: return resposta(400, { erro: "Ação desconhecida." });
     }
     gravar(d);
