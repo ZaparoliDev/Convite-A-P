@@ -603,7 +603,9 @@ async function copiarTexto(texto, msg) {
   avisar(msg);
 }
 function mensagemConvite(c) {
-  return `Olá${c.nome ? ", " + c.nome : ""}! 💛\n\nCom muita alegria, ${CASAMENTO.noivos} convidam você para o nosso casamento, no dia ${CASAMENTO.data}, às ${CASAMENTO.hora}.\n\nAbra o seu convite e confirme sua presença até ${CASAMENTO.prazo}:\n${linkDo(c.codigo)}`;
+  return `Olá${c.nome ? ", " + c.nome : ""}! 💛\n\nCom muita alegria, ${CASAMENTO.noivos} convidam você para o nosso casamento, no dia ${CASAMENTO.data}, às ${CASAMENTO.hora}.\n\nAbra o seu convite e confirme sua presença até ${CASAMENTO.prazo}:\n${linkDo(c.codigo)}
+
+✦ Convidado não convida: este convite é pessoal e vale para ${c.maxPessoas > 1 ? "até " + c.maxPessoas + " pessoas" : "1 pessoa"}. Por favor, não repasse o link.`;
 }
 function mensagemLembrete(c) {
   const dias = diasParaPrazo();
