@@ -125,6 +125,10 @@ ul.lista{list-style:none;display:grid;gap:10px}
 .etiqueta.livre{border:1px solid rgba(var(--acento-rgb),.35)}
 .etiqueta.recebido{color:var(--papel);background:#2E7D4F}
 .etiqueta.informado{color:var(--oliva);background:rgba(var(--brilho),.22)}
+.etiqueta.atrasado{color:#fff;background:#B0412E}
+.alerta-pix{margin:0 0 14px;padding:12px 14px;border:1px solid rgba(176,65,46,.45);border-left:4px solid #B0412E;border-radius:12px;background:rgba(176,65,46,.08);font:400 .98rem/1.45 "Cormorant Garamond",serif;list-style:none}
+.alerta-pix b{display:block;margin-bottom:3px;color:#B0412E}
+html:not([data-tema="claro"]) .alerta-pix b{color:#EE8D76}
 .subreg{grid-column:2/-1;display:grid;gap:6px;margin-top:6px;list-style:none}
 .subreg li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:8px 11px;background:rgba(var(--acento-rgb),.04);border-left:3px solid rgba(var(--acento-rgb),.4);border-radius:8px}
 .subreg b{font-weight:700}
@@ -356,7 +360,7 @@ let senha = "", dados = null, aba = "itens";
 try { senha = sessionStorage.getItem("painel-senha") || ""; } catch {}
 
 const dataHora = d => new Date(d).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
-function avisar(t) { const a = $("aviso"); a.textContent = t; a.classList.add("ver"); clearTimeout(avisar.t); avisar.t = setTimeout(() => a.classList.remove("ver"), 2800); }
+function avisar(t) { const a = $("aviso"); a.textContent = t; a.classList.add("ver"); clearTimeout(avisar.t); avisar.t = setTimeout(() => a.classList.remove("ver"), Math.max(2800, t.length * 70)); }
 
 async function api(metodo, corpo) {
   const r = await fetch("/api/gerenciar-presentes", { method: metodo, headers: { "Content-Type": "application/json", "x-senha": senha }, body: corpo ? JSON.stringify(corpo) : undefined, cache: "no-store" });
@@ -412,8 +416,15 @@ function miniatura(x, redonda, nomeIcone) {
   return `<span class="miniatura${redonda ? " redonda" : ""}" ${redonda ? "" : `style="background:${categoria(x.categoria).cor}"`}>${x.imagem ? `<img src="${esc(x.imagem)}" alt="">` : icone(nomeIcone)}</span>`;
 }
 
+// Pix de presente sem comprovante: sem prazo automático, mas o painel avisa depois de DIAS_ALERTA dias
+const DIAS_ALERTA = 2;
+const diasDesde = d => Math.floor((Date.now() - new Date(d).getTime()) / 86400000);
+const pixAtrasado = r => r.pix && r.pix.status !== "recebido" && !r.pix.comprovante_id && diasDesde(r.criadoEm) >= DIAS_ALERTA;
 function desenharItens() {
-  $("lista-itens").innerHTML = dados.itens.length ? dados.itens.map(i => {
+  const atrasados = dados.itens.flatMap(i => i.reservas.filter(pixAtrasado));
+  const alerta = atrasados.length ? `<li class="alerta-pix" role="status"><b>⚠ ${atrasados.length} ${atrasados.length > 1 ? "presentes em Pix estão" : "presente em Pix está"} sem comprovante há mais de ${DIAS_ALERTA} dias.</b>
+    Confira no extrato pelo código do presente. Se o Pix chegou, toque em “Marcar como pago ✓”; se não chegou, fale com o convidado ou toque em “Liberar” para o presente voltar à lista.</li>` : "";
+  $("lista-itens").innerHTML = alerta + (dados.itens.length ? dados.itens.map(i => {
     const cheio = i.reservas.length >= i.quantidade;
     return `<li class="reg${cheio ? " cheio" : ""}${i.reservas.length ? " tem" : ""}" data-id="${esc(i.id)}">
       ${miniatura(i, false, AP.iconeDoItem(i))}
@@ -421,11 +432,11 @@ function desenharItens() {
       <span class="acoes"><button class="btn claro mini" data-acao="editar-item">Editar</button><button class="btn claro mini" data-acao="excluir-item">Excluir</button></span>
       <span class="info">${esc(categoria(i.categoria).rotulo)}${i.preco != null ? " · ≈ " + reais(i.preco) : ""}${i.link ? ` · <a href="${esc(i.link)}" target="_blank" rel="noopener">link ↗</a>` : ""}</span>
       ${i.reservas.length ? `<ul class="subreg">${i.reservas.map(r => `
-        <li data-reserva="${esc(r.id)}"><span><b>${esc(r.nome)}</b> · ${dataHora(r.criadoEm)}${r.pix ? ` · Pix ${reais(r.pix.valor)} · código <b>${esc(r.pix.codigo)}</b> <span class="etiqueta ${r.pix.status === "recebido" ? "recebido" : "informado"}">${r.pix.status === "recebido" ? "pago ✓" : r.pix.comprovante_id ? "a conferir" : "reservado · comprovante pendente"}</span>` : ""}</span>
+        <li data-reserva="${esc(r.id)}"><span><b>${esc(r.nome)}</b> · ${dataHora(r.criadoEm)}${r.pix ? ` · Pix ${reais(r.pix.valor)} · código <b>${esc(r.pix.codigo)}</b> <span class="etiqueta ${r.pix.status === "recebido" ? "recebido" : pixAtrasado(r) ? "atrasado" : "informado"}">${r.pix.status === "recebido" ? "pago ✓" : r.pix.comprovante_id ? "a conferir" : pixAtrasado(r) ? `sem comprovante há ${diasDesde(r.criadoEm)} dias` : "reservado · comprovante pendente"}</span>` : ""}</span>
           <span class="acoes">${r.pix ? `${r.pix.comprovante_id ? `<button class="btn mini" data-comprovante="${esc(r.pix.comprovante_id)}">📎 Ver comprovante</button>` : ""}<button class="btn claro mini" data-anexar="reserva">${r.pix.comprovante_id ? "Trocar comprovante" : "📎 Anexar comprovante"}</button><button class="btn ${r.pix.status === "recebido" ? "claro " : ""}mini" data-acao="pago-reserva">${r.pix.status === "recebido" ? "Desmarcar pago" : "Marcar como pago ✓"}</button>` : ""}<button class="btn claro mini" data-acao="liberar">Liberar</button></span>
           ${r.recado ? `<span class="recado">“${esc(r.recado)}”</span>` : ""}</li>`).join("")}</ul>` : ""}
     </li>`;
-  }).join("") : '<p class="vazio">Nenhum presente ainda. Toque em “+ Novo presente”.</p>';
+  }).join("") : '<p class="vazio">Nenhum presente ainda. Toque em “+ Novo presente”.</p>');
 }
 
 function desenharCotas() {
@@ -510,10 +521,12 @@ document.querySelector("#painel").addEventListener("click", e => {
     case "editar-item": return editarItem(item);
     case "editar-cota": return editarCota(cota);
     case "excluir-item":
+      if (item.reservas.some(r => r.pix)) { avisar("Este presente tem Pix registrado. Libere cada Pix antes de excluir o presente."); return; }
       if (pedirCerteza(b, item.reservas.length ? "Excluir com as reservas?" : "Toque de novo")) executar(b, { acao: "excluirItem", id }, `“${item.nome}” saiu da lista`);
       return;
     case "excluir-cota":
-      if (pedirCerteza(b, cota.contribuicoes.length ? "Excluir com os Pix?" : "Toque de novo")) executar(b, { acao: "excluirCota", id }, `“${cota.nome}” saiu da lista`);
+      if (cota.contribuicoes.length) { avisar("Esta cota já recebeu Pix. Exclua cada Pix da cota antes de excluir a cota."); return; }
+      if (pedirCerteza(b, "Toque de novo")) executar(b, { acao: "excluirCota", id }, `“${cota.nome}” saiu da lista`);
       return;
     case "liberar": {
       const rid = b.closest("[data-reserva]").dataset.reserva;

@@ -526,7 +526,8 @@ async function apiDemo(metodo, corpo) {
   switch (corpo.acao) {
     case "criar": { const c = { codigo: novoCodigo(), nome: corpo.nome, maxPessoas: +corpo.maxPessoas, telefone: soDigitos(corpo.telefone), resposta: null }; L.push(c); return { ok: true, codigo: c.codigo }; }
     case "importar": { let n = 0; corpo.texto.split(/\n/).filter(l => l.trim()).forEach(l => { const [nome, max, tel] = l.split(/[;\t]/); L.push({ codigo: novoCodigo(), nome: nome.trim(), maxPessoas: +max || 1, telefone: soDigitos(tel), resposta: null }); n++; }); return { ok: true, criados: n, erros: [] }; }
-    case "editar": Object.assign(achar(corpo.codigo), { nome: corpo.nome, maxPessoas: +corpo.maxPessoas, telefone: soDigitos(corpo.telefone) }); return { ok: true };
+    case "editar": { const r = achar(corpo.codigo).resposta; if (r && r.vai === "sim" && r.pessoas > +corpo.maxPessoas) throw new Error(`Este convite já tem ${r.pessoas} pessoas confirmadas. Para diminuir o limite, primeiro ajuste a resposta (Editar → Resposta).`); }
+      Object.assign(achar(corpo.codigo), { nome: corpo.nome, maxPessoas: +corpo.maxPessoas, telefone: soDigitos(corpo.telefone) }); return { ok: true };
     case "excluir": L.splice(L.indexOf(achar(corpo.codigo)), 1); return { ok: true };
     case "editarResposta": achar(corpo.codigo).resposta = { vai: corpo.vai, pessoas: corpo.pessoas, nomes: corpo.nomes, recado: corpo.recado, atualizadoEm: new Date().toISOString() }; return { ok: true };
     case "apagarResposta": achar(corpo.codigo).resposta = null; return { ok: true };

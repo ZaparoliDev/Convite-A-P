@@ -79,6 +79,11 @@ module.exports = async (req, res) => {
         if (!codigoValido(codigo)) return res.status(404).json({ erro: "Convite não encontrado." });
         const { erro, dados } = validarConvite(corpo);
         if (erro) return res.status(400).json({ erro });
+        // não deixa o limite ficar menor que o número de pessoas que já confirmaram
+        const jaRespondeu = await respostas.findOne({ _id: codigo }, { projection: { vai: 1, pessoas: 1 } });
+        if (jaRespondeu?.vai === "sim" && jaRespondeu.pessoas > dados.maxPessoas) {
+          return res.status(400).json({ erro: `Este convite já tem ${jaRespondeu.pessoas} pessoas confirmadas. Para diminuir o limite, primeiro ajuste a resposta (Editar → Resposta).` });
+        }
         const r = await convites.updateOne({ _id: codigo }, { $set: dados });
         if (!r.matchedCount) return res.status(404).json({ erro: "Convite não encontrado." });
         return res.status(200).json({ ok: true });

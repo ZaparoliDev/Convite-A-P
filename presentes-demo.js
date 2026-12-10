@@ -86,7 +86,9 @@
         else { idSalvo = novoId(); d.itens.push({ id: idSalvo, ...dados, imagem: img || "", reservados: 0, reservas: [] }); }
         gravar(d); return resposta(200, { ok: true, id: idSalvo });
       }
-      case "excluirItem": d.itens = d.itens.filter(i => i.id !== b.id); break;
+      case "excluirItem": { const i = achar(d.itens, b.id); const n = i ? i.reservas.filter(r => r.pix).length : 0;
+        if (n) return resposta(409, { erro: `Este presente tem ${n} Pix registrado${n > 1 ? "s" : ""}. Libere cada Pix antes de excluir o presente.` });
+        d.itens = d.itens.filter(i => i.id !== b.id); break; }
       case "liberarReserva": for (const i of d.itens) { const k = i.reservas.findIndex(r => r.id === b.id); if (k >= 0) { i.reservas.splice(k, 1); i.reservados = Math.max(0, i.reservados - 1); } } break;
       case "salvarCota": {
         const dados = { nome: b.nome, descricao: b.descricao || "", valor: lerValor(b.valor), meta: lerValor(b.meta), icone: b.icone || "presente" };
@@ -96,7 +98,9 @@
         else d.cotas.push({ id: novoId(), ...dados, imagem: img || "", contribuicoes: [] });
         break;
       }
-      case "excluirCota": d.cotas = d.cotas.filter(c => c.id !== b.id); break;
+      case "excluirCota": { const c = achar(d.cotas, b.id); const n = c ? c.contribuicoes.length : 0;
+        if (n) return resposta(409, { erro: `Esta cota já recebeu ${n} Pix. Exclua cada Pix da cota antes de excluir a cota.` });
+        d.cotas = d.cotas.filter(c => c.id !== b.id); break; }
       case "marcarContribuicao": for (const c of d.cotas) for (const x of c.contribuicoes) if (x.id === b.id) x.status = b.status === "recebido" ? "recebido" : "informado"; break;
       case "marcarReservaPix": for (const i of d.itens) for (const r of i.reservas) if (r.id === b.id && r.pix) r.pix.status = b.status === "recebido" ? "recebido" : "informado"; break;
       case "anexarComprovante": {

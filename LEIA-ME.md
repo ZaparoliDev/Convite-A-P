@@ -49,6 +49,7 @@ Daqui em diante, este é o convite oficial. As pastas `estrelas/` e `folhagem/` 
      - aba "Lista de presença": quem confirmou e, logo abaixo, quem vem junto, agrupados por família, com a coluna ☐ para marcar na entrada; pronta para imprimir em A4;
      - aba "Todos os convites": situação, nomes, recados, data da resposta e o link de cada convite.
 6. Se alguém responder por outro meio, use **Editar → Resposta** para registrar.
+   - O limite de um convite não pode ficar menor que o número de pessoas que já confirmaram. Para diminuir, ajuste antes a resposta.
 7. **Lembretes:** em quem ainda está **Aguardando**, aparece o botão **Lembrar**. Ele abre o WhatsApp com uma mensagem de lembrete, com o prazo e o link, e o cartão passa a mostrar "Lembrete enviado em…".
    - No filtro **Aguardando**, a faixa do topo mostra quantos faltam e quantos dias restam até o prazo. O botão **Lembrar Fulano (1 de N)** vai passando de um em um por quem ainda não recebeu lembrete.
 
@@ -76,9 +77,12 @@ Daqui em diante, este é o convite oficial. As pastas `estrelas/` e `folhagem/` 
     - nos presentes "para a casa", tocar em **"Reservar o presente"** e mandar o comprovante depois, pelo WhatsApp (o botão já abre com a mensagem pronta) ou em "Minhas escolhas".
   - Nas cotas da lua de mel, o comprovante continua obrigatório para concluir.
   - Depois de concluir, aparece o botão **"Avisar o noivo no WhatsApp"**, com a mensagem pronta.
-  - **Um presente em Pix fica reservado em nome do convidado, sem prazo.** Não existe mais a liberação automática em 3 horas. Só os noivos liberam, no painel, pelo botão **Liberar**. Quem fechou a tela antes de anexar pode voltar em "Minhas escolhas" e tocar em "Anexar o comprovante do Pix".
+  - **Um presente em Pix fica reservado em nome do convidado, sem prazo.** Não existe mais a liberação automática em 3 horas. Só os noivos liberam, no painel, pelo botão **Liberar**.
+    - Se o comprovante não chegar em **2 dias**, o painel de presentes mostra um **alerta vermelho** no topo e a etiqueta "sem comprovante há N dias" na reserva. Os noivos conferem o código no extrato e decidem: **Marcar como pago ✓** ou **Liberar**. O prazo do alerta fica em `DIAS_ALERTA`, no `admin-presentes.html`.
+    - Quem fechou a tela antes de anexar pode voltar em "Minhas escolhas" e tocar em "Anexar o comprovante do Pix".
   - No painel, cada Pix tem o botão **📎 Ver comprovante**. Ele só abre com a senha, porque o comprovante tem dados do banco. Enquanto o comprovante não chega, aparece "reservado · comprovante pendente". Na lista de agradecimentos em Excel, aparece "comprovante ✓".
   - Os noivos também podem **Marcar como pago ✓** e **📎 Anexar comprovante** recebido por outro meio, como o WhatsApp.
+  - **Um presente ou uma cota com Pix registrado não pode ser excluído.** Antes, libere cada Pix do presente ou exclua cada Pix da cota. Assim, o registro de quem pagou não some por engano.
 - **Fotos automáticas dos presentes (Google Imagens):**
   - **✦ Fotos automáticas** coloca uma foto em todos os presentes que ainda estão sem foto.
   - Em **Editar**, o botão **Buscar no Google** mostra várias opções para escolher.
@@ -157,11 +161,25 @@ Basta um dos três para a seção aparecer. Ela entra depois de "Presença", com
   - **nas cotas da lua de mel**, se o convidado pagar e não anexar o comprovante, nada fica registrado no painel; só o extrato mostra, pelo código `AP…`;
   - o QR code e o leitor de QR vêm de um site externo (jsDelivr). Se ele estiver fora do ar, o "Pix copia e cola" continua funcionando, mas o desenho do QR não aparece.
 
+**10/12/2026: vistoria de entrega**
+- **Testes:**
+  - 86 testes das funções do servidor, com um banco de teste separado;
+  - 92 testes no navegador, em celular de 390 px com toque e no computador;
+  - 40 testes no site no ar, só leitura e demonstração, sem gravar nada no banco real;
+  - tentativa de injetar código por nomes e recados nos quatro painéis: bloqueada.
+  - O GitHub, esta pasta e o site no ar estavam idênticos.
+- **Corrigido:**
+  - no celular, os botões de tema e de música ficavam por cima da janela "Confirmar presença". Agora somem enquanto uma janela está aberta;
+  - diminuir o limite de um convite que já respondeu deixava o painel com "Vão 4 de 2". Agora o painel recusa e explica;
+  - excluir um presente ou uma cota com Pix apagava o registro de quem pagou e deixava o comprovante sobrando no banco. Agora a exclusão só acontece depois que cada Pix é liberado ou excluído;
+  - Pix de presente sem comprovante: alerta no painel depois de 2 dias, sem liberar nada sozinho.
+
 ## Próximos passos
 - **Site no ar:** https://convite-casamento-alvaro-e-priscila.vercel.app (GitHub ZaparoliDev/Convite-A-P, Vercel publica sozinho a cada envio). A prévia do WhatsApp já usa esse endereço.
 - **Para atualizar o site:** edite esta pasta, copie para um clone do repositório, faça o commit e o push. O Vercel publica em cerca de 1 minuto.
+- **Já feito no ar:** a chave Pix (celular), o nome e a cidade do recebedor e o WhatsApp do noivo estão preenchidos no painel de presentes. O código Pix gerado foi validado em 10/12/2026.
 - **Pendente:**
-  - o QR code Pix (ou a chave) e o WhatsApp do noivo, preenchidos no painel de presentes;
-  - a chave do serper.dev, se quiserem as fotos automáticas;
+  - o Pix de teste de R$ 1,00 num app de banco de verdade;
+  - a chave do serper.dev, se quiserem as fotos automáticas e ela ainda não estiver no Vercel;
   - se quiserem, o texto, a linha do tempo e as fotos de "Nossa história".
 - Antes de divulgar: confirmar e presentear de ponta a ponta em dois celulares (Android e iPhone).

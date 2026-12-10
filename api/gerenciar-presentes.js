@@ -84,6 +84,9 @@ module.exports = async (req, res) => {
         const id = P.oid(b.id);
         const item = id && await C("itens").findOne({ _id: id });
         if (!item) return res.status(404).json({ erro: "Esse presente já tinha sido excluído." });
+        // Com Pix registrado, não exclui: o registro de quem pagou (e o comprovante) não pode sumir por engano
+        const comPix = await C("reservas").countDocuments({ item_id: String(id), pix: { $exists: true } });
+        if (comPix) return res.status(409).json({ erro: `Este presente tem ${comPix} Pix registrado${comPix > 1 ? "s" : ""}. Libere cada Pix antes de excluir o presente.` });
         await C("itens").deleteOne({ _id: id });
         await C("reservas").deleteMany({ item_id: String(id) });
         await P.apagarImagem(db, item.imagem);
@@ -121,6 +124,8 @@ module.exports = async (req, res) => {
         const id = P.oid(b.id);
         const cota = id && await C("cotas").findOne({ _id: id });
         if (!cota) return res.status(404).json({ erro: "Essa cota já tinha sido excluída." });
+        const pixDaCota = await C("contribuicoes").countDocuments({ cota_id: String(id) });
+        if (pixDaCota) return res.status(409).json({ erro: `Esta cota já recebeu ${pixDaCota} Pix. Exclua cada Pix da cota antes de excluir a cota.` });
         await C("cotas").deleteOne({ _id: id });
         await C("contribuicoes").deleteMany({ cota_id: String(id) });
         await P.apagarImagem(db, cota.imagem);

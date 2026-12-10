@@ -571,6 +571,8 @@ html[data-tema="claro"] .botao-tema .ico-sol { opacity: 0; transform: rotate(90d
 html[data-tema="claro"] .botao-tema .ico-lua { opacity: 1; transform: none; }
 .botao-tema:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
 body.entrando:not(.fechado) .botao-tema { opacity: 0; pointer-events: none; }
+/* com uma janela aberta (confirmação, agenda, aviso, galeria), os botões de tema e música saem da frente */
+body.travado .botao-tema, body.travado .botao-musica { visibility: hidden; pointer-events: none; }
 /* troca suave de tema */
 html.trocando-tema body, html.trocando-tema .caixa, html.trocando-tema .botao, html.trocando-tema .noite { transition: background .6s ease, color .6s ease, border-color .6s ease !important; }
 @keyframes aparecerBotao { from { opacity: 0; transform: scale(.7); } }
